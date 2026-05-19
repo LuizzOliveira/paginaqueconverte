@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useCountUp } from "@/hooks/useCountUp";
-import heroMockup from "@/assets/hero-mockup.png";
+import heroMockup from "@/assets/hero-doctor.jpg";
 import { openQuoteModal } from "@/components/QuoteModal";
 
 function StatsCountUp() {
@@ -88,10 +88,11 @@ export function HeroSection() {
                   <div className="absolute -bottom-2 left-1/4 h-8 w-8 rotate-45 bg-primary/15" />
                   <img
                     src={heroMockup}
-                    alt="Site profissional exibido em notebook e celular"
-                    className="relative z-10 w-full max-h-[360px] object-contain rounded-lg border border-white/10"
+                    alt="Doutora sorrindo em consultório moderno"
+                    className="relative z-10 w-full max-h-[420px] object-cover rounded-2xl border border-white/10 shadow-2xl"
                     loading="eager"
                   />
+
                 </div>
                 <StatsCountUp />
               </motion.div>
