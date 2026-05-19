@@ -1,102 +1,111 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================================
+   Wellness / Healthcare palette
+   bg cream #FAF6F1 · ink #3C2E26 · terracota #C97B63
+   sage #8FA88E · rosé #D9A5A0 · gold #C9A24A
+   ===================================================== */
+
 @layer base {
   :root {
-    --background: 30 20% 98%;
-    --foreground: 20 10% 10%;
+    /* Cream off-white background */
+    --background: 33 38% 96%;          /* #FAF6F1 */
+    --foreground: 22 23% 19%;          /* #3C2E26 */
 
-    --card: 30 15% 100%;
-    --card-foreground: 20 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 22 23% 19%;
 
-    --popover: 30 15% 100%;
-    --popover-foreground: 20 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 22 23% 19%;
 
-    --primary: 30 70% 40%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 35 75% 50%;
+    /* Terracota = primary */
+    --primary: 13 49% 59%;             /* #C97B63 */
+    --primary-foreground: 33 38% 96%;
+    --primary-glow: 8 55% 70%;         /* warm coral glow */
 
-    --secondary: 30 10% 95%;
-    --secondary-foreground: 20 10% 20%;
+    /* Sage = secondary */
+    --secondary: 110 14% 61%;          /* #8FA88E */
+    --secondary-foreground: 33 38% 96%;
 
-    --muted: 30 10% 90%;
-    --muted-foreground: 25 10% 45%;
+    --muted: 33 25% 91%;               /* #EFE6DA */
+    --muted-foreground: 22 15% 38%;
 
-    --accent: 30 70% 40%;
-    --accent-foreground: 0 0% 100%;
+    /* Gold = accent */
+    --accent: 42 52% 54%;              /* #C9A24A */
+    --accent-foreground: 22 23% 19%;
 
-    --destructive: 15 80% 55%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 13 60% 50%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 30 15% 85%;
-    --input: 30 15% 85%;
-    --ring: 30 70% 40%;
+    --border: 22 15% 86%;
+    --input: 22 15% 86%;
+    --ring: 13 49% 59%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(30, 70%, 40%) 0%, hsl(35, 75%, 50%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(30, 20%, 98%) 0%, hsl(30, 15%, 95%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(30, 15%, 100%) 0%, hsl(30, 10%, 97%) 100%);
-    --gradient-glow: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), hsl(30, 70%, 40%, 0.08), transparent 40%);
-    
-    --shadow-glow: 0 0 60px -15px hsl(30, 70%, 40%, 0.25);
-    --shadow-card: 0 8px 32px -8px hsl(20, 10%, 10%, 0.12);
-    
-    --whatsapp: 145 75% 36%;
-    --whatsapp-glow: 145 80% 44%;
-    --gradient-whatsapp: linear-gradient(135deg, hsl(145, 78%, 38%) 0%, hsl(145, 82%, 46%) 100%);
-    
-    --glass-bg: hsl(30, 15%, 100%, 0.7);
-    --glass-border: hsl(30, 10%, 70%, 0.2);
+    /* Healthcare-warm gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(13 49% 59%) 0%, hsl(8 60% 70%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(33 38% 96%) 0%, hsl(33 30% 92%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(33 30% 97%) 100%);
+    --gradient-glow: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), hsl(13 49% 59% / 0.10), transparent 40%);
+
+    --shadow-glow: 0 30px 80px -40px hsl(13 49% 59% / 0.35);
+    --shadow-card: 0 24px 60px -36px hsl(22 23% 19% / 0.18);
+
+    /* WhatsApp brand — keep recognizable green */
+    --whatsapp: 145 55% 38%;
+    --whatsapp-glow: 145 60% 45%;
+    --gradient-whatsapp: linear-gradient(135deg, hsl(145 55% 38%) 0%, hsl(145 60% 45%) 100%);
+
+    --glass-bg: hsl(0 0% 100% / 0.7);
+    --glass-border: hsl(22 23% 19% / 0.08);
+
+    /* Wellness palette raw tokens */
+    --cream: 33 38% 96%;
+    --sand: 33 25% 91%;
+    --terracota: 13 49% 59%;
+    --rose: 9 47% 75%;
+    --sage: 110 14% 61%;
+    --gold: 42 52% 54%;
+    --ink: 22 23% 19%;
   }
 
+  /* Force light look even if .dark is applied */
   .dark {
-    --background: 20 10% 5%;
-    --foreground: 30 20% 92%;
-
-    --card: 20 8% 8%;
-    --card-foreground: 30 20% 92%;
-
-    --popover: 20 8% 8%;
-    --popover-foreground: 30 20% 92%;
-
-    --primary: 34 82% 64%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 38 90% 70%;
-
-    --secondary: 20 8% 12%;
-    --secondary-foreground: 30 20% 92%;
-
-    --muted: 20 5% 15%;
-    --muted-foreground: 0 0% 100%;
-
-    --accent: 34 82% 64%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 15 80% 55%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 20 8% 18%;
-    --input: 20 8% 18%;
-    --ring: 34 82% 64%;
-
-    --gradient-primary: linear-gradient(135deg, hsl(34, 82%, 64%) 0%, hsl(38, 90%, 70%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(20, 10%, 5%) 0%, hsl(20, 15%, 8%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(20, 8%, 10%) 0%, hsl(20, 8%, 7%) 100%);
-    --gradient-glow: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), hsl(30, 60%, 45%, 0.06), transparent 40%);
-    
-    --shadow-glow: 0 0 60px -15px hsl(30, 60%, 45%, 0.3);
-    --shadow-card: 0 8px 32px -8px hsl(0, 0%, 0%, 0.5);
-    
-    --whatsapp: 145 85% 40%;
-    --whatsapp-glow: 145 90% 50%;
-    --gradient-whatsapp: linear-gradient(135deg, hsl(145, 85%, 53%) 0%, hsl(145, 90%, 60%) 100%);
-    
-    --glass-bg: hsl(30, 10%, 100%, 0.03);
-    --glass-border: hsl(30, 10%, 100%, 0.08);
+    --background: 33 38% 96%;
+    --foreground: 22 23% 19%;
+    --card: 0 0% 100%;
+    --card-foreground: 22 23% 19%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 22 23% 19%;
+    --primary: 13 49% 59%;
+    --primary-foreground: 33 38% 96%;
+    --primary-glow: 8 55% 70%;
+    --secondary: 110 14% 61%;
+    --secondary-foreground: 33 38% 96%;
+    --muted: 33 25% 91%;
+    --muted-foreground: 22 15% 38%;
+    --accent: 42 52% 54%;
+    --accent-foreground: 22 23% 19%;
+    --destructive: 13 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 22 15% 86%;
+    --input: 22 15% 86%;
+    --ring: 13 49% 59%;
+    --gradient-primary: linear-gradient(135deg, hsl(13 49% 59%) 0%, hsl(8 60% 70%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(33 38% 96%) 0%, hsl(33 30% 92%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(33 30% 97%) 100%);
+    --shadow-glow: 0 30px 80px -40px hsl(13 49% 59% / 0.35);
+    --shadow-card: 0 24px 60px -36px hsl(22 23% 19% / 0.18);
+    --whatsapp: 145 55% 38%;
+    --whatsapp-glow: 145 60% 45%;
+    --gradient-whatsapp: linear-gradient(135deg, hsl(145 55% 38%) 0%, hsl(145 60% 45%) 100%);
+    --glass-bg: hsl(0 0% 100% / 0.7);
+    --glass-border: hsl(22 23% 19% / 0.08);
   }
 }
 
@@ -112,14 +121,27 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight;
+    @apply tracking-tight text-foreground;
+  }
+
+  /* Editorial serif for big display headings */
+  .font-display {
+    font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
 
   code, pre {
     font-family: 'JetBrains Mono', monospace;
+  }
+
+  ::selection {
+    background: hsl(var(--rose) / 0.4);
+    color: hsl(var(--foreground));
   }
 }
 
@@ -137,11 +159,11 @@
   }
 
   .section-eyebrow {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-primary;
   }
 
   .section-title {
-    @apply mt-5 text-3xl font-black leading-[1.08] text-foreground sm:text-4xl lg:text-5xl;
+    @apply mt-5 text-3xl leading-[1.08] text-foreground sm:text-4xl lg:text-5xl font-display;
   }
 
   .section-lead {
@@ -149,15 +171,15 @@
   }
 
   .premium-card {
-    @apply border border-border/70 bg-card/75 shadow-[0_24px_80px_-52px_hsl(var(--foreground)/0.55)] backdrop-blur-sm transition-all duration-300;
+    @apply border border-border/70 bg-card shadow-[0_24px_60px_-40px_hsl(22_23%_19%_/_0.25)] transition-all duration-300;
   }
 
   .premium-card-hover {
-    @apply hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_28px_90px_-52px_hsl(var(--primary)/0.7)];
+    @apply hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_30px_80px_-40px_hsl(var(--primary)/0.45)];
   }
 
   .icon-tile {
-    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary;
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary;
   }
 
   .glass-card {
@@ -167,8 +189,10 @@
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
+    color: hsl(var(--primary));
+    font-style: italic;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
   }
 
   .glow-effect {
@@ -176,37 +200,40 @@
   }
 
   .hero-gradient {
-    background: var(--gradient-hero);
+    background:
+      radial-gradient(60rem 40rem at 85% 10%, hsl(var(--muted) / 0.7), transparent 60%),
+      radial-gradient(50rem 35rem at 10% 90%, hsl(var(--rose) / 0.18), transparent 60%),
+      var(--gradient-hero);
   }
 
   .section-focus-a {
     background:
-      linear-gradient(180deg, hsl(20 10% 5%) 0%, hsl(22 10% 6.5%) 100%);
-    border-top: 1px solid hsl(0 0% 100% / 0.04);
-    border-bottom: 1px solid hsl(0 0% 100% / 0.04);
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted) / 0.5) 100%);
+    border-top: 1px solid hsl(var(--ink) / 0.06);
+    border-bottom: 1px solid hsl(var(--ink) / 0.06);
   }
 
   .section-focus-b {
     background:
-      radial-gradient(circle at 18% 0%, hsl(var(--primary) / 0.08), transparent 34rem),
-      linear-gradient(180deg, hsl(24 12% 8%) 0%, hsl(20 10% 5.5%) 100%);
-    border-top: 1px solid hsl(var(--primary) / 0.09);
-    border-bottom: 1px solid hsl(var(--primary) / 0.07);
+      radial-gradient(circle at 18% 0%, hsl(var(--primary) / 0.07), transparent 34rem),
+      linear-gradient(180deg, hsl(var(--muted) / 0.55) 0%, hsl(var(--background)) 100%);
+    border-top: 1px solid hsl(var(--primary) / 0.10);
+    border-bottom: 1px solid hsl(var(--primary) / 0.08);
   }
 
   .section-focus-c {
     background:
-      radial-gradient(circle at 82% 20%, hsl(145 85% 40% / 0.05), transparent 30rem),
-      linear-gradient(180deg, hsl(18 9% 4%) 0%, hsl(20 9% 7%) 100%);
-    border-top: 1px solid hsl(0 0% 100% / 0.05);
-    border-bottom: 1px solid hsl(0 0% 100% / 0.05);
+      radial-gradient(circle at 82% 20%, hsl(var(--sage) / 0.14), transparent 30rem),
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted) / 0.45) 100%);
+    border-top: 1px solid hsl(var(--ink) / 0.05);
+    border-bottom: 1px solid hsl(var(--ink) / 0.05);
   }
 
   .section-focus-d {
     background:
-      linear-gradient(180deg, hsl(20 8% 8%) 0%, hsl(18 10% 5%) 100%);
-    border-top: 1px solid hsl(var(--primary) / 0.08);
-    border-bottom: 1px solid hsl(var(--primary) / 0.08);
+      linear-gradient(180deg, hsl(var(--muted) / 0.5) 0%, hsl(var(--background)) 100%);
+    border-top: 1px solid hsl(var(--primary) / 0.10);
+    border-bottom: 1px solid hsl(var(--primary) / 0.10);
   }
 
   .card-gradient {
@@ -232,7 +259,7 @@
       90deg,
       transparent,
       hsl(0 0% 100% / 0.16),
-      hsl(0 0% 100% / 0.55),
+      hsl(0 0% 100% / 0.45),
       hsl(0 0% 100% / 0.16),
       transparent
     );
