@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useCountUp } from "@/hooks/useCountUp";
-import heroMockup from "@/assets/hero-mockup.png";
+import heroMockup from "@/assets/hero-doctor.jpg";
 import { openQuoteModal } from "@/components/QuoteModal";
 
 function StatsCountUp() {
