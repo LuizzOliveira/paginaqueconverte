@@ -89,8 +89,11 @@ export function HeroSection() {
                   <img
                     src={heroMockup}
                     alt="Doutora sorrindo em consultório moderno"
+                    width={1280}
+                    height={1280}
+                    fetchPriority="high"
+                    decoding="async"
                     className="relative z-10 w-full max-h-[420px] object-cover rounded-2xl border border-white/10 shadow-2xl"
-                    loading="eager"
                   />
 
                 </div>
@@ -168,8 +171,11 @@ export function HeroSection() {
                 <img
                   src={heroMockup}
                   alt="Site profissional exibido em notebook e celular"
+                  width={1280}
+                  height={1280}
+                  fetchPriority="high"
+                  decoding="async"
                   className="relative z-10 w-full max-h-[300px] xl:max-h-[340px] object-contain rounded-lg border border-white/10"
-                  loading="eager"
                 />
               </div>
               <StatsCountUp />
