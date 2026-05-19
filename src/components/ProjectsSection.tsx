@@ -36,20 +36,6 @@ const projects = [
     link: "https://ldaturismo.com/",
     preview: ldaPreview,
   },
-  {
-    title: "SolarPrime",
-    description: "Site modelo para empresa de energia solar e sustentabilidade.",
-    tags: ["Modelo", "Energia Solar"],
-    link: "https://energia-solar-prime.lovable.app",
-    preview: solarPreview,
-  },
-  {
-    title: "StructaEng",
-    description: "Site modelo para empresa de engenharia e construção civil.",
-    tags: ["Modelo", "Engenharia"],
-    link: "https://engenharia-construcao.lovable.app",
-    preview: engenhariaPreview,
-  },
 ];
 
 export function ProjectsSection() {
