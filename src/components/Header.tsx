@@ -9,7 +9,6 @@ const navLinks = [
   { to: "#servicos", label: "Serviços" },
   { to: "#projetos", label: "Projetos" },
   { to: "#como-funciona", label: "Como Funciona" },
-  { to: "#depoimentos", label: "Depoimentos" },
   { to: "#faq", label: "FAQ" },
   { to: "#contato", label: "Contato" },
 ];
