@@ -60,7 +60,6 @@ const Index = () => {
       <main>
         <HeroSection />
         <TargetAudienceSection />
-        <TargetAudienceSection />
         <ProjectsSection />
         <BenefitsSection />
         <HowItWorksSection />
