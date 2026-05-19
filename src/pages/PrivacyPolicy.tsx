@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Link } from "react-router-dom";
@@ -6,6 +7,21 @@ import { ArrowLeft } from "lucide-react";
 const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Política de Privacidade | Páginas que Convertem</title>
+        <meta
+          name="description"
+          content="Como coletamos, usamos e protegemos suas informações pessoais conforme a LGPD."
+        />
+        <link rel="canonical" href="/privacidade" />
+        <meta property="og:title" content="Política de Privacidade" />
+        <meta
+          property="og:description"
+          content="Política de privacidade e tratamento de dados em conformidade com a LGPD."
+        />
+        <meta property="og:url" content="/privacidade" />
+        <meta name="robots" content="noindex, follow" />
+      </Helmet>
       <Header />
       <main className="pt-28 pb-20">
         <div className="container mx-auto px-4 max-w-3xl">
