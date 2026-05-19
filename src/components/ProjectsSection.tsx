@@ -9,8 +9,6 @@ import { openQuoteModal } from "@/components/QuoteModal";
 import barbaraPreview from "@/assets/preview-barbara-isayas.webp";
 import jacintaPreview from "@/assets/preview-jacinta-santana.webp";
 import ldaPreview from "@/assets/preview-lda-turismo.webp";
-import solarPreview from "@/assets/preview-energia-solar-prime.png";
-import engenhariaPreview from "@/assets/preview-engenharia-construcao.png";
 
 const AUTO_SCROLL_SPEED = 60;
 const CARD_WIDTH = 360;
