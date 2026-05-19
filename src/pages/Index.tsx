@@ -134,7 +134,6 @@ const Index = () => {
           })}
         </script>
       </Helmet>
-      <Header />
       <main>
         <HeroSection />
         <TargetAudienceSection />
