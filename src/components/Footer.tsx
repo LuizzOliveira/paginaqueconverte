@@ -1,0 +1,54 @@
+import { Mail, Instagram } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { Link } from "react-router-dom";
+import { openQuoteModal } from "@/components/QuoteModal";
+
+export function Footer() {
+  return (
+    <footer id="footer" className="border-t border-border/70 bg-card/60">
+      <div className="section-container py-8">
+        <div className="flex flex-col items-center gap-6">
+          {/* Contact Icons */}
+          <div className="flex items-center gap-6">
+            <a
+              href="mailto:lhso1991@gmail.com"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary transition-colors hover:bg-primary/15"
+              aria-label="E-mail"
+            >
+              <Mail className="w-5 h-5" />
+            </a>
+            <a
+              href="https://www.instagram.com/luizhso_dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary transition-colors hover:bg-primary/15"
+              aria-label="Instagram"
+            >
+              <Instagram className="w-5 h-5" />
+            </a>
+            <button
+              type="button"
+              onClick={() => openQuoteModal()}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary transition-colors hover:bg-primary/15"
+              aria-label="WhatsApp"
+            >
+              <WhatsAppIcon className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Links */}
+          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+            <Link to="/privacidade" className="hover:text-primary transition-colors">
+              Política de Privacidade
+            </Link>
+          </div>
+
+          {/* Copyright */}
+          <p className="text-sm text-muted-foreground">
+            © {new Date().getFullYear()} Todos os direitos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

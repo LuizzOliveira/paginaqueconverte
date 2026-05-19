@@ -1,0 +1,177 @@
+import { Button } from "@/components/ui/button";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { ArrowRight, CheckCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { useCountUp } from "@/hooks/useCountUp";
+import heroMockup from "@/assets/hero-mockup.png";
+import { openQuoteModal } from "@/components/QuoteModal";
+
+function StatsCountUp() {
+  const statsRef = useRef(null);
+  const isInView = useInView(statsRef, { once: true, margin: "-50px" });
+
+  const profissionais = useCountUp({ end: 20, duration: 2000, enabled: isInView, prefix: "+" });
+  const dias = useCountUp({ end: 7, duration: 1500, enabled: isInView });
+  const satisfacao = useCountUp({ end: 100, duration: 2500, enabled: isInView });
+
+  return (
+    <motion.div
+      ref={statsRef}
+      initial={{ opacity: 0, y: 20 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6 }}
+      className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto mt-4"
+    >
+      <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl glass-card border border-border/60 shadow-[0_10px_40px_-20px_hsl(var(--primary)/0.25)]">
+        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">{profissionais}</p>
+        <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">Profissionais atendidos</p>
+      </div>
+      <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl glass-card border border-border/60 shadow-[0_10px_40px_-20px_hsl(var(--primary)/0.25)]">
+        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">{dias}<span className="text-xs sm:text-base ml-0.5 align-top">dias</span></p>
+        <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">Prazo de entrega</p>
+      </div>
+      <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl glass-card border border-border/60 shadow-[0_10px_40px_-20px_hsl(var(--primary)/0.25)]">
+        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">{satisfacao}%</p>
+        <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">Satisfação garantida</p>
+      </div>
+    </motion.div>
+  );
+}
+
+const heroBenefits = [
+  "Projeto sob medida",
+  "Foco em credibilidade",
+  "Atendimento consultivo",
+];
+
+export function HeroSection() {
+  return (
+    <section className="relative flex items-center hero-gradient overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-32">
+      {/* Grid Pattern */}
+      <div className="absolute inset-0 opacity-[0.02]" style={{
+        backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
+        backgroundSize: '60px 60px'
+      }} />
+
+      <div className="section-container relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="max-w-6xl mx-auto">
+
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
+            <div className="text-center lg:text-left">
+              {/* Headline */}
+              <h1 className="text-4xl font-black leading-[1.04] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                Sites profissionais para empresas que valorizam <span className="gradient-text">credibilidade</span>.
+              </h1>
+
+              {/* Hero Mockup Image - Mobile */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.15 }}
+                className="mx-auto mb-8 mt-6 max-w-[min(96vw,1180px)] lg:hidden"
+              >
+                <div className="relative">
+                  <div className="absolute -top-3 left-4 h-10 w-10 rotate-12 rounded-md border border-primary/45" />
+                  <div className="absolute -right-2 top-10 h-12 w-12 rounded-full border border-primary-glow/45" />
+                  <div className="absolute -bottom-2 left-1/4 h-8 w-8 rotate-45 bg-primary/15" />
+                  <img
+                    src={heroMockup}
+                    alt="Site profissional exibido em notebook e celular"
+                    className="relative z-10 w-full max-h-[360px] object-contain rounded-lg border border-white/10"
+                    loading="eager"
+                  />
+                </div>
+                <StatsCountUp />
+              </motion.div>
+
+              <p className="mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-foreground/85 sm:text-xl lg:text-2xl">
+                Apresentação digital estratégica para profissionais e empresas que entendem que reputação se constrói com consistência — não com pressa.<br />
+              </p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.25 }}
+                className="mt-7 flex justify-center lg:justify-start"
+              >
+                <Button
+                  variant="whatsapp"
+                  size="xl"
+                  className="button-shine"
+                  onClick={() => openQuoteModal()}
+                >
+                  <WhatsAppIcon className="w-5 h-5" />
+                  Conversar sobre meu projeto
+                  <ArrowRight className="w-5 h-5" />
+                </Button>
+              </motion.div>
+
+              {/* Benefits checklist */}
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="mb-9 mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-5 lg:justify-start"
+              >
+                {heroBenefits.map((benefit) => (
+                  <div key={benefit} className="flex items-center gap-2 text-sm sm:text-base text-muted-foreground">
+                    <CheckCircle className="w-4 h-4 text-primary shrink-0" />
+                    <span>{benefit}</span>
+                  </div>
+                ))}
+              </motion.div>
+
+              {/* CTAs */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
+                <Button variant="heroOutline" size="lg" asChild>
+                  <a href="#servicos">
+                    Ver Serviços
+                  </a>
+                </Button>
+                <Button variant="outline" size="lg" asChild>
+                  <a href="#projetos">
+                    Ver Portfólio
+                  </a>
+                </Button>
+              </motion.div>
+            </div>
+
+            {/* Hero Mockup Image - Desktop */}
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.15 }}
+              className="hidden lg:block"
+            >
+              <div className="relative">
+                <div className="absolute -left-5 top-8 h-16 w-16 rotate-12 rounded-lg border border-primary/45" />
+                <div className="absolute -right-4 top-1/4 h-20 w-20 rounded-full border border-primary-glow/45" />
+                <div className="absolute bottom-8 left-8 h-10 w-10 rotate-45 bg-primary/15" />
+                <div className="absolute right-16 -bottom-3 h-8 w-24 rounded-full border border-white/15" />
+                <img
+                  src={heroMockup}
+                  alt="Site profissional exibido em notebook e celular"
+                  className="relative z-10 w-full max-h-[300px] xl:max-h-[340px] object-contain rounded-lg border border-white/10"
+                  loading="eager"
+                />
+              </div>
+              <StatsCountUp />
+            </motion.div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

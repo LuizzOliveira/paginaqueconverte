@@ -1,0 +1,82 @@
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, CheckCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { openQuoteModal } from "@/components/QuoteModal";
+
+export function CTASection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const benefits = [
+    "Atendimento consultivo",
+    "Projeto sob medida",
+  ];
+
+  return (
+    <section id="contato" className="section-shell section-focus-b" ref={ref}>
+      <div className="section-container">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="relative max-w-4xl mx-auto"
+        >
+          <div className="absolute inset-0 rounded-2xl bg-primary/10 blur-3xl" />
+
+          <div className="premium-card relative overflow-hidden rounded-2xl border-primary/15 p-8 text-center sm:p-12 lg:p-16">
+            <div className="relative z-10">
+              <span className="section-eyebrow mb-6">
+                Próximo passo
+              </span>
+              <h2 className="mx-auto mb-6 max-w-4xl text-3xl font-black leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl">
+                Quando alguém pesquisa o seu nome,{" "}
+                <span className="gradient-text">o que essa pessoa encontra</span>?
+              </h2>
+
+              <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Se a resposta não está à altura do seu trabalho, vale a pena conversarmos. Sem proposta pronta, sem pressão — apenas uma conversa para entender o seu cenário.
+              </p>
+
+              <div className="mb-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
+                {benefits.map((benefit, index) => (
+                  <motion.div
+                    key={benefit}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
+                    className="flex items-center gap-2 text-sm sm:text-base text-foreground/80 font-medium"
+                  >
+                    <CheckCircle className="w-5 h-5 text-primary" />
+                    {benefit}
+                  </motion.div>
+                ))}
+              </div>
+
+              <Button
+                variant="whatsapp"
+                size="2xl"
+                className="button-shine"
+                onClick={() => openQuoteModal()}
+              >
+                <WhatsAppIcon className="w-6 h-6" />
+                Iniciar uma conversa
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={isInView ? { opacity: 1 } : {}}
+                transition={{ duration: 0.5, delay: 0.6 }}
+                className="mt-6 text-sm text-muted-foreground"
+              >
+                Atendimento direto, sem intermediários e sem automações.
+              </motion.p>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
