@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { openQuoteModal } from "@/components/QuoteModal";
 
 const navLinks = [
-  { to: "#problemas", label: "O Problema" },
   { to: "#servicos", label: "Serviços" },
   { to: "#projetos", label: "Projetos" },
   { to: "#como-funciona", label: "Como Funciona" },
