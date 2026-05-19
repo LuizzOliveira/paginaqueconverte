@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect } from "react";
 
-type Theme = "dark";
+type Theme = "light";
 
 type ThemeProviderProps = {
   children: React.ReactNode;
@@ -13,7 +13,7 @@ type ThemeProviderState = {
 };
 
 const initialState: ThemeProviderState = {
-  theme: "dark",
+  theme: "light",
   setTheme: () => null,
 };
 
@@ -26,16 +26,15 @@ export function ThemeProvider({
 }: ThemeProviderProps) {
   useEffect(() => {
     const root = window.document.documentElement;
-
-    root.classList.remove("light");
-    root.classList.add("dark");
-    localStorage.setItem(storageKey, "dark");
+    root.classList.remove("dark");
+    root.classList.add("light");
+    localStorage.setItem(storageKey, "light");
   }, [storageKey]);
 
   const value = {
-    theme: "dark" as const,
+    theme: "light" as const,
     setTheme: () => {
-      localStorage.setItem(storageKey, "dark");
+      localStorage.setItem(storageKey, "light");
     },
   };
 
@@ -48,9 +47,7 @@ export function ThemeProvider({
 
 export const useTheme = () => {
   const context = useContext(ThemeProviderContext);
-
   if (context === undefined)
     throw new Error("useTheme must be used within a ThemeProvider");
-
   return context;
 };
