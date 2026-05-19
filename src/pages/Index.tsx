@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
-import { ProblemSection } from "@/components/ProblemSection";
+
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { TargetAudienceSection } from "@/components/TargetAudienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -59,7 +59,7 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
-        <ProblemSection />
+        <TargetAudienceSection />
         <TargetAudienceSection />
         <ProjectsSection />
         <BenefitsSection />
