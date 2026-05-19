@@ -49,6 +49,8 @@ export function Header() {
 
         {/* Mobile Toggle */}
         <button
+          aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={isMobileMenuOpen}
           className="rounded-xl border border-border/60 bg-background/80 p-2 text-foreground backdrop-blur lg:hidden"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

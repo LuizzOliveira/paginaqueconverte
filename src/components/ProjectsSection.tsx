@@ -222,6 +222,7 @@ export function ProjectsSection() {
               <Button
                 variant="outline"
                 size="icon"
+                aria-label="Fechar preview"
                 className="bg-background/80 backdrop-blur-sm"
                 onClick={() => setPreviewUrl(null)}
               >
