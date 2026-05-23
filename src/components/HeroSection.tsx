@@ -24,46 +24,58 @@ function StatsCountUp() {
       className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto mt-4"
     >
       <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl glass-card border border-border/60 shadow-[0_10px_40px_-20px_hsl(var(--primary)/0.25)]">
-        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">{profissionais}</p>
+        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">
+          {profissionais}
+        </p>
         <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">Profissionais atendidos</p>
+        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">
+          Profissionais atendidos
+        </p>
       </div>
       <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl glass-card border border-border/60 shadow-[0_10px_40px_-20px_hsl(var(--primary)/0.25)]">
-        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">{dias}<span className="text-xs sm:text-base ml-0.5 align-top">dias</span></p>
+        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">
+          {dias}
+          <span className="text-xs sm:text-base ml-0.5 align-top">dias</span>
+        </p>
         <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">Prazo de entrega</p>
+        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">
+          Prazo de entrega
+        </p>
       </div>
       <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl glass-card border border-border/60 shadow-[0_10px_40px_-20px_hsl(var(--primary)/0.25)]">
-        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">{satisfacao}%</p>
+        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">
+          {satisfacao}%
+        </p>
         <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">Satisfação garantida</p>
+        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">
+          Satisfação garantida
+        </p>
       </div>
     </motion.div>
   );
 }
 
-const heroBenefits = [
-  "Projeto sob medida",
-  "Foco em credibilidade",
-  "Atendimento consultivo",
-];
+const heroBenefits = ["Projeto sob medida", "Foco em credibilidade", "Atendimento consultivo"];
 
 export function HeroSection() {
   return (
     <section className="relative flex items-center hero-gradient overflow-hidden pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24 lg:pt-12">
       {/* Grid Pattern */}
-      <div className="absolute inset-0 opacity-[0.02]" style={{
-        backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
-        backgroundSize: '60px 60px'
-      }} />
+      <div
+        className="absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
+          backgroundSize: "60px 60px",
+        }}
+      />
 
       <div className="section-container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="max-w-6xl mx-auto">
-
+          className="max-w-6xl mx-auto"
+        >
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
             <div className="text-center lg:text-left">
               <span className="mb-5 inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
@@ -71,9 +83,9 @@ export function HeroSection() {
               </span>
               {/* Headline */}
               <h1 className="font-display text-5xl leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                Sites <em className="italic">profissionais</em> para especialistas que valorizam a <span className="gradient-text">credibilidade</span>.
+                Sites <em className="italic">profissionais</em> para especialistas que valorizam a{" "}
+                <span className="gradient-text">credibilidade</span>.
               </h1>
-
 
               {/* Hero Mockup Image - Mobile */}
               <motion.div
@@ -95,13 +107,14 @@ export function HeroSection() {
                     decoding="async"
                     className="relative z-10 w-full max-h-[420px] object-cover rounded-2xl border border-white/10 shadow-2xl"
                   />
-
                 </div>
                 <StatsCountUp />
               </motion.div>
 
               <p className="mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-foreground/85 sm:text-xl lg:text-2xl">
-                Apresentação digital estratégica para profissionais e empresas que entendem que reputação se constrói com consistência — não com pressa.<br />
+                Apresentação digital estratégica para profissionais e empresas que entendem que reputação se constrói
+                com consistência — não com pressa.
+                <br />
               </p>
 
               <motion.div
@@ -110,12 +123,7 @@ export function HeroSection() {
                 transition={{ duration: 0.6, delay: 0.25 }}
                 className="mt-7 flex justify-center lg:justify-start"
               >
-                <Button
-                  variant="whatsapp"
-                  size="xl"
-                  className="button-shine"
-                  onClick={() => openQuoteModal()}
-                >
+                <Button variant="whatsapp" size="xl" className="button-shine" onClick={() => openQuoteModal()}>
                   <WhatsAppIcon className="w-5 h-5" />
                   Conversar sobre meu projeto
                   <ArrowRight className="w-5 h-5" />
@@ -138,7 +146,7 @@ export function HeroSection() {
               </motion.div>
 
               {/* CTAs */}
-              <motion.div
+              {/* <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
@@ -153,7 +161,7 @@ export function HeroSection() {
                     Ver Portfólio
                   </a>
                 </Button>
-              </motion.div>
+              </motion.div> */}
             </div>
 
             {/* Hero Mockup Image - Desktop */}
