@@ -61,7 +61,7 @@ export function CTASection() {
                 onClick={() => openQuoteModal()}
               >
                 <WhatsAppIcon className="w-6 h-6" />
-                Iniciar uma conversa
+                Quero meu site profissional
                 <ArrowRight className="w-5 h-5" />
               </Button>
 
