@@ -125,7 +125,7 @@ export function HeroSection() {
               >
                 <Button variant="whatsapp" size="xl" className="button-shine" onClick={() => openQuoteModal()}>
                   <WhatsAppIcon className="w-5 h-5" />
-                  Conversar sobre meu projeto
+                  Solicitar orçamento
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </motion.div>
