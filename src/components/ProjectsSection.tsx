@@ -196,7 +196,7 @@ export function ProjectsSection() {
               onClick={() => openQuoteModal()}
             >
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
-              <span>Conversar sobre meu projeto</span>
+              <span>Solicitar orçamento</span>
             </Button>
           </motion.div>
         </div>
