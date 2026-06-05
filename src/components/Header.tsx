@@ -42,7 +42,7 @@ export function Header() {
         <div className="hidden lg:block ml-6">
           <Button variant="whatsapp" size="sm" onClick={() => openQuoteModal()}>
             <WhatsAppIcon className="w-4 h-4" />
-            Conversar
+            Solicitar orçamento
           </Button>
         </div>
 
@@ -85,7 +85,7 @@ export function Header() {
                 }}
               >
                 <WhatsAppIcon className="w-4 h-4" />
-                Conversar
+                Solicitar orçamento
               </Button>
             </nav>
           </motion.div>
