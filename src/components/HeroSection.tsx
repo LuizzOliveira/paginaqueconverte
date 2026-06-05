@@ -83,9 +83,10 @@ export function HeroSection() {
               </span>
               {/* Headline */}
               <h1 className="font-display text-5xl leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                Sites <em className="italic">profissionais</em> para especialistas que valorizam a{" "}
-                <span className="gradient-text">credibilidade</span>.
+                Sites <em className="italic">profissionais</em> que fortalecem sua{" "}
+                <span className="gradient-text">credibilidade</span> e atraem clientes.
               </h1>
+              
 
               {/* Hero Mockup Image - Mobile */}
               <motion.div
@@ -112,8 +113,7 @@ export function HeroSection() {
               </motion.div>
 
               <p className="mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-foreground/85 sm:text-xl lg:text-2xl">
-                Apresentação digital estratégica para profissionais e empresas que entendem que reputação se constrói
-                com consistência — não com pressa.
+                Presença digital estratégica para profissionais e empresas que desejam transmitir credibilidade e converter visitantes em oportunidades reais.
                 <br />
               </p>
 
