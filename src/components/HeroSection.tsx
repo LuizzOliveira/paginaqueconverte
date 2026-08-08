@@ -92,9 +92,6 @@ export function HeroSection() {
         >
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
             <div className="text-center lg:text-left">
-              <span className="mb-5 inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
-                Design estratégico · Saúde & bem-estar
-              </span>
               {/* Headline */}
               <h1 className="font-display text-5xl leading-[1.02] tracking-tight text-primary-foreground sm:text-6xl lg:text-7xl">
                 Sites <em className="italic">profissionais</em> que fortalecem sua{" "}
