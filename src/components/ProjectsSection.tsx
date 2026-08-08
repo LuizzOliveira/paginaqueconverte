@@ -6,8 +6,19 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { openQuoteModal } from "@/components/QuoteModal";
 
-import barbaraPreview from "@/assets/preview-barbara-isayas.webp";
+import lucianamotaPreview from "@/assets/preview-lucianamota.webp";
+import adrielleGalvaoPreview from "@/assets/preview-adrielle-galvao.webp";
 import jacintaPreview from "@/assets/preview-jacinta-santana.webp";
+import julianeMaphuzPreview from "@/assets/preview-juliane-maphuz.webp";
+import brunaMelgarPreview from "@/assets/preview-bruna-melgar.webp";
+import deniseFernandesPreview from "@/assets/preview-denise-fernandes.webp";
+import kellyBernardoPreview from "@/assets/preview-kelly-bernardo.webp";
+import lucianamotaPsiPreview from "@/assets/preview-lucianamota-psi.webp";
+import kevilynPreview from "@/assets/preview-kevilyn.webp";
+import samantaSouzaPreview from "@/assets/preview-samanta-souza.webp";
+import thallyMakeupPreview from "@/assets/preview-thally-makeup.webp";
+import cristalLimpezaPreview from "@/assets/preview-cristal-limpeza.webp";
+import barbaraPreview from "@/assets/preview-barbara-isayas.webp";
 import ldaPreview from "@/assets/preview-lda-turismo.webp";
 
 const AUTO_SCROLL_SPEED = 60;
@@ -15,6 +26,95 @@ const CARD_WIDTH = 360;
 const CARD_GAP = 28;
 
 const projects = [
+  // Psicologia
+  {
+    title: "Luciana Mota",
+    description: "Site para psicóloga infantil especialista em ABA e Desenvolvimento Infantil.",
+    tags: ["Psicologia"],
+    link: "https://www.lucianamota.com.br/",
+    preview: lucianamotaPreview,
+  },
+  {
+    title: "Adrielle Galvão",
+    description: "Página profissional para psicóloga clínica.",
+    tags: ["Psicologia"],
+    link: "https://psi-adrielle-galvao.vercel.app/",
+    preview: adrielleGalvaoPreview,
+  },
+  {
+    title: "Jacinta Santana",
+    description: "Página de venda profissional para especialista em saúde mental e terapia.",
+    tags: ["Psicologia"],
+    link: "https://jacinta-santana-psi.vercel.app/",
+    preview: jacintaPreview,
+  },
+  {
+    title: "Juliane Maphuz",
+    description: "Site profissional para psicóloga clínica.",
+    tags: ["Psicologia"],
+    link: "https://psi-juliane-maphuz.vercel.app/",
+    preview: julianeMaphuzPreview,
+  },
+  {
+    title: "Bruna Melgar",
+    description: "Site profissional para psicóloga.",
+    tags: ["Psicologia"],
+    link: "https://psi-bruna-melgar.vercel.app/",
+    preview: brunaMelgarPreview,
+  },
+  {
+    title: "Denise Fernandes",
+    description: "Página profissional para psicóloga.",
+    tags: ["Psicologia"],
+    link: "https://psi-denise-fernandes.vercel.app/",
+    preview: deniseFernandesPreview,
+  },
+  {
+    title: "Kelly Bernardo",
+    description: "Site para psicóloga clínica.",
+    tags: ["Psicologia"],
+    link: "https://www.kellybernardopsi.com.br/",
+    preview: kellyBernardoPreview,
+  },
+  {
+    title: "Luciana Mota Psi",
+    description: "Landing page para psicóloga especialista em ABA.",
+    tags: ["Psicologia"],
+    link: "https://lucianamota-psi.vercel.app/",
+    preview: lucianamotaPsiPreview,
+  },
+  // Nutrição
+  {
+    title: "Kevilyn Nutrição",
+    description: "Site profissional para nutricionista.",
+    tags: ["Nutrição"],
+    link: "https://nutri-kevilyn.vercel.app/",
+    preview: kevilynPreview,
+  },
+  {
+    title: "Samanta Souza",
+    description: "Página profissional para nutricionista.",
+    tags: ["Nutrição"],
+    link: "https://nutri-samanta-souza.vercel.app/",
+    preview: samantaSouzaPreview,
+  },
+  // Beleza / Maquiagem
+  {
+    title: "Thally Makeup",
+    description: "Loja e site para especialista em maquiagem e beleza.",
+    tags: ["Beleza", "Maquiagem"],
+    link: "https://thally-makeup.vercel.app/",
+    preview: thallyMakeupPreview,
+  },
+  // Serviços / Limpeza
+  {
+    title: "Cristal Soluções em Limpeza",
+    description: "Site institucional para empresa de serviços de limpeza.",
+    tags: ["Serviços", "Limpeza"],
+    link: "https://www.cristalsolucoesemlimpeza.com.br/",
+    preview: cristalLimpezaPreview,
+  },
+  // Saúde / Profissional
   {
     title: "Dra. Bárbara Isayas",
     description: "Site para especialista em cuidados estéticos e saúde.",
@@ -22,17 +122,11 @@ const projects = [
     link: "https://dra-barbara-isayas.vercel.app/",
     preview: barbaraPreview,
   },
-  {
-    title: "Psi. Jacinta Santana",
-    description: "Página de venda profissional para especialista em saúde mental e terapia.",
-    tags: ["Saúde", "Profissional"],
-    link: "https://jacinta-santana-psi.vercel.app/",
-    preview: jacintaPreview,
-  },
+  // Turismo
   {
     title: "LDA Turismo",
     description: "Site profissional para empresa de turismo e viagens.",
-    tags: ["Turismo", "Profissional"],
+    tags: ["Turismo"],
     link: "https://ldaturismo.com/",
     preview: ldaPreview,
   },
@@ -106,7 +200,7 @@ export function ProjectsSection() {
             </h2>
 
             <p className="section-lead">
-              Projetos no ar, construídos para profissionais e empresas que tratam sua presença digital com seriedade.
+              Projetos no ar, organizados por nicho e construídos para profissionais que tratam sua presença digital com seriedade.
             </p>
           </motion.div>
         </div>
