@@ -8,6 +8,11 @@ export type GoogleSheetsLead = {
   empresa: string;
   mensagem: string;
   servico: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_term?: string;
+  gclid?: string;
 };
 
 export async function sendLeadToGoogleSheets(dados: GoogleSheetsLead) {
@@ -27,3 +32,4 @@ export async function sendLeadToGoogleSheets(dados: GoogleSheetsLead) {
     throw error;
   }
 }
+

@@ -1,12 +1,16 @@
 import { motion } from "framer-motion";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { openQuoteModal } from "@/components/QuoteModal";
+import { trackWhatsAppClick } from "@/lib/tracking";
 
 export function FloatingWhatsApp() {
   return (
     <motion.button
       type="button"
-      onClick={() => openQuoteModal()}
+      onClick={() => {
+        trackWhatsAppClick("floating_button");
+        openQuoteModal();
+      }}
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}
       transition={{
@@ -21,3 +25,4 @@ export function FloatingWhatsApp() {
     </motion.button>
   );
 }
+

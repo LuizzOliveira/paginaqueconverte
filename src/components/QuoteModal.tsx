@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { sendLeadToGoogleSheets } from "@/lib/googleSheets";
+import { getUtmParams, trackLeadConversion } from "@/lib/tracking";
 
 const WHATSAPP_NUMBER = "5567999344020";
 const QUOTE_MODAL_EVENT = "open-quote-modal";
@@ -114,6 +115,7 @@ export function QuoteModal() {
     const objective = form.objective.trim();
 
     const service = selectedService?.trim();
+    const utm = getUtmParams();
 
     const message = service
       ? `Olá, meu nome é ${name}, trabalho com ${work}, tenho interesse no serviço ${service} e preciso de um site para ${objective}. Gostaria de fazer um orçamento!`
@@ -127,6 +129,14 @@ export function QuoteModal() {
         empresa: work,
         mensagem: objective,
         servico: service || "CTA geral",
+        ...utm,
+      });
+
+      // Dispara o evento de conversão para Google Ads / GTM
+      trackLeadConversion(undefined, {
+        servico: service || "CTA geral",
+        nome: name,
+        email: email,
       });
 
       setForm(initialForm);
