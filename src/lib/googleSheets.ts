@@ -19,10 +19,14 @@ export async function sendLeadToGoogleSheets(dados: GoogleSheetsLead) {
   try {
     const response = await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
       method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(dados),
     });
 
-    if (!response.ok) {
+    if (response.type !== "opaque" && !response.ok) {
       throw new Error(`Google Sheets request failed with status ${response.status}`);
     }
 

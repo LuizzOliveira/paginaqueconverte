@@ -146,19 +146,20 @@ export function QuoteModal() {
         nome: name,
         email: email,
       });
-
-      setForm(initialForm);
-      setErrors({});
-      setSubmitStatus("success");
-
-      window.setTimeout(() => {
-        window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      }, 900);
-    } catch {
-      setSubmitStatus("error");
-    } finally {
-      setIsSubmitting(false);
+    } catch (e) {
+      console.error("Erro no rastreamento/planilha:", e);
+      // Ignora erro para não bloquear o WhatsApp
     }
+
+    setForm(initialForm);
+    setErrors({});
+    setSubmitStatus("success");
+
+    window.setTimeout(() => {
+      window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }, 900);
+    
+    setIsSubmitting(false);
   };
 
   const handleOpenChange = (nextOpen: boolean) => {
