@@ -97,7 +97,7 @@ export function HeroSection() {
                 Sites <em className="italic">profissionais</em> que fortalecem sua{" "}
                 <span className="text-accent">credibilidade</span> e atraem clientes.
               </h1>
-              
+
 
               {/* Hero Mockup Image - Mobile */}
               <motion.div
@@ -136,7 +136,7 @@ export function HeroSection() {
               >
                 <Button variant="whatsapp" size="xl" className="button-shine" onClick={() => openQuoteModal()}>
                   <WhatsAppIcon className="w-5 h-5" />
-                  Solicitar orçamento
+                  Quero meu site profissional
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </motion.div>
