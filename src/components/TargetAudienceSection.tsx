@@ -15,7 +15,7 @@ export function TargetAudienceSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="section-shell section-focus-b" ref={ref}>
+    <section id="para-quem" className="section-shell section-focus-b" ref={ref}>
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
