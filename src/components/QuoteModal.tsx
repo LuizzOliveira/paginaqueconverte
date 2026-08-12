@@ -5,9 +5,11 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { sendLeadToGoogleSheets } from "@/lib/googleSheets";
 import { getUtmParams, trackLeadConversion } from "@/lib/tracking";
+import { Link } from "react-router-dom";
 
 const WHATSAPP_NUMBER = "5567999344020";
 const QUOTE_MODAL_EVENT = "open-quote-modal";
@@ -22,6 +24,7 @@ type FormState = {
   whatsapp: string;
   work: string;
   objective: string;
+  termsAccepted: boolean;
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
@@ -42,6 +45,7 @@ const initialForm: FormState = {
   whatsapp: "",
   work: "",
   objective: "",
+  termsAccepted: false,
 };
 
 export function QuoteModal() {
@@ -89,11 +93,15 @@ export function QuoteModal() {
       nextErrors.objective = "Informe o objetivo do site.";
     }
 
+    if (!form.termsAccepted) {
+      nextErrors.termsAccepted = "Você precisa aceitar os termos de uso e a política de privacidade.";
+    }
+
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleChange = (field: keyof FormState, value: string) => {
+  const handleChange = (field: keyof FormState, value: string | boolean) => {
     setForm((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
   };
@@ -198,7 +206,7 @@ export function QuoteModal() {
                 value={form.name}
                 onChange={(event) => handleChange("name", event.target.value)}
                 placeholder="Seu nome"
-                className="h-12 rounded-xl border-border/80 bg-secondary/70 text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
+                className="h-12 rounded-xl border-border bg-background text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
               />
               {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
             </div>
@@ -212,7 +220,7 @@ export function QuoteModal() {
                   value={form.email}
                   onChange={(event) => handleChange("email", event.target.value)}
                   placeholder="Seu e-mail"
-                  className="h-12 rounded-xl border-border/80 bg-secondary/70 text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
+                  className="h-12 rounded-xl border-border bg-background text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
                 />
                 {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
               </div>
@@ -225,7 +233,7 @@ export function QuoteModal() {
                   value={form.whatsapp}
                   onChange={(event) => handleChange("whatsapp", event.target.value)}
                   placeholder="Seu WhatsApp"
-                  className="h-12 rounded-xl border-border/80 bg-secondary/70 text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
+                  className="h-12 rounded-xl border-border bg-background text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
                 />
                 {errors.whatsapp && <p className="text-sm text-destructive">{errors.whatsapp}</p>}
               </div>
@@ -238,7 +246,7 @@ export function QuoteModal() {
                 value={form.work}
                 onChange={(event) => handleChange("work", event.target.value)}
                 placeholder="Ex: estética, advocacia, loja, saúde, serviços..."
-                className="h-12 rounded-xl border-border/80 bg-secondary/70 text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
+                className="h-12 rounded-xl border-border bg-background text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
               />
               {errors.work && <p className="text-sm text-destructive">{errors.work}</p>}
             </div>
@@ -250,9 +258,33 @@ export function QuoteModal() {
                 value={form.objective}
                 onChange={(event) => handleChange("objective", event.target.value)}
                 placeholder="Ex: vender meus produtos, captar clientes, apresentar meus serviços..."
-                className="min-h-28 resize-none rounded-xl border-border/80 bg-secondary/70 text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
+                className="min-h-28 resize-none rounded-xl border-border bg-background text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
               />
               {errors.objective && <p className="text-sm text-destructive">{errors.objective}</p>}
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex flex-row items-start space-x-3 rounded-md py-1">
+                <Checkbox 
+                  id="termsAccepted" 
+                  checked={form.termsAccepted}
+                  onCheckedChange={(checked) => handleChange("termsAccepted", checked === true)}
+                  className="mt-1"
+                />
+                <div className="space-y-1 leading-none">
+                  <Label htmlFor="termsAccepted" className="text-sm font-medium leading-normal text-muted-foreground">
+                    Eu autorizo o contato e concordo com a{" "}
+                    <Link to="/privacidade" onClick={() => handleOpenChange(false)} className="text-primary underline hover:text-primary/80">
+                      política de privacidade
+                    </Link>{" "}
+                    e{" "}
+                    <Link to="/termos-de-uso" onClick={() => handleOpenChange(false)} className="text-primary underline hover:text-primary/80">
+                      termos de uso
+                    </Link>.
+                  </Label>
+                </div>
+              </div>
+              {errors.termsAccepted && <p className="text-sm text-destructive">{errors.termsAccepted}</p>}
             </div>
 
             {submitStatus === "success" && (

@@ -62,7 +62,7 @@ export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative flex items-center overflow-hidden bg-primary pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24 lg:pt-12"
+      className="relative flex items-center overflow-hidden bg-primary pb-16 pt-24 sm:pb-20 sm:pt-28 lg:pb-24 lg:pt-36 xl:pt-40"
       style={{
         backgroundImage: `url(${heroBackground.url})`,
         backgroundSize: "cover",
