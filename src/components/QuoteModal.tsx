@@ -130,7 +130,8 @@ export function QuoteModal() {
       : `Olá, meu nome é ${name}, trabalho com ${work}, preciso de um site para ${objective}. Gostaria de fazer um orçamento!`;
 
     try {
-      await sendLeadToGoogleSheets({
+      // Executa de forma assíncrona (sem await) para não travar a tela
+      sendLeadToGoogleSheets({
         nome: name,
         email,
         whatsapp,
@@ -138,7 +139,7 @@ export function QuoteModal() {
         mensagem: objective,
         servico: service || "CTA geral",
         ...utm,
-      });
+      }).catch(e => console.error("Erro na planilha:", e));
 
       // Dispara o evento de conversão para Google Ads / GTM
       trackLeadConversion(undefined, {
@@ -155,9 +156,10 @@ export function QuoteModal() {
     setErrors({});
     setSubmitStatus("success");
 
+    // Reduzido o tempo de espera para ficar quase instantâneo
     window.setTimeout(() => {
       window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    }, 900);
+    }, 200);
     
     setIsSubmitting(false);
   };
