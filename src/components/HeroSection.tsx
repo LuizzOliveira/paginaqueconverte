@@ -5,7 +5,6 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useCountUp } from "@/hooks/useCountUp";
 import heroMockup from "@/assets/hero-doctor.jpg";
-import heroBackground from "@/assets/hero-background.jpg.asset.json";
 import { openQuoteModal } from "@/components/QuoteModal";
 
 function StatsCountUp() {
@@ -24,31 +23,31 @@ function StatsCountUp() {
       transition={{ duration: 0.6 }}
       className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto mt-4"
     >
-      <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl bg-primary-foreground/10 border border-primary-foreground/15 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.3)] backdrop-blur-sm">
-        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-accent tracking-tight leading-none">
+      <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl glass-card border border-border/60 shadow-[0_10px_40px_-20px_hsl(var(--primary)/0.25)]">
+        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">
           {profissionais}
         </p>
-        <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
-        <p className="text-[9px] sm:text-[11px] text-primary-foreground/70 mt-2 font-semibold uppercase leading-tight">
+        <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">
           Profissionais atendidos
         </p>
       </div>
-      <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl bg-primary-foreground/10 border border-primary-foreground/15 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.3)] backdrop-blur-sm">
-        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-accent tracking-tight leading-none">
+      <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl glass-card border border-border/60 shadow-[0_10px_40px_-20px_hsl(var(--primary)/0.25)]">
+        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">
           {dias}
-          <span className="text-xs sm:text-base ml-0.5 align-top text-primary-foreground/70">dias</span>
+          <span className="text-xs sm:text-base ml-0.5 align-top">dias</span>
         </p>
-        <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
-        <p className="text-[9px] sm:text-[11px] text-primary-foreground/70 mt-2 font-semibold uppercase leading-tight">
+        <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">
           Prazo de entrega
         </p>
       </div>
-      <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl bg-primary-foreground/10 border border-primary-foreground/15 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.3)] backdrop-blur-sm">
-        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-accent tracking-tight leading-none">
+      <div className="text-center px-2 py-3 sm:px-4 sm:py-4 rounded-xl glass-card border border-border/60 shadow-[0_10px_40px_-20px_hsl(var(--primary)/0.25)]">
+        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text tracking-tight leading-none">
           {satisfacao}%
         </p>
-        <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
-        <p className="text-[9px] sm:text-[11px] text-primary-foreground/70 mt-2 font-semibold uppercase leading-tight">
+        <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">
           Satisfação garantida
         </p>
       </div>
@@ -60,26 +59,12 @@ const heroBenefits = ["Projeto sob medida", "Foco em credibilidade", "Atendiment
 
 export function HeroSection() {
   return (
-    <section
-      id="inicio"
-      className="relative flex items-center overflow-hidden bg-primary pb-16 pt-24 sm:pb-20 sm:pt-28 lg:pb-24 lg:pt-36 xl:pt-40"
-      style={{
-        backgroundImage: `url(${heroBackground.url})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      {/* Dark overlay for readability */}
-      <div className="absolute inset-0 bg-primary/70" />
-
-      {/* Gradient vignette for depth */}
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-transparent to-primary/60" />
-
+    <section className="relative flex items-center hero-gradient overflow-hidden pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24 lg:pt-12">
       {/* Grid Pattern */}
       <div
-        className="absolute inset-0 opacity-[0.03]"
+        className="absolute inset-0 opacity-[0.02]"
         style={{
-          backgroundImage: `linear-gradient(hsl(33 38% 96%) 1px, transparent 1px), linear-gradient(90deg, hsl(33 38% 96%) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
           backgroundSize: "60px 60px",
         }}
       />
@@ -93,12 +78,15 @@ export function HeroSection() {
         >
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
             <div className="text-center lg:text-left">
+              <span className="mb-5 inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
+                Design estratégico · Saúde & bem-estar
+              </span>
               {/* Headline */}
-              <h1 className="font-display text-5xl leading-[1.02] tracking-tight text-primary-foreground sm:text-6xl lg:text-7xl">
+              <h1 className="font-display text-5xl leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
                 Sites <em className="italic">profissionais</em> que fortalecem sua{" "}
-                <span className="text-accent">credibilidade</span> e atraem clientes.
+                <span className="gradient-text">credibilidade</span> e atraem clientes.
               </h1>
-
+              
 
               {/* Hero Mockup Image - Mobile */}
               <motion.div
@@ -108,9 +96,9 @@ export function HeroSection() {
                 className="mx-auto mb-8 mt-6 max-w-[min(96vw,1180px)] lg:hidden"
               >
                 <div className="relative">
-                  <div className="absolute -top-3 left-4 h-10 w-10 rotate-12 rounded-md border border-accent/45" />
-                  <div className="absolute -right-2 top-10 h-12 w-12 rounded-full border border-accent/45" />
-                  <div className="absolute -bottom-2 left-1/4 h-8 w-8 rotate-45 bg-accent/15" />
+                  <div className="absolute -top-3 left-4 h-10 w-10 rotate-12 rounded-md border border-primary/45" />
+                  <div className="absolute -right-2 top-10 h-12 w-12 rounded-full border border-primary-glow/45" />
+                  <div className="absolute -bottom-2 left-1/4 h-8 w-8 rotate-45 bg-primary/15" />
                   <img
                     src={heroMockup}
                     alt="Doutora sorrindo em consultório moderno"
@@ -118,13 +106,13 @@ export function HeroSection() {
                     height={1280}
                     fetchPriority="high"
                     decoding="async"
-                    className="relative z-10 w-full max-h-[420px] object-cover rounded-2xl border border-primary-foreground/10 shadow-2xl"
+                    className="relative z-10 w-full max-h-[420px] object-cover rounded-2xl border border-white/10 shadow-2xl"
                   />
                 </div>
                 <StatsCountUp />
               </motion.div>
 
-              <p className="mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-primary-foreground/85 sm:text-xl lg:text-2xl">
+              <p className="mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-foreground/85 sm:text-xl lg:text-2xl">
                 Presença digital estratégica para profissionais e empresas que desejam transmitir credibilidade e converter visitantes em oportunidades reais.
                 <br />
               </p>
@@ -137,7 +125,7 @@ export function HeroSection() {
               >
                 <Button variant="whatsapp" size="xl" className="button-shine" onClick={() => openQuoteModal()}>
                   <WhatsAppIcon className="w-5 h-5" />
-                  Quero meu site profissional
+                  Solicitar orçamento
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </motion.div>
@@ -150,8 +138,8 @@ export function HeroSection() {
                 className="mb-9 mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-5 lg:justify-start"
               >
                 {heroBenefits.map((benefit) => (
-                  <div key={benefit} className="flex items-center gap-2 text-sm sm:text-base text-primary-foreground/80">
-                    <CheckCircle className="w-4 h-4 text-accent shrink-0" />
+                  <div key={benefit} className="flex items-center gap-2 text-sm sm:text-base text-muted-foreground">
+                    <CheckCircle className="w-4 h-4 text-primary shrink-0" />
                     <span>{benefit}</span>
                   </div>
                 ))}
@@ -184,10 +172,10 @@ export function HeroSection() {
               className="hidden lg:block"
             >
               <div className="relative">
-                <div className="absolute -left-5 top-8 h-16 w-16 rotate-12 rounded-lg border border-accent/45" />
-                <div className="absolute -right-4 top-1/4 h-20 w-20 rounded-full border border-accent/45" />
-                <div className="absolute bottom-8 left-8 h-10 w-10 rotate-45 bg-accent/15" />
-                <div className="absolute right-16 -bottom-3 h-8 w-24 rounded-full border border-primary-foreground/15" />
+                <div className="absolute -left-5 top-8 h-16 w-16 rotate-12 rounded-lg border border-primary/45" />
+                <div className="absolute -right-4 top-1/4 h-20 w-20 rounded-full border border-primary-glow/45" />
+                <div className="absolute bottom-8 left-8 h-10 w-10 rotate-45 bg-primary/15" />
+                <div className="absolute right-16 -bottom-3 h-8 w-24 rounded-full border border-white/15" />
                 <img
                   src={heroMockup}
                   alt="Site profissional exibido em notebook e celular"
@@ -195,7 +183,7 @@ export function HeroSection() {
                   height={1280}
                   fetchPriority="high"
                   decoding="async"
-                  className="relative z-10 w-full max-h-[300px] xl:max-h-[340px] object-contain rounded-lg border border-primary-foreground/10"
+                  className="relative z-10 w-full max-h-[300px] xl:max-h-[340px] object-contain rounded-lg border border-white/10"
                 />
               </div>
               <StatsCountUp />

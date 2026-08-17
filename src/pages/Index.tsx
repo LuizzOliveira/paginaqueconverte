@@ -1,22 +1,59 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
+
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { TargetAudienceSection } from "@/components/TargetAudienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { SocialProofSection } from "@/components/SocialProofSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
+
 import { FAQSection } from "@/components/FAQSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
-import { useSectionObserver } from "@/hooks/useSectionObserver";
 
 type IndexProps = {
   section?: string;
 };
 
 const Index = () => {
-  const activeSection = useSectionObserver();
+  useEffect(() => {
+    const scrollToSection = (sectionId: string) => {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    };
+
+    const handleScroll = () => {
+      // Handle hash fragment from URL
+      const hash = window.location.hash.replace('#', '');
+      if (hash) {
+        scrollToSection(hash);
+      }
+    };
+
+    // Initial scroll
+    const timeout = window.setTimeout(handleScroll, 500);
+
+    // Listen for hash changes
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash) {
+        window.setTimeout(() => scrollToSection(hash), 500);
+      }
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+
+    return () => {
+      window.clearTimeout(timeout);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
@@ -98,15 +135,15 @@ const Index = () => {
           })}
         </script>
       </Helmet>
-      
-      <Header activeSection={activeSection} />
-      
       <main>
         <HeroSection />
         <TargetAudienceSection />
         <ProjectsSection />
+        <SocialProofSection />
         <BenefitsSection />
         <HowItWorksSection />
+        
+        
         <FAQSection />
         <CTASection />
       </main>
