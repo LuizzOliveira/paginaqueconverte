@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://paginaqueconverte.lovable.app/sitemap.xml
+Sitemap: https://paginaqueconverte.com/sitemap.xml

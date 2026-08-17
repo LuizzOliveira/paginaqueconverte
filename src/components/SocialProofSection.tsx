@@ -6,39 +6,29 @@ import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { openQuoteModal } from "@/components/QuoteModal";
 
-import video1 from "@/assets/depoimentos/depoimento-1.webm.asset.json";
-import video2 from "@/assets/depoimentos/depoimento-2.webm.asset.json";
-import video3 from "@/assets/depoimentos/depoimento-3.webm.asset.json";
-import video4 from "@/assets/depoimentos/depoimento-4.webm.asset.json";
-import video9 from "@/assets/depoimentos/depoimento-9.webm.asset.json";
-import video10 from "@/assets/depoimentos/depoimento-10.webm.asset.json";
-import video11 from "@/assets/depoimentos/depoimento-11.webm.asset.json";
-import video12 from "@/assets/depoimentos/depoimento-12.webm.asset.json";
-import poster1 from "@/assets/depoimentos/poster-1.webp.asset.json";
-import poster2 from "@/assets/depoimentos/poster-2.webp.asset.json";
-import poster3 from "@/assets/depoimentos/poster-3.webp.asset.json";
-import poster4 from "@/assets/depoimentos/poster-4.webp.asset.json";
-import poster9 from "@/assets/depoimentos/poster-9.webp.asset.json";
-import poster10 from "@/assets/depoimentos/poster-10.webp.asset.json";
-import poster11 from "@/assets/depoimentos/poster-11.webp.asset.json";
-import poster12 from "@/assets/depoimentos/poster-12.webp.asset.json";
+import video1 from "@/assets/depoimentos/StoriesIG_luizhso_sites_9VL.mp4";
+import video2 from "@/assets/depoimentos/StoriesIG_luizhso_sites_BZC.mp4";
+import video3 from "@/assets/depoimentos/StoriesIG_luizhso_sites_IL5.mp4";
+import video4 from "@/assets/depoimentos/StoriesIG_luizhso_sites_MJJ.mp4";
+import video5 from "@/assets/depoimentos/StoriesIG_luizhso_sites_QGW.mp4";
+import video6 from "@/assets/depoimentos/StoriesIG_luizhso_sites_V8S.mp4";
+import video7 from "@/assets/depoimentos/StoriesIG_luizhso_sites_VO7.mp4";
 
 type Story = {
   name: string;
   role: string;
   video: string;
-  poster: string;
+  poster?: string;
 };
 
 const stories: Story[] = [
-  { name: "Cliente 1", role: "Depoimento em vídeo", video: video1.url, poster: poster1.url },
-  { name: "Cliente 2", role: "Depoimento em vídeo", video: video2.url, poster: poster2.url },
-  { name: "Cliente 3", role: "Depoimento em vídeo", video: video3.url, poster: poster3.url },
-  { name: "Cliente 4", role: "Depoimento em vídeo", video: video4.url, poster: poster4.url },
-  { name: "Cliente 5", role: "Depoimento em vídeo", video: video9.url, poster: poster9.url },
-  { name: "Cliente 6", role: "Depoimento em vídeo", video: video10.url, poster: poster10.url },
-  { name: "Cliente 7", role: "Depoimento em vídeo", video: video11.url, poster: poster11.url },
-  { name: "Cliente 8", role: "Depoimento em vídeo", video: video12.url, poster: poster12.url },
+  { name: "Cliente 1", role: "Depoimento em vídeo", video: video1 },
+  { name: "Cliente 2", role: "Depoimento em vídeo", video: video2 },
+  { name: "Cliente 3", role: "Depoimento em vídeo", video: video3 },
+  { name: "Cliente 4", role: "Depoimento em vídeo", video: video4 },
+  { name: "Cliente 5", role: "Depoimento em vídeo", video: video5 },
+  { name: "Cliente 6", role: "Depoimento em vídeo", video: video6 },
+  { name: "Cliente 7", role: "Depoimento em vídeo", video: video7 },
 ];
 
 export function SocialProofSection() {
@@ -331,11 +321,17 @@ function StoryPhoneModal({ stories, index, onIndexChange, onClose }: StoryPhoneM
 
           <div className="absolute left-4 right-4 top-[62px] z-20 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <img
-                src={story.poster}
-                alt=""
-                className="h-8 w-8 rounded-full border border-white/40 object-cover"
-              />
+              {story.poster ? (
+                <img
+                  src={story.poster}
+                  alt=""
+                  className="h-8 w-8 rounded-full border border-white/40 object-cover"
+                />
+              ) : (
+                <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/20 text-xs font-semibold text-white backdrop-blur-sm">
+                  {index + 1}
+                </div>
+              )}
               <div className="text-left leading-tight">
                 <p className="text-xs font-semibold text-white">{story.name}</p>
                 <p className="text-[10px] text-white/70">{story.role}</p>
