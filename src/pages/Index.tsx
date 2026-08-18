@@ -56,6 +56,49 @@ const Index = () => {
     };
   }, []);
 
+  // Hook para atualizar URL conforme usuário rola a página
+  useEffect(() => {
+    const sectionIds = [
+      'hero',
+      'audience',
+      'projects',
+      'social-proof',
+      'benefits',
+      'how-it-works',
+      'faq',
+      'cta'
+    ];
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-50% 0px -50% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const sectionId = entry.target.id;
+          if (sectionId && window.location.hash !== `#${sectionId}`) {
+            window.history.replaceState(null, '', `#${sectionId}`);
+          }
+        }
+      });
+    }, observerOptions);
+
+    // Observar todas as seções
+    sectionIds.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
@@ -138,16 +181,30 @@ const Index = () => {
       </Helmet>
       <Header />
       <main>
-        <HeroSection />
-        <TargetAudienceSection />
-        <ProjectsSection />
-        <SocialProofSection />
-        <BenefitsSection />
-        <HowItWorksSection />
-        
-        
-        <FAQSection />
-        <CTASection />
+        <div id="hero">
+          <HeroSection />
+        </div>
+        <div id="audience">
+          <TargetAudienceSection />
+        </div>
+        <div id="projects">
+          <ProjectsSection />
+        </div>
+        <div id="social-proof">
+          <SocialProofSection />
+        </div>
+        <div id="benefits">
+          <BenefitsSection />
+        </div>
+        <div id="how-it-works">
+          <HowItWorksSection />
+        </div>
+        <div id="faq">
+          <FAQSection />
+        </div>
+        <div id="cta">
+          <CTASection />
+        </div>
       </main>
       <Footer />
       <FloatingWhatsApp />
