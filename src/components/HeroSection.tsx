@@ -59,7 +59,7 @@ const heroBenefits = ["Projeto sob medida", "Foco em credibilidade", "Atendiment
 
 export function HeroSection() {
   return (
-    <section className="relative flex items-center hero-gradient overflow-hidden pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24 lg:pt-12">
+    <section className="relative flex items-center hero-gradient overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-28 lg:pb-24 lg:pt-32">
       {/* Grid Pattern */}
       <div
         className="absolute inset-0 opacity-[0.02]"
@@ -78,15 +78,15 @@ export function HeroSection() {
         >
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
             <div className="text-center lg:text-left">
-              <span className="mb-5 inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
+              {/* <span className="mb-5 inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
                 Design estratégico · Saúde & bem-estar
-              </span>
+              </span> */}
               {/* Headline */}
               <h1 className="font-display text-5xl leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
                 Sites <em className="italic">profissionais</em> que fortalecem sua{" "}
                 <span className="gradient-text">credibilidade</span> e atraem clientes.
               </h1>
-              
+
 
               {/* Hero Mockup Image - Mobile */}
               <motion.div

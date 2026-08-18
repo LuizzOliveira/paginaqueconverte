@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     question: "Existe mensalidade para manter a página no ar?",
-    answer: "Sim. Após a entrega, é combinado um valor mensal para manter a página publicada no servidor, acompanhar o funcionamento e fazer pequenas alterações quando necessário. Essa manutenção também cobre correções caso o site apresente algum problema técnico, para você não precisar se preocupar com a parte técnica.",
+    answer: "Não. O investimento é único para a criação e entrega do seu site profissional. Você só terá os custos anuais padrão de hospedagem e domínio, mas não cobramos nenhuma mensalidade recorrente pelo site em si.",
   },
   {
     question: "O site funciona bem no celular?",
