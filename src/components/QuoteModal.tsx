@@ -21,6 +21,7 @@ type FormState = {
   whatsapp: string;
   work: string;
   objective: string;
+  acceptTerms: boolean;
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
@@ -41,6 +42,7 @@ const initialForm: FormState = {
   whatsapp: "",
   work: "",
   objective: "",
+  acceptTerms: false,
 };
 
 export function QuoteModal() {
@@ -88,11 +90,15 @@ export function QuoteModal() {
       nextErrors.objective = "Informe o objetivo do site.";
     }
 
+    if (!form.acceptTerms) {
+      nextErrors.acceptTerms = "Você precisa aceitar os Termos de Uso e a Política de Privacidade.";
+    }
+
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleChange = (field: keyof FormState, value: string) => {
+  const handleChange = (field: keyof FormState, value: string | boolean) => {
     setForm((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
   };
@@ -243,6 +249,26 @@ export function QuoteModal() {
                 className="min-h-28 resize-none rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
               />
               {errors.objective && <p className="text-sm text-destructive">{errors.objective}</p>}
+            </div>
+
+            <div className="space-y-2 pt-2">
+              <div className="flex items-start space-x-3">
+                <input
+                  type="checkbox"
+                  id="quote-terms"
+                  checked={form.acceptTerms}
+                  onChange={(event) => handleChange("acceptTerms", event.target.checked)}
+                  className="mt-1 h-4 w-4 shrink-0 rounded border-border/80 text-primary focus:ring-primary/40"
+                />
+                <Label htmlFor="quote-terms" className="text-sm font-normal leading-relaxed text-muted-foreground cursor-pointer">
+                  Concordo com os{" "}
+                  <a href="/termos" target="_blank" className="text-foreground underline underline-offset-4 hover:text-primary transition-colors">Termos de Uso</a>
+                  {" "}e a{" "}
+                  <a href="/privacidade" target="_blank" className="text-foreground underline underline-offset-4 hover:text-primary transition-colors">Política de Privacidade</a>
+                  , em conformidade com a LGPD.
+                </Label>
+              </div>
+              {errors.acceptTerms && <p className="text-sm text-destructive">{errors.acceptTerms}</p>}
             </div>
 
             {submitStatus === "success" && (
