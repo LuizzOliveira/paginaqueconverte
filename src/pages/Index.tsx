@@ -59,14 +59,14 @@ const Index = () => {
   // Hook para atualizar URL conforme usuário rola a página
   useEffect(() => {
     const sectionIds = [
-      'hero',
-      'audience',
-      'projects',
-      'social-proof',
-      'benefits',
-      'how-it-works',
-      'faq',
-      'cta'
+      'inicio',
+      'publico',
+      'projetos',
+      'prova-social',
+      'beneficios',
+      'como-funciona',
+      'perguntas',
+      'chamada'
     ];
 
     const observerOptions = {
@@ -181,28 +181,28 @@ const Index = () => {
       </Helmet>
       <Header />
       <main>
-        <div id="hero">
+        <div id="inicio">
           <HeroSection />
         </div>
-        <div id="audience">
+        <div id="publico">
           <TargetAudienceSection />
         </div>
-        <div id="projects">
+        <div id="projetos">
           <ProjectsSection />
         </div>
-        <div id="social-proof">
+        <div id="prova-social">
           <SocialProofSection />
         </div>
-        <div id="benefits">
+        <div id="beneficios">
           <BenefitsSection />
         </div>
-        <div id="how-it-works">
+        <div id="como-funciona">
           <HowItWorksSection />
         </div>
-        <div id="faq">
+        <div id="perguntas">
           <FAQSection />
         </div>
-        <div id="cta">
+        <div id="chamada">
           <CTASection />
         </div>
       </main>

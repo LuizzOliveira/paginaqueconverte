@@ -188,7 +188,7 @@ export function QuoteModal() {
                 value={form.name}
                 onChange={(event) => handleChange("name", event.target.value)}
                 placeholder="Seu nome"
-                className="h-12 rounded-xl border-border/80 bg-secondary/70 text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
+                className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
               />
               {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
             </div>
@@ -202,7 +202,7 @@ export function QuoteModal() {
                   value={form.email}
                   onChange={(event) => handleChange("email", event.target.value)}
                   placeholder="Seu e-mail"
-                  className="h-12 rounded-xl border-border/80 bg-secondary/70 text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
+                  className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
                 />
                 {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
               </div>
@@ -215,7 +215,7 @@ export function QuoteModal() {
                   value={form.whatsapp}
                   onChange={(event) => handleChange("whatsapp", event.target.value)}
                   placeholder="Seu WhatsApp"
-                  className="h-12 rounded-xl border-border/80 bg-secondary/70 text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
+                  className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
                 />
                 {errors.whatsapp && <p className="text-sm text-destructive">{errors.whatsapp}</p>}
               </div>
@@ -228,7 +228,7 @@ export function QuoteModal() {
                 value={form.work}
                 onChange={(event) => handleChange("work", event.target.value)}
                 placeholder="Ex: estética, advocacia, loja, saúde, serviços..."
-                className="h-12 rounded-xl border-border/80 bg-secondary/70 text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
+                className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
               />
               {errors.work && <p className="text-sm text-destructive">{errors.work}</p>}
             </div>
@@ -240,7 +240,7 @@ export function QuoteModal() {
                 value={form.objective}
                 onChange={(event) => handleChange("objective", event.target.value)}
                 placeholder="Ex: vender meus produtos, captar clientes, apresentar meus serviços..."
-                className="min-h-28 resize-none rounded-xl border-border/80 bg-secondary/70 text-foreground placeholder:text-muted-foreground/65 focus-visible:ring-primary/40"
+                className="min-h-28 resize-none rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
               />
               {errors.objective && <p className="text-sm text-destructive">{errors.objective}</p>}
             </div>

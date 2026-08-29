@@ -46,6 +46,7 @@ export async function sendLeadToGoogleSheets(
   try {
     const response = await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
       method: "POST",
+      mode: "no-cors",
       body: JSON.stringify(dados),
     });
 
