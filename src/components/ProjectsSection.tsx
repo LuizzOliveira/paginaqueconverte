@@ -9,12 +9,44 @@ import { openQuoteModal } from "@/components/QuoteModal";
 import barbaraPreview from "@/assets/preview-barbara-isayas.webp";
 import jacintaPreview from "@/assets/preview-jacinta-santana.webp";
 import ldaPreview from "@/assets/preview-lda-turismo.webp";
+import samantaPreview from "@/assets/preview-samanta.png";
+import lucianaPreview from "@/assets/preview-luciana.png";
+import cristalPreview from "@/assets/preview-cristal.png";
+import praxedesPreview from "@/assets/preview-praxedes.png";
 
 const AUTO_SCROLL_SPEED = 60;
 const CARD_WIDTH = 360;
 const CARD_GAP = 28;
 
 const projects = [
+  {
+    title: "Samanta Nutricionista",
+    description: "Site profissional para nutricionista focado em saúde e bem-estar.",
+    tags: ["Saúde", "Profissional"],
+    link: "https://www.samantanutricionista.com.br/",
+    preview: samantaPreview,
+  },
+  {
+    title: "Luciana Mota",
+    description: "Site para psicóloga infantil especialista em ABA e intervenção precoce.",
+    tags: ["Saúde", "Profissional"],
+    link: "https://www.lucianamota.com.br/",
+    preview: lucianaPreview,
+  },
+  {
+    title: "Cristal Soluções em Limpeza",
+    description: "Site para empresa de serviços de limpeza residencial, empresarial e industrial.",
+    tags: ["Limpeza", "Serviços"],
+    link: "https://www.cristalsolucoesemlimpeza.com.br/",
+    preview: cristalPreview,
+  },
+  {
+    title: "Praxedes Inox",
+    description: "Site corporativo para fábrica de equipamentos e serviços em aço inox sob medida.",
+    tags: ["Indústria", "Profissional"],
+    link: "https://www.praxedesinox.com.br/",
+    preview: praxedesPreview,
+  },
   {
     title: "Dra. Bárbara Isayas",
     description: "Site para especialista em cuidados estéticos e saúde.",
