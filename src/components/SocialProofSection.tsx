@@ -31,39 +31,48 @@ const stories: Story[] = [
   { name: "Cliente 7", role: "Depoimento em vídeo", video: video7 },
 ];
 
+const AUTO_SCROLL_SPEED = 52;
+const CARD_WIDTH = 180;
+const CARD_GAP = 20;
+
 export function SocialProofSection() {
   const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { margin: "-15% 0px -15% 0px" });
+  const trackRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(ref, { once: true, margin: "-100px" });
 
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [center, setCenter] = useState(0);
 
-  const total = stories.length;
-  const mod = (n: number) => ((n % total) + total) % total;
-  const goNextSlide = useCallback(() => setCenter((c) => mod(c + 1)), []);
-  const goPrevSlide = useCallback(() => setCenter((c) => mod(c - 1)), []);
+  const offsetRef = useRef(0);
+  const isPausedRef = useRef(false);
+  const lastFrameTimeRef = useRef<number | null>(null);
+  const animationFrameRef = useRef<number>(0);
 
-  const visible = [mod(center - 1), center, mod(center + 1)];
-  const centerVideoRef = useRef<HTMLVideoElement>(null);
+  const loopedStories = [...stories, ...stories, ...stories];
+  const setWidth = stories.length * (CARD_WIDTH + CARD_GAP);
 
-  // Play the highlighted video while the section is visible
   useEffect(() => {
-    const video = centerVideoRef.current;
-    if (!video) return;
-    if (isInView && activeIndex === null) {
-      video.currentTime = 0;
-      void video.play().catch(() => undefined);
-    } else {
-      video.pause();
-    }
-  }, [isInView, activeIndex, center]);
+    const animate = (timestamp: number) => {
+      const last = lastFrameTimeRef.current ?? timestamp;
+      const delta = (timestamp - last) / 1000;
+      lastFrameTimeRef.current = timestamp;
 
+      if (!isPausedRef.current) {
+        offsetRef.current += AUTO_SCROLL_SPEED * delta;
+        if (offsetRef.current >= setWidth) {
+          offsetRef.current -= setWidth;
+        }
+      }
 
+      if (trackRef.current) {
+        trackRef.current.style.transform = `translateX(-${offsetRef.current}px)`;
+      }
 
+      animationFrameRef.current = requestAnimationFrame(animate);
+    };
 
-
-
+    animationFrameRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrameRef.current);
+  }, [setWidth]);
 
   return (
     <>
@@ -88,93 +97,51 @@ export function SocialProofSection() {
               Depoimentos reais, gravados pelos próprios clientes. Toque em um story para assistir com som.
             </p>
           </motion.div>
+        </div>
 
-          <div className="relative mt-10">
-            <div className="flex items-center justify-center gap-3 sm:gap-6">
-              {visible.map((storyIndex, slot) => {
-                const story = stories[storyIndex];
-                const isCenter = slot === 1;
-                return (
-                  <motion.button
-                    key={`${storyIndex}-${slot}`}
-                    layout
-                    type="button"
-                    onClick={() => (isCenter ? setActiveIndex(storyIndex) : slot === 0 ? goPrevSlide() : goNextSlide())}
-                    animate={{
-                      scale: isCenter ? 1 : 0.82,
-                      opacity: isCenter ? 1 : 0.5,
-                      filter: isCenter ? "blur(0px)" : "blur(1px)",
-                    }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                    className={`group relative shrink-0 focus:outline-none ${isCenter ? "z-10 w-[58%] max-w-[300px]" : "w-[26%] max-w-[190px]"}`}
-                    aria-label={isCenter ? `Assistir depoimento de ${story.name}` : "Ver outro depoimento"}
-                  >
-                    <div
-                      className={`relative w-full overflow-hidden rounded-[26px] p-[3px] transition-shadow duration-300 ${
-                        isCenter
-                          ? "bg-gradient-to-tr from-primary via-primary-glow to-primary shadow-[0_24px_60px_-28px_hsl(var(--primary)/0.9)]"
-                          : "bg-border/60"
-                      }`}
-                    >
-                      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[23px] bg-background">
-                        <video
-                          key={`${storyIndex}-${slot}-${isCenter}`}
-                          ref={isCenter ? centerVideoRef : undefined}
-                          src={story.video}
-                          poster={story.poster}
-                          muted
-                          playsInline
-                          preload="metadata"
-                          loop={!isCenter}
-                          onEnded={isCenter ? goNextSlide : undefined}
-                          className="h-full w-full object-cover"
-                        />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-                        {isCenter && (
-                          <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-primary/30 bg-background/80 px-3 py-1 text-[11px] font-medium text-foreground/90 backdrop-blur-sm">
-                            Ver story
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </motion.button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={goPrevSlide}
-              aria-label="Depoimento anterior"
-              className="absolute left-0 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border/60 bg-background/80 text-foreground transition-colors hover:bg-muted sm:flex"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={goNextSlide}
-              aria-label="Próximo depoimento"
-              className="absolute right-0 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border/60 bg-background/80 text-foreground transition-colors hover:bg-muted sm:flex"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-
-            <div className="mt-6 flex items-center justify-center gap-1.5">
-              {stories.map((item, dotIndex) => (
+        {/* Infinite ticker */}
+        <div className="w-full overflow-hidden mt-10 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <div
+            ref={trackRef}
+            className="flex py-4 w-max will-change-transform"
+            style={{ transform: "translateX(0px)", gap: CARD_GAP }}
+          >
+            {loopedStories.map((story, index) => {
+              const realIndex = index % stories.length;
+              return (
                 <button
-                  key={item.name}
+                  key={index}
                   type="button"
-                  onClick={() => setCenter(dotIndex)}
-                  aria-label={`Ir para depoimento ${dotIndex + 1}`}
-                  className={`h-1.5 rounded-full transition-all ${
-                    dotIndex === center ? "w-6 bg-primary" : "w-1.5 bg-border"
-                  }`}
-                />
-              ))}
-            </div>
+                  aria-label={`Assistir depoimento de ${story.name}`}
+                  onClick={() => setActiveIndex(realIndex)}
+                  onMouseEnter={() => { isPausedRef.current = true; }}
+                  onMouseLeave={() => { isPausedRef.current = false; }}
+                  className="group relative shrink-0 focus:outline-none"
+                  style={{ width: CARD_WIDTH }}
+                >
+                  <div className="relative w-full overflow-hidden rounded-[24px] p-[3px] bg-border/50 transition-all duration-300 group-hover:bg-gradient-to-tr group-hover:from-primary group-hover:via-primary-glow group-hover:to-primary group-hover:shadow-[0_20px_50px_-24px_hsl(var(--primary)/0.8)]">
+                    <div className="relative overflow-hidden rounded-[21px] bg-background" style={{ aspectRatio: "9/16" }}>
+                      <video
+                        src={story.video}
+                        poster={story.poster}
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/75 via-transparent to-transparent" />
+                      <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-primary/30 bg-background/80 px-3 py-1 text-[10px] font-medium text-foreground/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                        Ver story
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
+        </div>
 
-
+        <div className="section-container">
           <div className="mt-12 text-center">
             <Button
               variant="whatsapp"
