@@ -134,11 +134,11 @@ export function ProjectsSection() {
             </span>
 
             <h2 className="section-title">
-              Sites de <span className="gradient-text">clientes reais</span>
+              Veja alguns projetos que <span className="gradient-text">já desenvolvi</span>
             </h2>
 
             <p className="section-lead">
-              Projetos no ar, construídos para profissionais e empresas que tratam sua presença digital com seriedade.
+              Sites criados para apresentar negócios com mais profissionalismo, autoridade e clareza.
             </p>
           </motion.div>
         </div>

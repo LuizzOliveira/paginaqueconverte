@@ -9,26 +9,26 @@ const steps = [
   {
     number: "01",
     icon: MessageCircle,
-    title: "Conversa inicial",
+    title: "Você me conta sobre seu negócio",
     description:
       "Começamos por uma conversa para entender seu trabalho, seu público e como você quer ser percebido. Sem pressa, sem script.",
-    detail: "Atendimento consultivo, direto comigo.",
+    detail: "Respondo em até 24h após o primeiro contato.",
   },
   {
     number: "02",
     icon: Palette,
-    title: "Construção do seu site",
+    title: "Desenvolvemos a estrutura do seu site",
     description:
       "Cada decisão de estrutura, conteúdo e design é pensada para refletir o nível do seu trabalho. Você acompanha e aprova cada etapa.",
-    detail: "Entrega padrão em até 7 dias úteis.",
+    detail: "Você aprova cada etapa antes de prosseguirmos.",
   },
   {
     number: "03",
     icon: Rocket,
-    title: "Site no ar e em evolução",
+    title: "Seu site profissional entra no ar",
     description:
       "Seu site entra no ar e passa a sustentar sua presença digital de forma consistente, com suporte contínuo para ajustes e melhorias.",
-    detail: "Relação de longo prazo, não entrega solta.",
+    detail: "Entrega padrão em até 7 dias úteis.",
   },
 ];
 
@@ -51,11 +51,11 @@ export function HowItWorksSection() {
           </span>
 
           <h2 className="section-title">
-            Um processo em <span className="gradient-text">3 etapas</span>, conduzido com critério
+            Como funciona: <span className="gradient-text">simples e acompanhado</span>
           </h2>
 
           <p className="section-lead">
-            Sem pressão e sem decisões apressadas. Cada etapa existe para você se sentir seguro com o que está sendo construído.
+            Três etapas diretas, sem burocracia. Você acompanha cada decisão antes da publicação.
           </p>
         </motion.div>
 

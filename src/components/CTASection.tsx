@@ -12,6 +12,9 @@ export function CTASection() {
   const benefits = [
     "Atendimento consultivo",
     "Projeto sob medida",
+    "Hospedagem gratuita",
+    "Auxílio na escolha e compra do domínio",
+    "Configuração completa para colocar seu site no ar",
   ];
 
   return (
@@ -25,21 +28,21 @@ export function CTASection() {
         >
           <div className="absolute inset-0 rounded-2xl bg-primary/10 blur-3xl" />
 
-          <div className="premium-card relative overflow-hidden rounded-2xl border-primary/15 p-8 text-center sm:p-12 lg:p-16">
+          <div className="premium-card relative overflow-hidden rounded-2xl border-primary/15 p-8 text-left sm:text-center sm:p-12 lg:p-16">
             <div className="relative z-10">
               <span className="section-eyebrow mb-6">
                 Próximo passo
               </span>
               <h2 className="mx-auto mb-6 max-w-4xl text-3xl font-black leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl">
-                Quando alguém pesquisa o seu nome,{" "}
-                <span className="gradient-text">o que essa pessoa encontra</span>?
+                Pronto para ter um site profissional{" "}
+                <span className="gradient-text">para sua empresa</span>?
               </h2>
 
               <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Se a resposta não está à altura do seu trabalho, vale a pena conversarmos. Sem proposta pronta, sem pressão — apenas uma conversa para entender o seu cenário.
+                Apresente seu negócio com mais credibilidade e facilite o contato com seus clientes.
               </p>
 
-              <div className="mb-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
+              <div className="mb-10 flex flex-wrap justify-start gap-x-8 gap-y-3 sm:justify-center">
                 {benefits.map((benefit, index) => (
                   <motion.div
                     key={benefit}
@@ -57,11 +60,11 @@ export function CTASection() {
               <Button
                 variant="whatsapp"
                 size="2xl"
-                className="button-shine"
+                className="button-shine w-full sm:w-auto"
                 onClick={() => openQuoteModal()}
               >
                 <WhatsAppIcon className="w-6 h-6" />
-                Quero meu site profissional
+                Quero começar agora
                 <ArrowRight className="w-5 h-5" />
               </Button>
 

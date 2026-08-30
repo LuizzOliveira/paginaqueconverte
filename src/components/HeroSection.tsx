@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useCountUp } from "@/hooks/useCountUp";
-import heroMockup from "@/assets/hero-doctor.jpg";
+import heroMockup from "@/assets/hero-mockup-empresa.jpg";
 import { openQuoteModal } from "@/components/QuoteModal";
 
 function StatsCountUp() {
@@ -48,18 +48,18 @@ function StatsCountUp() {
         </p>
         <div className="mx-auto mt-2 h-px w-7 sm:w-8 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         <p className="text-[9px] sm:text-[11px] text-muted-foreground mt-2 font-semibold uppercase leading-tight">
-          Satisfação garantida
+          Clientes satisfeitos
         </p>
       </div>
     </motion.div>
   );
 }
 
-const heroBenefits = ["Projeto sob medida", "Foco em credibilidade", "Atendimento consultivo"];
+const heroBenefits = ["Projetos a partir de R$600", "Seu site no ar em até 7 dias úteis", "Atendimento direto, sem intermediários"];
 
 export function HeroSection() {
   return (
-    <section className="relative flex items-center hero-gradient overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-28 lg:pb-24 lg:pt-32">
+    <section className="relative flex items-center hero-gradient overflow-hidden pb-12 pt-24 sm:pb-16 sm:pt-28 lg:pb-20 lg:pt-32">
       {/* Grid Pattern */}
       <div
         className="absolute inset-0 opacity-[0.02]"
@@ -82,9 +82,10 @@ export function HeroSection() {
                 Design estratégico · Saúde & bem-estar
               </span> */}
               {/* Headline */}
-              <h1 className="font-display text-5xl leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                Sites <em className="italic">profissionais</em> que fortalecem sua{" "}
-                <span className="gradient-text">credibilidade</span> e atraem clientes.
+              <h1 className="font-display text-4xl leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                Seu negócio precisa de um{" "}
+                <em className="italic">site{" "}</em>
+                <span className="gradient-text">profissional?</span>
               </h1>
 
 
@@ -101,31 +102,31 @@ export function HeroSection() {
                   <div className="absolute -bottom-2 left-1/4 h-8 w-8 rotate-45 bg-primary/15" />
                   <img
                     src={heroMockup}
-                    alt="Doutora sorrindo em consultório moderno"
+                    alt="Notebook e smartphone exibindo site profissional para empresa"
                     width={1280}
                     height={1280}
                     fetchPriority="high"
                     decoding="async"
-                    className="relative z-10 w-full max-h-[420px] object-cover rounded-2xl border border-white/10 shadow-2xl"
+                    className="relative z-10 w-full max-h-[380px] object-cover object-top rounded-2xl border border-white/10 shadow-2xl"
                   />
                 </div>
                 <StatsCountUp />
               </motion.div>
 
-              <p className="mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-foreground/85 sm:text-xl lg:text-2xl">
-                Presença digital estratégica para profissionais e empresas que desejam transmitir credibilidade e converter visitantes em oportunidades reais.
-                <br />
+              <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-foreground/80 sm:text-lg lg:text-xl">
+                Crie um site profissional para apresentar sua empresa com credibilidade e facilitar o contato com novos clientes.
               </p>
 
+              {/* CTA principal */}
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.25 }}
-                className="mt-7 flex justify-center lg:justify-start"
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="mt-6 flex justify-center lg:justify-start"
               >
                 <Button variant="whatsapp" size="xl" className="button-shine" onClick={() => openQuoteModal()}>
                   <WhatsAppIcon className="w-5 h-5" />
-                  Solicitar orçamento
+                  Quero meu site profissional
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </motion.div>
@@ -134,16 +135,31 @@ export function HeroSection() {
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="mb-9 mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-5 lg:justify-start"
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start"
               >
                 {heroBenefits.map((benefit) => (
-                  <div key={benefit} className="flex items-center gap-2 text-sm sm:text-base text-muted-foreground">
+                  <div key={benefit} className="flex items-center gap-2 text-sm text-muted-foreground">
                     <CheckCircle className="w-4 h-4 text-primary shrink-0" />
                     <span>{benefit}</span>
                   </div>
                 ))}
               </motion.div>
+
+              {/* Microprova: hospedagem e domínio */}
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.45 }}
+                className="mb-6 mt-3 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground/75 lg:justify-start"
+              >
+                <CheckCircle className="w-3 h-3 text-primary/70 shrink-0" />
+                <span>Hospedagem gratuita</span>
+                <span className="text-muted-foreground/40">•</span>
+                <span>Ajudo com o domínio</span>
+                <span className="text-muted-foreground/40">•</span>
+                <span>Configuração completa</span>
+              </motion.p>
 
               {/* CTAs */}
               {/* <motion.div
@@ -178,12 +194,12 @@ export function HeroSection() {
                 <div className="absolute right-16 -bottom-3 h-8 w-24 rounded-full border border-white/15" />
                 <img
                   src={heroMockup}
-                  alt="Site profissional exibido em notebook e celular"
+                  alt="Notebook e smartphone exibindo site profissional para empresa"
                   width={1280}
                   height={1280}
                   fetchPriority="high"
                   decoding="async"
-                  className="relative z-10 w-full max-h-[300px] xl:max-h-[340px] object-contain rounded-lg border border-white/10"
+                  className="relative z-10 w-full max-h-[300px] xl:max-h-[340px] object-cover object-top rounded-lg border border-white/10"
                 />
               </div>
               <StatsCountUp />

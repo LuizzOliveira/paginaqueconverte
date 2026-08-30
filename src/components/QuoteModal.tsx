@@ -175,10 +175,13 @@ export function QuoteModal() {
           </button>
 
           <div className="mb-6 pr-10">
-            <span className="section-eyebrow mb-4">Conversa inicial</span>
+            <span className="section-eyebrow mb-4">Solicite seu orçamento</span>
             <DialogTitle className="text-2xl font-black leading-tight text-foreground sm:text-3xl">
-              Conte um pouco sobre o seu projeto
+              Vamos criar seu site?
             </DialogTitle>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Conte um pouco sobre seu projeto. Vou analisar suas necessidades e entrar em contato.
+            </p>
             {selectedService && (
               <div className="mt-4 rounded-2xl border border-primary/25 bg-primary/10 px-4 py-3 text-sm font-semibold text-primary">
                 Serviço escolhido: {selectedService}
@@ -291,7 +294,7 @@ export function QuoteModal() {
               disabled={isSubmitting}
             >
               <WhatsAppIcon className="h-5 w-5" />
-              {isSubmitting ? "Enviando..." : "Continuar no WhatsApp"}
+              {isSubmitting ? "Enviando..." : "Quero solicitar meu orçamento"}
               <ArrowRight className="h-5 w-5" />
             </Button>
           </form>

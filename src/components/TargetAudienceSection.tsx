@@ -5,9 +5,9 @@ import { Briefcase, MapPin, Users, Building } from "lucide-react";
 
 const audiences = [
   { icon: Briefcase, label: "Profissionais autônomos" },
-  { icon: MapPin, label: "Negócios locais" },
-  { icon: Users, label: "Empreendedores" },
-  { icon: Building, label: "Empresas pequenas" },
+  { icon: MapPin, label: "Empresas locais" },
+  { icon: Users, label: "Pequenos negócios" },
+  { icon: Building, label: "Especialistas e consultores" },
 ];
 
 export function TargetAudienceSection() {
@@ -27,11 +27,11 @@ export function TargetAudienceSection() {
             Para quem é
           </span>
           <h2 className="section-title">
-            Para quem são indicadas as{" "}
-            <span className="gradient-text">páginas de venda profissionais</span>
+            Para negócios que precisam ser{" "}
+            <span className="gradient-text">encontrados na internet</span>
           </h2>
           <p className="section-lead">
-            Se você se encaixa em algum desses perfis, esse site foi feito para você.
+            Sites profissionais para empresas e profissionais que querem fortalecer sua presença digital.
           </p>
         </motion.div>
 

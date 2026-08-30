@@ -6,23 +6,23 @@ import { Users, ShieldCheck, LayoutDashboard, ThumbsUp } from "lucide-react";
 const benefits = [
   {
     icon: ShieldCheck,
-    title: "Autoridade construída com consistência",
-    description: "Uma apresentação digital coerente reforça a percepção do seu trabalho ao longo do tempo — um ativo de marca, não uma ação pontual.",
+    title: "Mais autoridade",
+    description: "Um site bem estruturado posiciona seu negócio com mais profissionalismo antes mesmo do primeiro contato.",
   },
   {
     icon: Users,
-    title: "Decisão mais informada do cliente",
-    description: "Quem chega ao seu contato já entendeu seu trabalho, sua proposta e seus diferenciais. A conversa começa em outro patamar.",
+    title: "Mais confiança do cliente",
+    description: "Quem encontra seu site entende melhor o que você faz e como pode ajudar. A conversa começa em outro patamar.",
   },
   {
     icon: ThumbsUp,
-    title: "Percepção compatível com o seu nível",
-    description: "Design sóbrio e conteúdo bem estruturado posicionam você junto a referências do seu mercado — sem apelos forçados.",
+    title: "Mais facilidade para ser encontrado",
+    description: "Seu site fica disponível 24h por dia para quem quiser conhecer seu negócio e seus serviços.",
   },
   {
     icon: LayoutDashboard,
-    title: "Presença que sustenta o longo prazo",
-    description: "Seu site continua trabalhando a sua reputação enquanto você foca no atendimento — disponível para quem te pesquisar, a qualquer hora.",
+    title: "Mais contatos pelo WhatsApp",
+    description: "CTAs estratégicos facilitam o contato direto, encurtando o caminho entre a visita e o orçamento.",
   },
 ];
 
@@ -43,11 +43,11 @@ export function BenefitsSection() {
             O que isso entrega
           </span>
           <h2 className="section-title">
-            O que um site profissional bem feito
-            <span className="gradient-text"> agrega ao seu trabalho</span>
+            O que um site profissional
+            <span className="gradient-text"> entrega para sua empresa</span>
           </h2>
           <p className="section-lead">
-            Ganhos estruturais de marca e percepção — pensados para quem avalia decisões com calma.
+            Benefícios de um site profissional para o seu negócio.
           </p>
         </motion.div>
 

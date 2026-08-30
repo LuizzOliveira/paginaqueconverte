@@ -1,47 +1,46 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    question: "Qual é o investimento para um site profissional?",
-    answer: "O investimento varia conforme o escopo, a complexidade e o nível de personalização do projeto. Após uma conversa inicial para entender o seu cenário, você recebe uma proposta detalhada e transparente, sem qualquer compromisso de fechamento.",
+    question: "Quanto custa um site profissional?",
+    answer: "Os projetos têm investimento a partir de R$600. O valor final varia conforme o escopo, a complexidade e o nível de personalização. Após uma conversa inicial para entender o seu cenário, você recebe uma proposta detalhada e transparente, sem qualquer compromisso de fechamento.",
   },
   {
-    question: "Em quanto tempo o site fica pronto?",
+    question: "Quanto tempo leva para ficar pronto?",
     answer: "O prazo padrão é de até 7 dias úteis após o alinhamento inicial. Projetos com escopo mais enxuto podem ser entregues em menos tempo, e projetos mais robustos seguem um cronograma próprio. Você acompanha cada etapa e aprova antes de qualquer publicação.",
   },
   {
-    question: "Um site profissional realmente faz diferença na contratação?",
-    answer: "Sim. Para um público que pesquisa antes de decidir, um site bem estruturado funciona como sua credencial digital: organiza formação, serviços e diferenciais de forma clara, encurta o tempo de avaliação do cliente e sustenta a percepção do seu trabalho ao longo do tempo.",
+    question: "O site funciona no celular?",
+    answer: "Sim, 100% responsivo. O site é construído pensando primeiro na experiência mobile, já que a maior parte do tráfego — vindo de buscas, redes sociais ou indicação direta — acontece pelo celular.",
+  },
+  {
+    question: "O domínio e a hospedagem estão inclusos?",
+    answer: "A hospedagem é gratuita. Também te ajudo a escolher e comprar o domínio e faço toda a configuração necessária para colocar seu site no ar.",
+  },
+  {
+    question: "Vocês fazem suporte e manutenção após a entrega?",
+    answer: "Sim. Você recebe suporte para ajustes pós-entrega e tem acesso direto a mim no WhatsApp para tirar dúvidas. Sem atendimento robotizado, sem fila de espera.",
+  },
+  {
+    question: "O site é otimizado para o Google?",
+    answer: "Sim. Todos os sites são entregues com estrutura técnica otimizada para buscas: títulos, descrições, hierarquia de conteúdo, velocidade de carregamento e responsividade mobile — fatores que o Google considera no ranqueamento.",
   },
   {
     question: "Como funciona o pagamento?",
     answer: "O pagamento é feito via PIX. Trabalho com 50% para iniciar o projeto e 50% na entrega. Tudo combinado de forma clara antes de começarmos.",
-  },
-  {
-    question: "Existe mensalidade para manter a página no ar?",
-    answer: "Não. O investimento é único para a criação e entrega do seu site profissional. Você só terá os custos anuais padrão de hospedagem e domínio, mas não cobramos nenhuma mensalidade recorrente pelo site em si.",
-  },
-  {
-    question: "O site funciona bem no celular?",
-    answer: "Sim, 100% responsivo. O site é construído pensando primeiro na experiência mobile, já que a maior parte do tráfego — vindo de buscas, redes sociais ou indicação direta — acontece pelo celular.",
-  },
-  {
-    question: "O suporte está incluso?",
-    answer: "Sim. Você recebe suporte para ajustes pós-entrega e tem acesso direto a mim no WhatsApp para tirar dúvidas. Sem atendimento robotizado, sem fila de espera.",
   },
 ];
 
 export function FAQSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const toggle = (index: number) => {
+    setOpenIndex((prev) => (prev === index ? null : index));
+  };
 
   return (
     <section id="faq" className="section-shell section-focus-b" ref={ref}>
@@ -69,22 +68,54 @@ export function FAQSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mx-auto max-w-3xl"
         >
-          <Accordion type="single" collapsible className="space-y-4">
-            {faqs.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`item-${index}`}
-                className="premium-card !my-0 rounded-2xl px-5 sm:px-6"
-              >
-                <AccordionTrigger className="py-5 text-left font-semibold text-foreground transition-colors hover:text-primary hover:no-underline [&>svg]:h-5 [&>svg]:w-5 [&>svg]:rounded-full [&>svg]:border [&>svg]:border-primary/30 [&>svg]:bg-primary/10 [&>svg]:p-0.5 [&>svg]:text-primary">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <div className="space-y-4">
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index;
+
+              return (
+                <div key={index} className="relative">
+                  {/* Trigger card — height never changes */}
+                  <div
+                    className="premium-card rounded-2xl px-5 sm:px-6 cursor-pointer select-none"
+                    onClick={() => toggle(index)}
+                  >
+                    <div className="flex items-center justify-between py-5 gap-4">
+                      <span className="text-left font-semibold text-foreground transition-colors group-hover:text-primary">
+                        {faq.question}
+                      </span>
+                      <motion.div
+                        animate={{ rotate: isOpen ? 180 : 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                        className="shrink-0 h-5 w-5 rounded-full border border-primary/30 bg-primary/10 p-0.5 text-primary flex items-center justify-center"
+                      >
+                        <ChevronDown className="h-3.5 w-3.5" />
+                      </motion.div>
+                    </div>
+                  </div>
+
+                  {/* Answer panel — absolute, floats over items below */}
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        key="answer"
+                        initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                        transition={{ duration: 0.22, ease: "easeOut" }}
+                        className="absolute left-0 right-0 z-20 mt-1.5"
+                      >
+                        <div className="premium-card rounded-2xl border-primary/20 bg-card px-5 py-5 shadow-[0_16px_48px_-12px_hsl(var(--primary)/0.18)] sm:px-6">
+                          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </motion.div>
       </div>
     </section>
