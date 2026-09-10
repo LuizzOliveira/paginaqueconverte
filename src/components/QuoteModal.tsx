@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, X, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { sendLeadToGoogleSheets } from "@/lib/googleSheets";
+import { QRCodeSVG } from "qrcode.react";
 
 const WHATSAPP_NUMBER = "5567999344020";
 const QUOTE_MODAL_EVENT = "open-quote-modal";
@@ -52,6 +53,8 @@ export function QuoteModal() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"success" | "error" | null>(null);
+  const [showNextSteps, setShowNextSteps] = useState(false);
+  const [whatsappLink, setWhatsappLink] = useState("");
 
   useEffect(() => {
     const handleOpen = (event: Event) => {
@@ -138,10 +141,8 @@ export function QuoteModal() {
       setForm(initialForm);
       setErrors({});
       setSubmitStatus("success");
-
-      window.setTimeout(() => {
-        window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      }, 900);
+      setWhatsappLink(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`);
+      setShowNextSteps(true);
     } catch {
       setSubmitStatus("error");
     } finally {
@@ -158,6 +159,8 @@ export function QuoteModal() {
       setErrors({});
       setIsSubmitting(false);
       setSubmitStatus(null);
+      setShowNextSteps(false);
+      setWhatsappLink("");
     }
   };
 
@@ -174,130 +177,169 @@ export function QuoteModal() {
             <X className="h-4 w-4" />
           </button>
 
-          <div className="mb-6 pr-10">
-            <span className="section-eyebrow mb-4">Solicite seu orçamento</span>
-            <DialogTitle className="text-2xl font-black leading-tight text-foreground sm:text-3xl">
-              Vamos criar seu site?
-            </DialogTitle>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Conte um pouco sobre seu projeto. Vou analisar suas necessidades e entrar em contato.
-            </p>
-            {selectedService && (
-              <div className="mt-4 rounded-2xl border border-primary/25 bg-primary/10 px-4 py-3 text-sm font-semibold text-primary">
-                Serviço escolhido: {selectedService}
+          {showNextSteps ? (
+            <div className="flex flex-col items-center justify-center py-2 px-2 sm:px-4 text-center animate-in fade-in zoom-in duration-300">
+              <div className="mb-3 rounded-full bg-whatsapp/10 p-3 border border-whatsapp/20 shadow-[0_0_20px_-5px_hsl(var(--whatsapp)/0.3)]">
+                <WhatsAppIcon className="h-8 w-8 text-whatsapp" />
               </div>
-            )}
-          </div>
+              <DialogTitle className="text-2xl font-black leading-tight text-foreground sm:text-3xl mb-2">
+                Quase lá!
+              </DialogTitle>
+              <p className="text-muted-foreground mb-6 text-sm sm:text-base max-w-sm mx-auto">
+                Como você prefere continuar para o WhatsApp?
+              </p>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="space-y-2">
-              <Label htmlFor="quote-name">Nome</Label>
-              <Input
-                id="quote-name"
-                value={form.name}
-                onChange={(event) => handleChange("name", event.target.value)}
-                placeholder="Seu nome"
-                className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
-              />
-              {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
-            </div>
+              <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch max-w-lg mx-auto">
+                <div className="flex flex-col items-center justify-center bg-card/50 p-4 rounded-2xl border border-border/50 h-full">
+                  <h4 className="font-bold text-xs uppercase tracking-widest text-muted-foreground mb-3">
+                    No Computador
+                  </h4>
+                  <Button 
+                    variant="whatsapp" 
+                    size="default" 
+                    className="w-full button-shine py-6" 
+                    onClick={() => window.open(whatsappLink, '_blank')}
+                  >
+                    <MessageCircle className="mr-2 h-5 w-5" />
+                    Abrir WhatsApp
+                  </Button>
+                </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="quote-email">E-mail</Label>
-                <Input
-                  id="quote-email"
-                  type="email"
-                  value={form.email}
-                  onChange={(event) => handleChange("email", event.target.value)}
-                  placeholder="Seu e-mail"
-                  className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
-                />
-                {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="quote-whatsapp">WhatsApp</Label>
-                <Input
-                  id="quote-whatsapp"
-                  type="tel"
-                  value={form.whatsapp}
-                  onChange={(event) => handleChange("whatsapp", event.target.value)}
-                  placeholder="Seu WhatsApp"
-                  className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
-                />
-                {errors.whatsapp && <p className="text-sm text-destructive">{errors.whatsapp}</p>}
+                <div className="flex flex-col items-center justify-center bg-card/50 p-4 rounded-2xl border border-border/50 h-full">
+                  <h4 className="font-bold text-xs uppercase tracking-widest text-muted-foreground mb-1">
+                    Pelo Celular
+                  </h4>
+                  <p className="text-[11px] text-muted-foreground/80 text-center mb-3 leading-tight">
+                    Leia o QR Code com a câmera
+                  </p>
+                  <div className="bg-white p-2.5 rounded-xl border border-border/50 shadow-md inline-block">
+                    <QRCodeSVG value={whatsappLink} size={110} level="M" />
+                  </div>
+                </div>
               </div>
             </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="quote-work">Trabalho com:</Label>
-              <Input
-                id="quote-work"
-                value={form.work}
-                onChange={(event) => handleChange("work", event.target.value)}
-                placeholder="Ex: estética, advocacia, loja, saúde, serviços..."
-                className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
-              />
-              {errors.work && <p className="text-sm text-destructive">{errors.work}</p>}
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="quote-objective">Preciso de um site para:</Label>
-              <Textarea
-                id="quote-objective"
-                value={form.objective}
-                onChange={(event) => handleChange("objective", event.target.value)}
-                placeholder="Ex: vender meus produtos, captar clientes, apresentar meus serviços..."
-                className="min-h-28 resize-none rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
-              />
-              {errors.objective && <p className="text-sm text-destructive">{errors.objective}</p>}
-            </div>
-
-            <div className="space-y-2 pt-2">
-              <div className="flex items-start space-x-3">
-                <input
-                  type="checkbox"
-                  id="quote-terms"
-                  checked={form.acceptTerms}
-                  onChange={(event) => handleChange("acceptTerms", event.target.checked)}
-                  className="mt-1 h-4 w-4 shrink-0 rounded border-border/80 text-primary focus:ring-primary/40"
-                />
-                <Label htmlFor="quote-terms" className="text-sm font-normal leading-relaxed text-muted-foreground cursor-pointer">
-                  Concordo com os{" "}
-                  <a href="/termos" target="_blank" className="text-foreground underline underline-offset-4 hover:text-primary transition-colors">Termos de Uso</a>
-                  {" "}e a{" "}
-                  <a href="/privacidade" target="_blank" className="text-foreground underline underline-offset-4 hover:text-primary transition-colors">Política de Privacidade</a>
-                  , em conformidade com a LGPD.
-                </Label>
+          ) : (
+            <>
+              <div className="mb-6 pr-10">
+                <span className="section-eyebrow mb-4">Solicite seu orçamento</span>
+                <DialogTitle className="text-2xl font-black leading-tight text-foreground sm:text-3xl">
+                  Vamos criar seu site?
+                </DialogTitle>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Conte um pouco sobre seu projeto. Vou analisar suas necessidades e entrar em contato.
+                </p>
+                {selectedService && (
+                  <div className="mt-4 rounded-2xl border border-primary/25 bg-primary/10 px-4 py-3 text-sm font-semibold text-primary">
+                    Serviço escolhido: {selectedService}
+                  </div>
+                )}
               </div>
-              {errors.acceptTerms && <p className="text-sm text-destructive">{errors.acceptTerms}</p>}
-            </div>
 
-            {submitStatus === "success" && (
-              <div className="rounded-2xl border border-whatsapp/25 bg-whatsapp/10 px-4 py-3 text-sm font-medium text-whatsapp">
-                Dados enviados com sucesso. Abrindo WhatsApp...
-              </div>
-            )}
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="space-y-2">
+                  <Label htmlFor="quote-name">Nome</Label>
+                  <Input
+                    id="quote-name"
+                    value={form.name}
+                    onChange={(event) => handleChange("name", event.target.value)}
+                    placeholder="Seu nome"
+                    className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
+                  />
+                  {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
+                </div>
 
-            {submitStatus === "error" && (
-              <div className="rounded-2xl border border-destructive/25 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive">
-                Não foi possível enviar seus dados agora. Tente novamente em alguns instantes.
-              </div>
-            )}
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="quote-email">E-mail</Label>
+                    <Input
+                      id="quote-email"
+                      type="email"
+                      value={form.email}
+                      onChange={(event) => handleChange("email", event.target.value)}
+                      placeholder="Seu e-mail"
+                      className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
+                    />
+                    {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
+                  </div>
 
-            <Button
-              type="submit"
-              variant="whatsapp"
-              size="xl"
-              className="button-shine w-full"
-              disabled={isSubmitting}
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              {isSubmitting ? "Enviando..." : "Quero solicitar meu orçamento"}
-              <ArrowRight className="h-5 w-5" />
-            </Button>
-          </form>
+                  <div className="space-y-2">
+                    <Label htmlFor="quote-whatsapp">WhatsApp</Label>
+                    <Input
+                      id="quote-whatsapp"
+                      type="tel"
+                      value={form.whatsapp}
+                      onChange={(event) => handleChange("whatsapp", event.target.value)}
+                      placeholder="Seu WhatsApp"
+                      className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
+                    />
+                    {errors.whatsapp && <p className="text-sm text-destructive">{errors.whatsapp}</p>}
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="quote-work">Trabalho com:</Label>
+                  <Input
+                    id="quote-work"
+                    value={form.work}
+                    onChange={(event) => handleChange("work", event.target.value)}
+                    placeholder="Ex: estética, advocacia, loja, saúde, serviços..."
+                    className="h-12 rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
+                  />
+                  {errors.work && <p className="text-sm text-destructive">{errors.work}</p>}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="quote-objective">Preciso de um site para:</Label>
+                  <Textarea
+                    id="quote-objective"
+                    value={form.objective}
+                    onChange={(event) => handleChange("objective", event.target.value)}
+                    placeholder="Ex: vender meus produtos, captar clientes, apresentar meus serviços..."
+                    className="min-h-28 resize-none rounded-xl border-border/80 !bg-white !text-black placeholder:text-gray-400 focus-visible:ring-primary/40"
+                  />
+                  {errors.objective && <p className="text-sm text-destructive">{errors.objective}</p>}
+                </div>
+
+                <div className="space-y-2 pt-2">
+                  <div className="flex items-start space-x-3">
+                    <input
+                      type="checkbox"
+                      id="quote-terms"
+                      checked={form.acceptTerms}
+                      onChange={(event) => handleChange("acceptTerms", event.target.checked)}
+                      className="mt-1 h-4 w-4 shrink-0 rounded border-border/80 text-primary focus:ring-primary/40"
+                    />
+                    <Label htmlFor="quote-terms" className="text-sm font-normal leading-relaxed text-muted-foreground cursor-pointer">
+                      Concordo com os{" "}
+                      <a href="/termos" target="_blank" className="text-foreground underline underline-offset-4 hover:text-primary transition-colors">Termos de Uso</a>
+                      {" "}e a{" "}
+                      <a href="/privacidade" target="_blank" className="text-foreground underline underline-offset-4 hover:text-primary transition-colors">Política de Privacidade</a>
+                      , em conformidade com a LGPD.
+                    </Label>
+                  </div>
+                  {errors.acceptTerms && <p className="text-sm text-destructive">{errors.acceptTerms}</p>}
+                </div>
+
+                {submitStatus === "error" && (
+                  <div className="rounded-2xl border border-destructive/25 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive">
+                    Não foi possível enviar seus dados agora. Tente novamente em instantes.
+                  </div>
+                )}
+
+                <Button
+                  type="submit"
+                  variant="whatsapp"
+                  size="xl"
+                  className="button-shine w-full"
+                  disabled={isSubmitting}
+                >
+                  <WhatsAppIcon className="h-5 w-5" />
+                  {isSubmitting ? "Enviando..." : "Quero solicitar meu orçamento"}
+                  <ArrowRight className="h-5 w-5" />
+                </Button>
+              </form>
+            </>
+          )}
         </div>
       </DialogContent>
     </Dialog>
