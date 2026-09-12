@@ -10,6 +10,7 @@ import { SocialProofSection } from "@/components/SocialProofSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
 
 import { FAQSection } from "@/components/FAQSection";
+import { PricingSection } from "@/components/PricingSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -198,6 +199,9 @@ const Index = () => {
         </div>
         <div id="como-funciona">
           <HowItWorksSection />
+        </div>
+        <div id="planos">
+          <PricingSection />
         </div>
         <div id="perguntas">
           <FAQSection />

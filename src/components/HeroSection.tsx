@@ -55,7 +55,7 @@ function StatsCountUp() {
   );
 }
 
-const heroBenefits = ["Projetos a partir de R$600", "Seu site no ar em até 7 dias úteis", "Atendimento direto, sem intermediários"];
+const heroBenefits = ["Projetos a partir de R$ 1.500", "Seu site no ar em até 7 dias úteis", "Atendimento direto, sem intermediários"];
 
 export function HeroSection() {
   return (

@@ -27,12 +27,9 @@ export function TargetAudienceSection() {
             Para quem é
           </span>
           <h2 className="section-title">
-            Para negócios que precisam ser{" "}
-            <span className="gradient-text">encontrados na internet</span>
+            Sites profissionais para empresas e profissionais que querem{" "}
+            <span className="gradient-text">fortalecer sua presença digital</span>
           </h2>
-          <p className="section-lead">
-            Sites profissionais para empresas e profissionais que querem fortalecer sua presença digital.
-          </p>
         </motion.div>
 
         <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">

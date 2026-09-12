@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     question: "Quanto custa um site profissional?",
-    answer: "Os projetos têm investimento a partir de R$600. O valor final varia conforme o escopo, a complexidade e o nível de personalização. Após uma conversa inicial para entender o seu cenário, você recebe uma proposta detalhada e transparente, sem qualquer compromisso de fechamento.",
+    answer: "Os projetos têm investimento a partir de R$ 1.500. O valor final varia conforme o escopo, a complexidade e o nível de personalização. Após uma conversa inicial para entender o seu cenário, você recebe uma proposta detalhada e transparente, sem qualquer compromisso de fechamento.",
   },
   {
     question: "Quanto tempo leva para ficar pronto?",
@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     question: "O domínio e a hospedagem estão inclusos?",
-    answer: "A hospedagem é gratuita. Também te ajudo a escolher e comprar o domínio e faço toda a configuração necessária para colocar seu site no ar.",
+    answer: "A hospedagem é gratuita. A aquisição do domínio é feita separadamente pelo cliente, mas a configuração completa do domínio no site está inclusa no serviço.",
   },
   {
     question: "Vocês fazem suporte e manutenção após a entrega?",

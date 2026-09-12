@@ -51,12 +51,9 @@ export function HowItWorksSection() {
           </span>
 
           <h2 className="section-title">
-            Como funciona: <span className="gradient-text">simples e acompanhado</span>
+            Três etapas diretas, sem burocracia. Você acompanha{" "}
+            <span className="gradient-text">cada decisão antes da publicação.</span>
           </h2>
-
-          <p className="section-lead">
-            Três etapas diretas, sem burocracia. Você acompanha cada decisão antes da publicação.
-          </p>
         </motion.div>
 
         {/* Steps */}

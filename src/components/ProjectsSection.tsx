@@ -56,7 +56,7 @@ const projects = [
   },
   {
     title: "Psi. Jacinta Santana",
-    description: "Página de venda profissional para especialista em saúde mental e terapia.",
+    description: "Site profissional para especialista em saúde mental e terapia.",
     tags: ["Saúde", "Profissional"],
     link: "https://jacinta-santana-psi.vercel.app/",
     preview: jacintaPreview,
@@ -265,7 +265,7 @@ export function ProjectsSection() {
             <iframe
               src={previewUrl}
               className="w-full h-full border-0"
-              title="Preview da Página"
+              title="Preview do Site"
             />
           </motion.div>
         )}

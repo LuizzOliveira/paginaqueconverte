@@ -18,7 +18,7 @@ export function Footer() {
               <Mail className="w-5 h-5" />
             </a>
             <a
-              href="https://www.instagram.com/luizhso_sites/"
+              href="https://www.instagram.com/luizoliveira_sites/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary transition-colors hover:bg-primary/15"

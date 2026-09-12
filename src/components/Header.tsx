@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Instagram } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { motion, AnimatePresence } from "framer-motion";
 import { openQuoteModal } from "@/components/QuoteModal";
@@ -10,6 +10,7 @@ const navLinks = [
   { to: "#depoimentos", label: "Depoimentos" },
   { to: "#beneficios", label: "Benefícios" },
   { to: "#como-funciona", label: "Como Funciona" },
+  { to: "#planos", label: "Formatos e Investimento" },
   { to: "#faq", label: "FAQ" },
   { to: "#contato", label: "Contato" },
 ];
@@ -88,8 +89,17 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden lg:block">
+        {/* Desktop CTA & Social */}
+        <div className="hidden lg:flex items-center gap-4">
+          <a
+            href="https://www.instagram.com/luizoliveira_sites/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground hover:text-primary transition-colors"
+            aria-label="Instagram"
+          >
+            <Instagram className="w-5 h-5" />
+          </a>
           <Button variant="whatsapp" size="sm" onClick={() => openQuoteModal()}>
             <WhatsAppIcon className="w-4 h-4" />
             Solicitar orçamento
@@ -160,8 +170,17 @@ export function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ duration: 0.3, delay: 0.05 + navLinks.length * 0.06 }}
-                className="mt-4 w-full max-w-xs"
+                className="mt-4 w-full max-w-xs flex flex-col items-center gap-4"
               >
+                <a
+                  href="https://www.instagram.com/luizoliveira_sites/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full rounded-2xl border border-primary/20 bg-primary/5 py-3.5 text-primary transition-colors hover:bg-primary/10"
+                >
+                  <Instagram className="w-5 h-5" />
+                  <span className="font-medium text-lg">Instagram</span>
+                </a>
                 <Button
                   variant="whatsapp"
                   size="lg"
