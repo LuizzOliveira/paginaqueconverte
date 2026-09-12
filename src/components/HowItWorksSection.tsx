@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { MessageCircle, Palette, Rocket, ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
-import { openQuoteModal } from "@/components/QuoteModal";
+import { getWhatsAppLink } from "@/components/QuoteModal";
 
 const steps = [
   {
@@ -124,12 +124,13 @@ export function HowItWorksSection() {
           <Button
             variant="whatsapp"
             size="xl"
-            className="button-shine"
-            onClick={() => openQuoteModal()}
+            className="w-full sm:w-auto button-shine"
+            asChild
           >
-            <WhatsAppIcon className="w-5 h-5" />
-            Iniciar conversa
-            <ArrowRight className="w-5 h-5" />
+            <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon className="w-5 h-5 mr-2" />
+              Quero iniciar meu projeto
+            </a>
           </Button>
         </motion.div>
       </div>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ExternalLink, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
-import { openQuoteModal } from "@/components/QuoteModal";
+import { getWhatsAppLink } from "@/components/QuoteModal";
 
 import barbaraPreview from "@/assets/preview-barbara-isayas.webp";
 import jacintaPreview from "@/assets/preview-jacinta-santana.webp";
@@ -223,12 +223,14 @@ export function ProjectsSection() {
           >
             <Button
               variant="whatsapp"
-              size="lg"
-              className="button-shine w-full max-w-[320px] whitespace-normal px-5 text-center sm:w-auto sm:max-w-none sm:whitespace-nowrap sm:px-8"
-              onClick={() => openQuoteModal()}
+              size="xl"
+              className="button-shine w-full sm:w-auto"
+              asChild
             >
-              <WhatsAppIcon className="h-5 w-5 shrink-0" />
-              <span>Solicitar orçamento</span>
+              <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="w-5 h-5 mr-2" />
+                Quero um projeto como esses
+              </a>
             </Button>
           </motion.div>
         </div>

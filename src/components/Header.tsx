@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, Instagram } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { motion, AnimatePresence } from "framer-motion";
-import { openQuoteModal } from "@/components/QuoteModal";
+import { getWhatsAppLink } from "@/components/QuoteModal";
 
 const navLinks = [
   { to: "#projetos", label: "Projetos" },
@@ -100,9 +100,11 @@ export function Header() {
           >
             <Instagram className="w-5 h-5" />
           </a>
-          <Button variant="whatsapp" size="sm" onClick={() => openQuoteModal()}>
-            <WhatsAppIcon className="w-4 h-4" />
-            Solicitar orçamento
+          <Button variant="whatsapp" size="sm" asChild>
+            <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon className="w-4 h-4" />
+              Solicitar orçamento
+            </a>
           </Button>
         </div>
 
@@ -185,13 +187,17 @@ export function Header() {
                   variant="whatsapp"
                   size="lg"
                   className="w-full"
-                  onClick={() => {
-                    closeMobileMenu();
-                    openQuoteModal();
-                  }}
+                  asChild
                 >
-                  <WhatsAppIcon className="w-5 h-5" />
-                  Solicitar orçamento
+                  <a
+                    href={getWhatsAppLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeMobileMenu}
+                  >
+                    <WhatsAppIcon className="w-5 h-5" />
+                    Solicitar orçamento
+                  </a>
                 </Button>
               </motion.div>
             </nav>

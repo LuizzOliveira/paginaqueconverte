@@ -2,7 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Check, CheckCircle, Info } from "lucide-react";
-import { openQuoteModal } from "@/components/QuoteModal";
+import { getWhatsAppLink } from "@/components/QuoteModal";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 const plans = [
@@ -144,10 +144,12 @@ export function PricingSection() {
                     variant={plan.isPopular ? "whatsapp" : "outline"}
                     size="lg"
                     className={`w-full ${plan.isPopular ? "button-shine" : ""}`}
-                    onClick={() => openQuoteModal()}
+                    asChild
                   >
-                    {plan.isPopular && <WhatsAppIcon className="w-5 h-5 mr-2" />}
-                    {plan.cta}
+                    <a href={getWhatsAppLink(plan.name)} target="_blank" rel="noopener noreferrer">
+                      {plan.isPopular && <WhatsAppIcon className="w-5 h-5 mr-2" />}
+                      {plan.cta}
+                    </a>
                   </Button>
                 </div>
 

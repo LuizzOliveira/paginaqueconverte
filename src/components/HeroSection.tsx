@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useCountUp } from "@/hooks/useCountUp";
 import heroMockup from "@/assets/hero-mockup-empresa.jpg";
-import { openQuoteModal } from "@/components/QuoteModal";
+import { getWhatsAppLink } from "@/components/QuoteModal";
 
 function StatsCountUp() {
   const statsRef = useRef(null);
@@ -124,10 +124,12 @@ export function HeroSection() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="mt-6 flex justify-center lg:justify-start"
               >
-                <Button variant="whatsapp" size="xl" className="button-shine" onClick={() => openQuoteModal()}>
-                  <WhatsAppIcon className="w-5 h-5" />
-                  Quero meu site profissional
-                  <ArrowRight className="w-5 h-5" />
+                <Button variant="whatsapp" size="xl" className="button-shine" asChild>
+                  <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon className="w-5 h-5" />
+                    Quero meu site profissional
+                    <ArrowRight className="w-5 h-5" />
+                  </a>
                 </Button>
               </motion.div>
 

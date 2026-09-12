@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { openQuoteModal } from "@/components/QuoteModal";
+import { getWhatsAppLink } from "@/components/QuoteModal";
 
 export function CTASection() {
   const ref = useRef(null);
@@ -59,13 +59,15 @@ export function CTASection() {
 
               <Button
                 variant="whatsapp"
-                size="2xl"
+                size="xl"
                 className="button-shine w-full sm:w-auto"
-                onClick={() => openQuoteModal()}
+                asChild
               >
-                <WhatsAppIcon className="w-6 h-6" />
-                Quero começar agora
-                <ArrowRight className="w-5 h-5" />
+                <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className="w-5 h-5" />
+                  Quero solicitar meu orçamento
+                  <ArrowRight className="w-5 h-5" />
+                </a>
               </Button>
 
               <motion.p

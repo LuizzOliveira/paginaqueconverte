@@ -1,7 +1,7 @@
 import { Mail, Instagram } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Link } from "react-router-dom";
-import { openQuoteModal } from "@/components/QuoteModal";
+import { getWhatsAppLink } from "@/components/QuoteModal";
 
 export function Footer() {
   return (
@@ -26,14 +26,16 @@ export function Footer() {
             >
               <Instagram className="w-5 h-5" />
             </a>
-            <button
-              type="button"
-              onClick={() => openQuoteModal()}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary transition-colors hover:bg-primary/15"
-              aria-label="WhatsApp"
+            <Button
+              variant="whatsapp"
+              className="w-full sm:w-auto button-shine"
+              asChild
             >
-              <WhatsAppIcon className="w-5 h-5" />
-            </button>
+              <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="w-4 h-4 mr-2" />
+                Falar no WhatsApp
+              </a>
+            </Button>
           </div>
 
           {/* Links */}

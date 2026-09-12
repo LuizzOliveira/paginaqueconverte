@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { X, Volume2, VolumeX, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { openQuoteModal } from "@/components/QuoteModal";
+import { getWhatsAppLink } from "@/components/QuoteModal";
 
 import video1 from "@/assets/depoimentos/StoriesIG_luizhso_sites_9VL.mp4";
 import video2 from "@/assets/depoimentos/StoriesIG_luizhso_sites_BZC.mp4";
@@ -147,10 +147,12 @@ export function SocialProofSection() {
               variant="whatsapp"
               size="lg"
               className="button-shine w-full max-w-[320px] whitespace-normal px-5 sm:w-auto sm:max-w-none sm:whitespace-nowrap sm:px-8"
-              onClick={() => openQuoteModal()}
+              asChild
             >
-              <WhatsAppIcon className="h-5 w-5 shrink-0" />
-              <span>Quero resultados assim</span>
+              <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                <span>Quero resultados assim</span>
+              </a>
             </Button>
           </div>
         </div>

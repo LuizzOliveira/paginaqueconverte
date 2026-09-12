@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { openQuoteModal } from "@/components/QuoteModal";
+import { getWhatsAppLink } from "@/components/QuoteModal";
 
 export function FloatingWhatsApp() {
   return (
-    <motion.button
-      type="button"
-      onClick={() => openQuoteModal()}
+    <motion.a
+      href={getWhatsAppLink()}
+      target="_blank"
+      rel="noopener noreferrer"
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}
       transition={{
@@ -18,6 +19,6 @@ export function FloatingWhatsApp() {
       aria-label="Fale conosco no WhatsApp"
     >
       <WhatsAppIcon className="w-7 h-7" />
-    </motion.button>
+    </motion.a>
   );
 }
