@@ -5,7 +5,7 @@ export function getWhatsAppLink(service?: string) {
   const message = selectedService
     ? `Olá, gostaria de fazer um orçamento para o serviço: ${selectedService}`
     : `Olá, gostaria de fazer um orçamento!`;
-  return `https://api.whatsapp.com/send/?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 export function openQuoteModal(service?: string) {
