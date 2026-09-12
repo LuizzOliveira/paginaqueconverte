@@ -2,6 +2,7 @@ import { Mail, Instagram } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Link } from "react-router-dom";
 import { getWhatsAppLink } from "@/components/QuoteModal";
+import { Button } from "@/components/ui/button";
 
 export function Footer() {
   return (
