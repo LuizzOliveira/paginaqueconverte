@@ -139,21 +139,7 @@ export function PricingSection() {
                   </span>
                 </div>
 
-                <div className="mb-8">
-                  <Button
-                    variant={plan.isPopular ? "whatsapp" : "outline"}
-                    size="lg"
-                    className={`w-full ${plan.isPopular ? "button-shine" : ""}`}
-                    asChild
-                  >
-                    <a href={getWhatsAppLink(plan.name)} target="_blank" rel="noopener noreferrer">
-                      {plan.isPopular && <WhatsAppIcon className="w-5 h-5 mr-2" />}
-                      {plan.cta}
-                    </a>
-                  </Button>
-                </div>
-
-                <div className="flex-1">
+                <div className="flex-1 mb-8">
                   <p className="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                     O que está incluso:
@@ -166,6 +152,20 @@ export function PricingSection() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="mt-auto">
+                  <Button
+                    variant={plan.isPopular ? "whatsapp" : "outline"}
+                    size="lg"
+                    className={`w-full ${plan.isPopular ? "button-shine" : ""}`}
+                    asChild
+                  >
+                    <a href={getWhatsAppLink(plan.name)} target="_blank" rel="noopener noreferrer">
+                      {plan.isPopular && <WhatsAppIcon className="w-5 h-5 mr-2" />}
+                      {plan.cta}
+                    </a>
+                  </Button>
                 </div>
               </div>
             </motion.div>

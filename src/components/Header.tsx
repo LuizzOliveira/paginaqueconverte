@@ -10,7 +10,7 @@ const navLinks = [
   { to: "#depoimentos", label: "Depoimentos" },
   { to: "#beneficios", label: "Benefícios" },
   { to: "#como-funciona", label: "Como Funciona" },
-  { to: "#planos", label: "Formatos e Investimento" },
+  { to: "#planos", label: "Planos" },
   { to: "#faq", label: "FAQ" },
   { to: "#contato", label: "Contato" },
 ];
@@ -48,6 +48,9 @@ export function Header() {
         const offset = 80;
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top, behavior: "smooth" });
+        
+        // Atualiza a URL sem causar um pulo na página
+        window.history.pushState(null, "", to);
       }
     },
     [closeMobileMenu],
