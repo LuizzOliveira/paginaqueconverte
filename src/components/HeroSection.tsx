@@ -114,7 +114,7 @@ export function HeroSection() {
               </motion.div>
 
               <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-foreground/80 sm:text-lg lg:text-xl">
-                Crie um site profissional para apresentar sua empresa com credibilidade e facilitar o contato com novos clientes.
+                Seu site não precisa apenas apresentar sua empresa. Ele precisa ajudar o cliente a chegar até ela.
               </p>
 
               {/* CTA principal */}
