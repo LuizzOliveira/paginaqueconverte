@@ -19,7 +19,7 @@ const links = [
   },
   {
     label: "Conheça meu site",
-    href: "https://www.paginasqueconvertem.com/",
+    href: "https://paginaqueconverte.com",
     icon: Globe2,
     className: "bg-white text-foreground hover:bg-muted",
   },
