@@ -53,7 +53,7 @@ export default function Links() {
         <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-primary">
           Analista Digital
         </p>
-        <h1 className="mx-auto max-w-[360px] text-[26px] font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-[32px]">
+        <h1 className="mx-auto max-w-[360px] text-[16px] font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-[22px]">
           Qual caminho seu cliente percorre até fechar negócio?{" "}
           <span className="text-primary">Não o perca no caminho.</span>
         </h1>
@@ -71,7 +71,7 @@ export default function Links() {
                 <Icon className="h-6 w-6" aria-hidden="true" />
               </span>
               <span aria-hidden="true" className="h-8 w-px shrink-0 bg-current opacity-20" />
-              <span className="min-w-0 flex-1 text-[16px] font-bold tracking-tight sm:text-lg">
+              <span className="min-w-0 flex-1 text-sm font-bold tracking-tight sm:text-base">
                 {label}
               </span>
               <ChevronRight className="h-6 w-6 shrink-0 transition group-hover:translate-x-0.5" aria-hidden="true" />
@@ -79,7 +79,7 @@ export default function Links() {
           ))}
         </nav>
 
-        <p className="mx-auto mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground sm:text-base">
+        <p className="mx-auto mt-6 max-w-sm text-xs leading-relaxed text-muted-foreground sm:text-sm">
           Analiso a estrutura do seu negócio na internet.
         </p>
       </section>
