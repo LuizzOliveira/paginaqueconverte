@@ -57,46 +57,46 @@ export function HowItWorksSection() {
         </motion.div>
 
         {/* Steps */}
-        <div className="mx-auto grid max-w-5xl gap-6">
+        <div className="mx-auto grid max-w-5xl gap-4 sm:gap-6">
           {steps.map((step, index) => {
             const Icon = step.icon;
 
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 60, scale: 0.96 }}
+                initial={{ opacity: 0, y: 40, scale: 0.98 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{
-                  duration: 0.55,
-                  delay: index * 0.15,
+                  duration: 0.5,
+                  delay: index * 0.12,
                   ease: "easeOut",
                 }}
-                viewport={{ once: true, amount: 0.35 }}
-                className="premium-card premium-card-hover group relative overflow-hidden rounded-2xl p-6 sm:p-8"
+                viewport={{ once: true, amount: 0.25 }}
+                className="premium-card premium-card-hover group relative overflow-hidden rounded-2xl p-5 sm:p-8"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-                <div className="relative flex flex-col sm:flex-row items-start gap-6">
-                  <div className="flex items-center gap-4 sm:block">
-                    <div className="text-4xl font-black leading-none text-primary/20 sm:text-5xl">
+                <div className="relative flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
+                  <div className="flex items-center gap-3.5 sm:block">
+                    <div className="text-3xl font-black leading-none text-primary/25 sm:text-5xl">
                       {step.number}
                     </div>
 
-                    <div className="icon-tile mt-0 sm:mt-5">
-                      <Icon className="h-6 w-6" />
+                    <div className="icon-tile h-10 w-10 sm:h-12 sm:w-12 mt-0 sm:mt-5">
+                      <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                     </div>
                   </div>
 
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-foreground sm:text-2xl">
+                    <h3 className="text-lg font-bold text-foreground sm:text-2xl">
                       {step.title}
                     </h3>
 
-                    <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    <p className="mt-2 sm:mt-3 text-sm leading-relaxed text-muted-foreground sm:text-lg">
                       {step.description}
                     </p>
 
-                    <p className="mt-4 inline-flex rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
+                    <p className="mt-3.5 sm:mt-4 inline-flex rounded-xl sm:rounded-full bg-primary/10 px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-primary">
                       {step.detail}
                     </p>
                   </div>
@@ -111,13 +111,13 @@ export function HowItWorksSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.8 }}
-          className="mx-auto mt-14 max-w-2xl text-center"
+          className="mx-auto mt-10 sm:mt-14 max-w-2xl text-center"
         >
-          <p className="mb-2 text-xl font-bold text-foreground sm:text-2xl">
+          <p className="mb-2 text-lg font-bold text-foreground sm:text-2xl">
             Vamos conversar sobre o seu projeto
           </p>
 
-          <p className="mb-6 text-base text-muted-foreground sm:text-lg">
+          <p className="mb-5 sm:mb-6 text-sm text-muted-foreground sm:text-lg">
             Uma conversa inicial, sem compromisso, para entender se faz sentido trabalharmos juntos.
           </p>
 
@@ -128,8 +128,8 @@ export function HowItWorksSection() {
             asChild
           >
             <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon className="w-5 h-5 mr-2" />
-              Quero iniciar meu projeto
+              <WhatsAppIcon className="w-5 h-5" />
+              <span>Quero iniciar meu projeto</span>
             </a>
           </Button>
         </motion.div>

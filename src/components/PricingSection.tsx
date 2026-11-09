@@ -94,10 +94,10 @@ export function PricingSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mx-auto max-w-3xl mb-12 text-center"
+          className="mx-auto max-w-3xl mb-8 sm:mb-12 text-center"
         >
-          <div className="inline-flex items-center gap-3 bg-primary/5 border border-primary/10 rounded-full px-5 py-3 text-sm text-muted-foreground/90 font-medium">
-            <Info className="w-5 h-5 text-primary" />
+          <div className="inline-flex items-start sm:items-center gap-3 bg-primary/5 border border-primary/10 rounded-2xl sm:rounded-full px-4 py-3 sm:px-5 text-left sm:text-center text-xs sm:text-sm text-muted-foreground/90 font-medium">
+            <Info className="w-5 h-5 text-primary shrink-0 mt-0.5 sm:mt-0" />
             <span>
               Você não precisa saber exatamente como o seu site deve ser. Eu analiso seu negócio e estruturo o projeto para que seus clientes tenham a melhor percepção da sua empresa.
             </span>
@@ -112,7 +112,7 @@ export function PricingSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
               className={`relative premium-card rounded-2xl flex flex-col h-full ${
-                plan.isPopular ? "border-primary/50 shadow-[0_16px_48px_-12px_hsl(var(--primary)/0.2)] lg:-translate-y-4 lg:hover:-translate-y-6 transition-transform duration-300" : "border-border/60"
+                plan.isPopular ? "mt-2 lg:mt-0 border-primary/50 shadow-[0_16px_48px_-12px_hsl(var(--primary)/0.2)] lg:-translate-y-4 lg:hover:-translate-y-6 transition-transform duration-300" : "border-border/60"
               }`}
             >
               {plan.isPopular && (
@@ -123,28 +123,28 @@ export function PricingSection() {
                 </div>
               )}
 
-              <div className="p-6 sm:p-8 flex-1 flex flex-col">
-                <div className="mb-6">
+              <div className="p-5 sm:p-8 flex-1 flex flex-col">
+                <div className="mb-4 sm:mb-6">
                   <h3 className="text-xl font-bold text-foreground mb-2">
                     {plan.name}
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed h-[4.5rem]">
+                  <p className="text-sm text-muted-foreground leading-relaxed lg:min-h-[4.5rem]">
                     {plan.description}
                   </p>
                 </div>
 
-                <div className="mb-6">
-                  <span className="text-4xl font-black text-foreground">
+                <div className="mb-5 sm:mb-6">
+                  <span className="text-3xl sm:text-4xl font-black text-foreground">
                     R$ {plan.price}
                   </span>
                 </div>
 
-                <div className="flex-1 mb-8">
-                  <p className="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider flex items-center gap-2">
+                <div className="flex-1 mb-6 sm:mb-8">
+                  <p className="text-xs sm:text-sm font-semibold text-foreground mb-3 sm:mb-4 uppercase tracking-wider flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                     O que está incluso:
                   </p>
-                  <ul className="space-y-3">
+                  <ul className="space-y-2.5 sm:space-y-3">
                     {plan.deliverables.map((item, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-sm text-muted-foreground">
                         <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
@@ -162,8 +162,8 @@ export function PricingSection() {
                     asChild
                   >
                     <a href={getWhatsAppLink(plan.name)} target="_blank" rel="noopener noreferrer">
-                      {plan.isPopular && <WhatsAppIcon className="w-5 h-5 mr-2" />}
-                      {plan.cta}
+                      {plan.isPopular && <WhatsAppIcon className="w-5 h-5" />}
+                      <span>{plan.cta}</span>
                     </a>
                   </Button>
                 </div>
@@ -177,61 +177,64 @@ export function PricingSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="max-w-4xl mx-auto mt-20"
+          className="max-w-4xl mx-auto mt-12 sm:mt-20"
         >
-          <div className="premium-card rounded-2xl p-6 sm:p-8 overflow-x-auto">
-            <h3 className="text-lg font-bold text-center mb-6">Comparação Rápida</h3>
-            <table className="w-full text-sm text-left min-w-[500px]">
+          <div className="premium-card rounded-2xl p-4 sm:p-8 overflow-x-auto">
+            <h3 className="text-base sm:text-lg font-bold text-center mb-4 sm:mb-6">Comparação Rápida</h3>
+            <table className="w-full text-xs sm:text-sm text-left">
               <thead>
                 <tr className="border-b border-border/60">
-                  <th className="pb-4 font-medium text-muted-foreground w-[40%]">Recurso / Escopo</th>
-                  <th className="pb-4 font-bold text-foreground text-center w-[20%]">START</th>
-                  <th className="pb-4 font-bold text-primary text-center w-[20%]">PROFISSIONAL</th>
-                  <th className="pb-4 font-bold text-foreground text-center w-[20%]">PREMIUM</th>
+                  <th className="pb-3 sm:pb-4 pr-2 font-medium text-muted-foreground w-[43%] sm:w-[40%]">Recurso / Escopo</th>
+                  <th className="pb-3 sm:pb-4 px-1 font-bold text-foreground text-center w-[19%] sm:w-[20%]">START</th>
+                  <th className="pb-3 sm:pb-4 px-1 font-bold text-primary text-center w-[19%] sm:w-[20%]">
+                    <span className="sm:hidden">PROF.</span>
+                    <span className="hidden sm:inline">PROFISSIONAL</span>
+                  </th>
+                  <th className="pb-3 sm:pb-4 pl-1 font-bold text-foreground text-center w-[19%] sm:w-[20%]">PREMIUM</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40 text-muted-foreground">
                 <tr>
-                  <td className="py-3.5 font-medium">Limite de Seções</td>
-                  <td className="py-3.5 text-center">Até 5</td>
-                  <td className="py-3.5 text-center font-medium text-foreground">Até 8</td>
-                  <td className="py-3.5 text-center">Até 12</td>
+                  <td className="py-3 sm:py-3.5 pr-2 font-medium">Limite de Seções</td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center whitespace-nowrap">Até 5</td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center font-medium text-foreground whitespace-nowrap">Até 8</td>
+                  <td className="py-3 sm:py-3.5 pl-1 text-center whitespace-nowrap">Até 12</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 font-medium">Quantidade de Imagens</td>
-                  <td className="py-3.5 text-center">Até 8</td>
-                  <td className="py-3.5 text-center font-medium text-foreground">Até 15</td>
-                  <td className="py-3.5 text-center">Até 25</td>
+                  <td className="py-3 sm:py-3.5 pr-2 font-medium">Quantidade de Imagens</td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center whitespace-nowrap">Até 8</td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center font-medium text-foreground whitespace-nowrap">Até 15</td>
+                  <td className="py-3 sm:py-3.5 pl-1 text-center whitespace-nowrap">Até 25</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 font-medium">Design personalizado</td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 pr-2 font-medium">Design personalizado</td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 pl-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 font-medium">Site Responsivo</td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 pr-2 font-medium">Site Responsivo</td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 pl-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 font-medium">Configuração de domínio</td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 pr-2 font-medium">Configuração de domínio</td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 pl-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 font-medium">Hospedagem gratuita</td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 pr-2 font-medium">Hospedagem gratuita</td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 pl-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 font-medium">Ajustes necessários no escopo</td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
-                  <td className="py-3.5 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 pr-2 font-medium">Ajustes necessários no escopo</td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 px-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
+                  <td className="py-3 sm:py-3.5 pl-1 text-center"><CheckCircle className="w-4 h-4 mx-auto text-primary" /></td>
                 </tr>
               </tbody>
             </table>

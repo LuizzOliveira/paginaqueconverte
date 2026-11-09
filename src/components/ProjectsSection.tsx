@@ -84,7 +84,17 @@ export function ProjectsSection() {
   const animationFrameRef = useRef<number>(0);
 
   const loopedProjects = [...projects, ...projects];
-  const setWidth = projects.length * (CARD_WIDTH + CARD_GAP);
+
+  useEffect(() => {
+    if (previewUrl) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [previewUrl]);
 
   useEffect(() => {
     const animate = (timestamp: number) => {
@@ -92,16 +102,15 @@ export function ProjectsSection() {
       const delta = (timestamp - last) / 1000;
       lastFrameTimeRef.current = timestamp;
 
-      if (!isPausedRef.current) {
+      if (!isPausedRef.current && trackRef.current) {
+        const halfWidth = trackRef.current.scrollWidth / 2;
         offsetRef.current += AUTO_SCROLL_SPEED * delta;
 
-        if (offsetRef.current >= setWidth) {
-          offsetRef.current -= setWidth;
+        if (halfWidth > 0 && offsetRef.current >= halfWidth) {
+          offsetRef.current -= halfWidth;
         }
-      }
 
-      if (trackRef.current) {
-        trackRef.current.style.transform = `translateX(-${offsetRef.current}px)`;
+        trackRef.current.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`;
       }
 
       animationFrameRef.current = requestAnimationFrame(animate);
@@ -112,7 +121,7 @@ export function ProjectsSection() {
     return () => {
       cancelAnimationFrame(animationFrameRef.current);
     };
-  }, [setWidth]);
+  }, []);
 
   return (
     <>
@@ -143,18 +152,23 @@ export function ProjectsSection() {
           </motion.div>
         </div>
 
-        <div className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        <div
+          className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] sm:[mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+          onTouchStart={() => { isPausedRef.current = true; }}
+          onTouchEnd={() => { isPausedRef.current = false; }}
+          onTouchCancel={() => { isPausedRef.current = false; }}
+        >
           <div
             ref={trackRef}
-            className="flex gap-7 py-6 w-max will-change-transform"
-            style={{ transform: "translateX(0px)" }}
+            className="flex gap-5 sm:gap-7 py-4 sm:py-6 w-max will-change-transform"
+            style={{ transform: "translate3d(0px, 0, 0)" }}
           >
             {loopedProjects.map((project, index) => (
               <div
                 key={index}
-                className="premium-card premium-card-hover group relative flex min-w-[320px] max-w-[320px] flex-col overflow-hidden rounded-2xl sm:min-w-[360px] sm:max-w-[360px]"
+                className="premium-card premium-card-hover group relative flex w-[285px] min-w-[285px] max-w-[285px] flex-col overflow-hidden rounded-2xl sm:w-[360px] sm:min-w-[360px] sm:max-w-[360px]"
               >
-                <div className="relative mx-5 mt-5 rounded-2xl overflow-hidden border border-border/80 bg-background shadow-lg">
+                <div className="relative mx-4 mt-4 sm:mx-5 sm:mt-5 rounded-2xl overflow-hidden border border-border/80 bg-background shadow-lg">
                   <div className="flex items-center gap-1.5 px-3 py-2 bg-muted/60 border-b border-border/60">
                     <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
                     <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" />
@@ -162,7 +176,7 @@ export function ProjectsSection() {
                     <div className="ml-2 flex-1 h-4 rounded-md bg-background/70 border border-border/40" />
                   </div>
 
-                  <div className="relative h-[220px] overflow-hidden bg-background">
+                  <div className="relative h-[185px] sm:h-[220px] overflow-hidden bg-background">
                     {project.preview ? (
                       <img
                         src={project.preview}
@@ -177,8 +191,8 @@ export function ProjectsSection() {
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex flex-wrap gap-2 mb-4">
+                <div className="flex flex-1 flex-col p-4 sm:p-6">
+                  <div className="flex flex-wrap gap-2 mb-3 sm:mb-4">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
@@ -189,18 +203,18 @@ export function ProjectsSection() {
                     ))}
                   </div>
 
-                  <h3 className="text-xl font-semibold mb-2 tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-semibold mb-1.5 sm:mb-2 tracking-tight">
                     {project.title}
                   </h3>
 
-                  <p className="text-sm text-muted-foreground mb-5 flex-1 leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-sm text-muted-foreground mb-4 sm:mb-5 flex-1 leading-relaxed line-clamp-2">
                     {project.description}
                   </p>
 
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-11 w-full border-primary/50 bg-primary/5 text-primary hover:border-primary hover:bg-primary/10 hover:text-primary"
+                    className="h-10 sm:h-11 w-full border-primary/50 bg-primary/5 text-primary hover:border-primary hover:bg-primary/10 hover:text-primary"
                     onMouseEnter={() => { isPausedRef.current = true; }}
                     onMouseLeave={() => { isPausedRef.current = false; }}
                     onClick={() => setPreviewUrl(project.link)}
@@ -219,7 +233,7 @@ export function ProjectsSection() {
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-12 text-center"
+            className="mt-8 sm:mt-12 text-center"
           >
             <Button
               variant="whatsapp"
@@ -228,8 +242,8 @@ export function ProjectsSection() {
               asChild
             >
               <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon className="w-5 h-5 mr-2" />
-                Quero um projeto como esses
+                <WhatsAppIcon className="w-5 h-5" />
+                <span>Quero um projeto como esses</span>
               </a>
             </Button>
           </motion.div>
@@ -242,31 +256,36 @@ export function ProjectsSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] bg-background"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[100] flex h-[100dvh] flex-col bg-background"
           >
-            <div className="absolute top-4 right-4 z-10 flex gap-2">
-              <Button variant="outline" size="sm" asChild className="bg-background/80 backdrop-blur-sm">
-                <a href={previewUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="w-4 h-4 mr-1" />
-                  Abrir site
-                </a>
-              </Button>
+            <div className="flex items-center justify-between border-b border-border/60 bg-background/95 px-4 py-2.5 backdrop-blur-md">
+              <span className="truncate text-xs font-medium text-muted-foreground max-w-[50%]">
+                Visualização do projeto
+              </span>
+              <div className="flex items-center gap-2">
+                <Button variant="outline" size="sm" asChild className="h-8 text-xs">
+                  <a href={previewUrl} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="w-3.5 h-3.5 mr-1" />
+                    Abrir site
+                  </a>
+                </Button>
 
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Fechar preview"
-                className="bg-background/80 backdrop-blur-sm"
-                onClick={() => setPreviewUrl(null)}
-              >
-                <X className="w-4 h-4" />
-              </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Fechar preview"
+                  className="h-8 w-8"
+                  onClick={() => setPreviewUrl(null)}
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
             </div>
 
             <iframe
               src={previewUrl}
-              className="w-full h-full border-0"
+              className="w-full flex-1 border-0"
               title="Preview do Site"
             />
           </motion.div>

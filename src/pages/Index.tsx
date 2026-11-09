@@ -57,51 +57,8 @@ const Index = () => {
     };
   }, []);
 
-  // Hook para atualizar URL conforme usuário rola a página
-  useEffect(() => {
-    const sectionIds = [
-      'inicio',
-      'publico',
-      'projetos',
-      'prova-social',
-      'beneficios',
-      'como-funciona',
-      'perguntas',
-      'chamada'
-    ];
-
-    const observerOptions = {
-      root: null,
-      rootMargin: '-50% 0px -50% 0px',
-      threshold: 0
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const sectionId = entry.target.id;
-          if (sectionId && window.location.hash !== `#${sectionId}`) {
-            window.history.replaceState(null, '', `#${sectionId}`);
-          }
-        }
-      });
-    }, observerOptions);
-
-    // Observar todas as seções
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) {
-        observer.observe(element);
-      }
-    });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-[100dvh] bg-background">
       <Helmet>
         <title>Sites Profissionais que Convertem | Páginas que Convertem</title>
         <meta

@@ -23,9 +23,9 @@ const buttonVariants = cva(
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-9 rounded-lg px-3 text-xs",
-        lg: "h-12 px-6 text-sm sm:px-7 sm:text-base",
-        xl: "h-[52px] min-h-[52px] px-7 text-base sm:h-14 sm:px-9 sm:text-lg",
-        "2xl": "h-14 px-8 text-base sm:h-16 sm:px-12 sm:text-lg",
+        lg: "h-auto min-h-12 px-5 py-2.5 text-sm whitespace-normal text-center sm:h-12 sm:px-7 sm:py-0 sm:text-base sm:whitespace-nowrap",
+        xl: "h-auto min-h-[50px] px-5 py-3 text-[15px] leading-snug whitespace-normal text-center sm:h-14 sm:px-9 sm:py-0 sm:text-lg sm:whitespace-nowrap",
+        "2xl": "h-auto min-h-14 px-6 py-3.5 text-base whitespace-normal text-center sm:h-16 sm:px-12 sm:py-0 sm:text-lg sm:whitespace-nowrap",
         icon: "h-10 w-10",
       },
     },

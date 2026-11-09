@@ -57,92 +57,94 @@ export function Header() {
   );
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
-        isScrolled
-          ? "border-border/60 bg-background/85 py-3 backdrop-blur-xl"
-          : "border-transparent py-4"
-      }`}
-    >
-      <div className="container mx-auto flex items-center justify-between px-4">
-        {/* Logo / Brand */}
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            closeMobileMenu();
-          }}
-          className="text-lg font-display font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
-        >
-          Páginas que <span className="gradient-text">Convertem</span>
-        </a>
-
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1 rounded-full border border-border/50 bg-background/70 px-2 py-1.5 backdrop-blur-xl">
-          {navLinks.map((link) => (
-            <a
-              key={link.to}
-              href={link.to}
-              onClick={(e) => handleNavClick(e, link.to)}
-              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-primary/10 hover:text-primary"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Desktop CTA & Social */}
-        <div className="hidden lg:flex items-center gap-4">
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
+          isScrolled || isMobileMenuOpen
+            ? "border-border/60 bg-background/90 py-3 backdrop-blur-xl"
+            : "border-transparent py-3.5 sm:py-4"
+        }`}
+      >
+        <div className="container mx-auto flex items-center justify-between px-4">
+          {/* Logo / Brand */}
           <a
-            href="https://www.instagram.com/luizoliveira_sites/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors"
-            aria-label="Instagram"
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              closeMobileMenu();
+            }}
+            className="text-base sm:text-lg font-display font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
           >
-            <Instagram className="w-5 h-5" />
+            Páginas que <span className="gradient-text">Convertem</span>
           </a>
-          <Button variant="whatsapp" size="sm" asChild>
-            <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon className="w-4 h-4" />
-              Solicitar orçamento
-            </a>
-          </Button>
-        </div>
 
-        {/* Mobile Toggle */}
-        <button
-          aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={isMobileMenuOpen}
-          className="relative z-[60] rounded-xl border border-border/60 bg-background/80 p-2.5 text-foreground backdrop-blur lg:hidden"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            {isMobileMenuOpen ? (
-              <motion.div
-                key="close"
-                initial={{ opacity: 0, rotate: -90 }}
-                animate={{ opacity: 1, rotate: 0 }}
-                exit={{ opacity: 0, rotate: 90 }}
-                transition={{ duration: 0.2 }}
+          {/* Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-1 rounded-full border border-border/50 bg-background/70 px-2 py-1.5 backdrop-blur-xl">
+            {navLinks.map((link) => (
+              <a
+                key={link.to}
+                href={link.to}
+                onClick={(e) => handleNavClick(e, link.to)}
+                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-primary/10 hover:text-primary"
               >
-                <X className="w-5 h-5" />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="menu"
-                initial={{ opacity: 0, rotate: 90 }}
-                animate={{ opacity: 1, rotate: 0 }}
-                exit={{ opacity: 0, rotate: -90 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Menu className="w-5 h-5" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </button>
-      </div>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Desktop CTA & Social */}
+          <div className="hidden lg:flex items-center gap-4">
+            <a
+              href="https://www.instagram.com/luizoliveira_sites/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+              aria-label="Instagram"
+            >
+              <Instagram className="w-5 h-5" />
+            </a>
+            <Button variant="whatsapp" size="sm" asChild>
+              <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="w-4 h-4" />
+                Solicitar orçamento
+              </a>
+            </Button>
+          </div>
+
+          {/* Mobile Toggle */}
+          <button
+            aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isMobileMenuOpen}
+            className="relative z-[60] rounded-xl border border-border/60 bg-background/80 p-2.5 text-foreground backdrop-blur lg:hidden"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {isMobileMenuOpen ? (
+                <motion.div
+                  key="close"
+                  initial={{ opacity: 0, rotate: -90 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: 90 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <X className="w-5 h-5" />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="menu"
+                  initial={{ opacity: 0, rotate: 90 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: -90 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Menu className="w-5 h-5" />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </button>
+        </div>
+      </header>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
@@ -151,40 +153,40 @@ export function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-background/98 backdrop-blur-xl lg:hidden"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 h-[100dvh] overflow-y-auto bg-background/98 backdrop-blur-xl lg:hidden"
           >
-            <nav className="flex h-full flex-col items-center justify-center gap-2 px-6">
+            <nav className="flex min-h-full flex-col items-center justify-center gap-1.5 px-6 pt-20 pb-8">
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.to}
                   href={link.to}
                   onClick={(e) => handleNavClick(e, link.to)}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ duration: 0.3, delay: 0.05 + i * 0.06 }}
-                  className="w-full max-w-xs rounded-2xl px-5 py-3.5 text-center text-lg font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{ duration: 0.25, delay: 0.03 + i * 0.04 }}
+                  className="w-full max-w-xs rounded-2xl px-5 py-2.5 text-center text-base sm:text-lg font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary active:bg-primary/15"
                 >
                   {link.label}
                 </motion.a>
               ))}
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                transition={{ duration: 0.3, delay: 0.05 + navLinks.length * 0.06 }}
-                className="mt-4 w-full max-w-xs flex flex-col items-center gap-4"
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.25, delay: 0.03 + navLinks.length * 0.04 }}
+                className="mt-3 w-full max-w-xs flex flex-col items-center gap-3"
               >
                 <a
                   href="https://www.instagram.com/luizoliveira_sites/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full rounded-2xl border border-primary/20 bg-primary/5 py-3.5 text-primary transition-colors hover:bg-primary/10"
+                  className="flex items-center justify-center gap-2 w-full rounded-2xl border border-primary/20 bg-primary/5 py-3 text-primary transition-colors hover:bg-primary/10"
                 >
                   <Instagram className="w-5 h-5" />
-                  <span className="font-medium text-lg">Instagram</span>
+                  <span className="font-medium text-base">Instagram</span>
                 </a>
                 <Button
                   variant="whatsapp"
@@ -207,6 +209,6 @@ export function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

@@ -21,13 +21,13 @@ export function CookieConsentBanner() {
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[90] px-4 pb-4 sm:px-6 sm:pb-6">
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 rounded-2xl border border-primary/20 bg-background/95 p-4 shadow-[0_24px_80px_-32px_hsl(var(--foreground)/0.7)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <p className="text-sm leading-relaxed text-muted-foreground sm:max-w-3xl">
+    <div className="fixed inset-x-0 bottom-0 z-[90] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 rounded-2xl border border-primary/20 bg-background/95 p-3.5 shadow-[0_24px_80px_-32px_hsl(var(--foreground)/0.7)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5">
+        <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground sm:max-w-3xl">
           Utilizamos cookies para melhorar sua experiência, analisar tráfego e personalizar conteúdos. Ao continuar, você concorda com o uso de cookies.
         </p>
 
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:items-center">
           <Button
             type="button"
             variant="outline"

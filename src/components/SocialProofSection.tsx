@@ -100,7 +100,12 @@ export function SocialProofSection() {
         </div>
 
         {/* Infinite ticker */}
-        <div className="w-full overflow-hidden mt-10 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        <div
+          className="w-full overflow-hidden mt-6 sm:mt-10 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] sm:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          onTouchStart={() => { isPausedRef.current = true; }}
+          onTouchEnd={() => { isPausedRef.current = false; }}
+          onTouchCancel={() => { isPausedRef.current = false; }}
+        >
           <div
             ref={trackRef}
             className="flex py-4 w-max will-change-transform"
@@ -130,7 +135,7 @@ export function SocialProofSection() {
                         className="h-full w-full object-cover"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/75 via-transparent to-transparent" />
-                      <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-primary/30 bg-background/80 px-3 py-1 text-[10px] font-medium text-foreground/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                      <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-primary/30 bg-background/85 px-3 py-1 text-[10px] font-medium text-foreground/90 backdrop-blur-sm opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
                         Ver story
                       </span>
                     </div>
@@ -142,11 +147,11 @@ export function SocialProofSection() {
         </div>
 
         <div className="section-container">
-          <div className="mt-12 text-center">
+          <div className="mt-8 sm:mt-12 text-center">
             <Button
               variant="whatsapp"
-              size="lg"
-              className="button-shine w-full max-w-[320px] whitespace-normal px-5 sm:w-auto sm:max-w-none sm:whitespace-nowrap sm:px-8"
+              size="xl"
+              className="button-shine w-full sm:w-auto"
               asChild
             >
               <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
@@ -228,7 +233,7 @@ function StoryPhoneModal({ stories, index, onIndexChange, onClose }: StoryPhoneM
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-background/90 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[120] flex h-[100dvh] items-center justify-center bg-background/90 p-2 sm:p-4 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -238,7 +243,7 @@ function StoryPhoneModal({ stories, index, onIndexChange, onClose }: StoryPhoneM
         type="button"
         onClick={onClose}
         aria-label="Fechar depoimento"
-        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-background/80 text-foreground transition-colors hover:bg-muted"
+        className="absolute right-4 top-4 hidden sm:flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-background/80 text-foreground transition-colors hover:bg-muted"
       >
         <X className="h-5 w-5" />
       </button>
@@ -269,12 +274,12 @@ function StoryPhoneModal({ stories, index, onIndexChange, onClose }: StoryPhoneM
         exit={{ scale: 0.94, y: 24, opacity: 0 }}
         transition={{ duration: 0.3, ease: "easeOut" }}
         onClick={(event) => event.stopPropagation()}
-        className="relative w-full max-w-[340px] rounded-[44px] border border-border/70 bg-foreground/90 p-2.5 shadow-[0_40px_90px_-40px_hsl(var(--primary)/0.6)]"
+        className="relative aspect-[9/16] h-full max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] w-auto max-w-[min(340px,calc(100vw-1rem))] rounded-[36px] sm:rounded-[44px] border border-border/70 bg-foreground/90 p-2 sm:p-2.5 shadow-[0_40px_90px_-40px_hsl(var(--primary)/0.6)]"
       >
-        <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[36px] bg-black">
-          <span className="absolute left-1/2 top-2 z-20 h-6 w-24 -translate-x-1/2 rounded-full bg-black/90" />
+        <div className="relative h-full w-full overflow-hidden rounded-[28px] sm:rounded-[36px] bg-black">
+          <span className="absolute left-1/2 top-2 z-20 h-5 w-20 sm:h-6 sm:w-24 -translate-x-1/2 rounded-full bg-black/90" />
 
-          <div className="absolute left-3 right-3 top-10 z-20 flex gap-1.5">
+          <div className="absolute left-3 right-3 top-9 sm:top-10 z-20 flex gap-1.5">
             {stories.map((item, itemIndex) => (
               <div key={item.name} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/25">
                 <div
@@ -288,7 +293,7 @@ function StoryPhoneModal({ stories, index, onIndexChange, onClose }: StoryPhoneM
             ))}
           </div>
 
-          <div className="absolute left-4 right-4 top-[62px] z-20 flex items-center justify-between">
+          <div className="absolute left-3.5 right-3.5 top-[52px] sm:top-[62px] z-30 flex items-center justify-between">
             <div className="flex items-center gap-2">
               {story.poster ? (
                 <img
@@ -307,15 +312,39 @@ function StoryPhoneModal({ stories, index, onIndexChange, onClose }: StoryPhoneM
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setMuted((value) => !value)}
-              aria-label={muted ? "Ativar som" : "Desativar som"}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm"
-            >
-              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setMuted((value) => !value)}
+                aria-label={muted ? "Ativar som" : "Desativar som"}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm"
+              >
+                {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Fechar depoimento"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
+
+          {/* Instagram-style touch navigation zones */}
+          <button
+            type="button"
+            aria-label="Depoimento anterior"
+            onClick={goPrev}
+            className="absolute inset-y-0 left-0 z-10 w-1/3 focus:outline-none"
+          />
+          <button
+            type="button"
+            aria-label="Próximo depoimento"
+            onClick={goNext}
+            className="absolute inset-y-0 right-0 z-10 w-2/3 focus:outline-none"
+          />
 
           <video
             ref={videoRef}
@@ -333,7 +362,7 @@ function StoryPhoneModal({ stories, index, onIndexChange, onClose }: StoryPhoneM
             className="h-full w-full object-cover"
           />
 
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
         </div>
       </motion.div>
     </motion.div>

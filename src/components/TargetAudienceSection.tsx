@@ -32,19 +32,19 @@ export function TargetAudienceSection() {
           </h2>
         </motion.div>
 
-        <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
           {audiences.map((item, index) => (
             <motion.div
               key={item.label}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.4, delay: 0.1 * index }}
-              className="premium-card premium-card-hover rounded-2xl p-5 text-center sm:p-6"
+              className="premium-card premium-card-hover rounded-2xl p-4 text-center sm:p-6"
             >
-              <div className="icon-tile mx-auto mb-4">
-                <item.icon className="w-6 h-6 text-primary" />
+              <div className="icon-tile mx-auto mb-3 sm:mb-4 h-11 w-11 sm:h-12 sm:w-12">
+                <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
               </div>
-              <p className="text-sm font-semibold text-foreground">{item.label}</p>
+              <p className="text-xs sm:text-sm font-semibold text-foreground leading-snug">{item.label}</p>
             </motion.div>
           ))}
         </div>

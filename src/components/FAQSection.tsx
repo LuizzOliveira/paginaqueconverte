@@ -68,19 +68,25 @@ export function FAQSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mx-auto max-w-3xl"
         >
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {faqs.map((faq, index) => {
               const isOpen = openIndex === index;
 
               return (
-                <div key={index} className="relative">
-                  {/* Trigger card — height never changes */}
-                  <div
-                    className="premium-card rounded-2xl px-5 sm:px-6 cursor-pointer select-none"
+                <div
+                  key={index}
+                  className={`premium-card rounded-2xl overflow-hidden transition-colors ${
+                    isOpen ? "border-primary/35" : ""
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    className="w-full px-5 sm:px-6 text-left cursor-pointer select-none focus:outline-none"
                     onClick={() => toggle(index)}
                   >
-                    <div className="flex items-center justify-between py-5 gap-4">
-                      <span className="text-left font-semibold text-foreground transition-colors group-hover:text-primary">
+                    <div className="flex items-center justify-between py-4 sm:py-5 gap-3 sm:gap-4">
+                      <span className="text-left text-sm sm:text-base font-semibold text-foreground transition-colors">
                         {faq.question}
                       </span>
                       <motion.div
@@ -91,21 +97,20 @@ export function FAQSection() {
                         <ChevronDown className="h-3.5 w-3.5" />
                       </motion.div>
                     </div>
-                  </div>
+                  </button>
 
-                  {/* Answer panel — absolute, floats over items below */}
-                  <AnimatePresence>
+                  <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
                         key="answer"
-                        initial={{ opacity: 0, y: -6, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -6, scale: 0.98 }}
-                        transition={{ duration: 0.22, ease: "easeOut" }}
-                        className="absolute left-0 right-0 z-20 mt-1.5"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                        className="overflow-hidden"
                       >
-                        <div className="premium-card rounded-2xl border-primary/20 bg-card px-5 py-5 shadow-[0_16px_48px_-12px_hsl(var(--primary)/0.18)] sm:px-6">
-                          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+                        <div className="border-t border-border/50 px-5 pb-5 pt-3.5 sm:px-6">
+                          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                             {faq.answer}
                           </p>
                         </div>
