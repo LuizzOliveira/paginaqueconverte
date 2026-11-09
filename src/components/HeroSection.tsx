@@ -55,7 +55,7 @@ function StatsCountUp() {
   );
 }
 
-const heroBenefits = ["Projetos a partir de R$ 1.500", "Seu site no ar em até 7 dias úteis", "Atendimento direto, sem intermediários"];
+const heroBenefits = ["Projetos a partir de R$ 600", "Seu site no ar em até 7 dias úteis", "Atendimento direto, sem intermediários"];
 
 export function HeroSection() {
   return (
@@ -111,7 +111,7 @@ export function HeroSection() {
               </motion.div>
 
               <p className="mx-auto mt-4 max-w-xl text-sm font-medium leading-relaxed text-foreground/80 sm:text-lg lg:mx-0 lg:text-xl">
-                Crie um site profissional para apresentar sua empresa com credibilidade e facilitar o contato com novos clientes.
+                Seu site não precisa apenas apresentar sua empresa. Ele precisa ajudar o cliente a chegar até ela.
               </p>
 
               {/* CTA principal */}

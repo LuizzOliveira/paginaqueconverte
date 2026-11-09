@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     question: "Quanto custa um site profissional?",
-    answer: "Os projetos têm investimento a partir de R$ 1.500. O valor final varia conforme o escopo, a complexidade e o nível de personalização. Após uma conversa inicial para entender o seu cenário, você recebe uma proposta detalhada e transparente, sem qualquer compromisso de fechamento.",
+    answer: "Os projetos têm investimento a partir de R$ 600. O valor final varia conforme o escopo, a complexidade e o nível de personalização. Após uma conversa inicial para entender o seu cenário, você recebe uma proposta detalhada e transparente, sem qualquer compromisso de fechamento.",
   },
   {
     question: "Quanto tempo leva para ficar pronto?",

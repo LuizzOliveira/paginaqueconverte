@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 const plans = [
   {
     name: "START",
-    price: "1.500",
+    price: "600",
     description: "Para quem precisa de uma presença profissional, objetiva e bem estruturada na internet.",
     sectionsLimit: "Até 5 seções",
     isPopular: false,
@@ -27,7 +27,7 @@ const plans = [
   },
   {
     name: "PROFISSIONAL",
-    price: "2.500",
+    price: "1.200",
     description: "Para quem quer apresentar melhor sua autoridade, serviços, diferenciais e gerar mais confiança.",
     sectionsLimit: "Até 8 seções",
     isPopular: true,
@@ -46,7 +46,7 @@ const plans = [
   },
   {
     name: "PREMIUM",
-    price: "3.500",
+    price: "2.400",
     description: "Para empresas e profissionais que precisam de uma apresentação completa, sofisticada e estratégica.",
     sectionsLimit: "Até 12 seções",
     isPopular: false,
