@@ -4,13 +4,13 @@ import { Menu, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { motion, AnimatePresence } from "framer-motion";
 import { getWhatsAppLink } from "@/components/QuoteModal";
+import logo from "@/assets/logo.png";
 
 const navLinks = [
   { to: "#projetos", label: "Projetos" },
   { to: "#depoimentos", label: "Depoimentos" },
   { to: "#beneficios", label: "Benefícios" },
   { to: "#como-funciona", label: "Como Funciona" },
-  { to: "#planos", label: "Planos" },
   { to: "#faq", label: "FAQ" },
   { to: "#contato", label: "Contato" },
 ];
@@ -74,9 +74,17 @@ export function Header() {
               window.scrollTo({ top: 0, behavior: "smooth" });
               closeMobileMenu();
             }}
-            className="text-base sm:text-lg font-display font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
+            className="flex items-center gap-2.5 text-sm sm:text-lg font-display font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
           >
-            Páginas que <span className="gradient-text">Convertem</span>
+            <img
+              src={logo}
+              alt="Luiz Oliveira | Analista Digital"
+              className="h-7 w-auto sm:h-8 shrink-0 object-contain"
+            />
+            <span className="leading-tight">
+              Luiz Oliveira <span className="text-muted-foreground/50 font-sans font-light">|</span>{" "}
+              <span className="gradient-text">Analista Digital</span>
+            </span>
           </a>
 
           {/* Desktop Nav */}

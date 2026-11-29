@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export function Footer() {
   return (
-    <footer id="footer" className="border-t border-border/70 bg-card/60">
+    <footer id="footer" className="section-focus-c border-t border-border/70">
       <div className="section-container py-8 pb-24 sm:pb-8">
         <div className="flex flex-col items-center gap-4">
           {/* Links */}

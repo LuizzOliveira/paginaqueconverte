@@ -18,7 +18,7 @@ export function CTASection() {
   ];
 
   return (
-    <section id="contato" className="section-shell section-focus-b" ref={ref}>
+    <section id="contato" className="section-shell section-focus-d" ref={ref}>
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

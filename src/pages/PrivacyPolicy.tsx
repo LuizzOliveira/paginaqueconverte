@@ -8,7 +8,7 @@ const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Política de Privacidade | Páginas que Convertem</title>
+        <title>Política de Privacidade | Luiz Oliveira | Analista Digital</title>
         <meta
           name="description"
           content="Como coletamos, usamos e protegemos suas informações pessoais conforme a LGPD."

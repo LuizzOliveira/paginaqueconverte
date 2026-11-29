@@ -76,7 +76,7 @@ export function SocialProofSection() {
 
   return (
     <>
-      <section id="depoimentos" className="section-shell section-focus-b" ref={ref}>
+      <section id="depoimentos" className="section-shell section-focus-c" ref={ref}>
         <div className="section-container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -101,7 +101,7 @@ export function SocialProofSection() {
 
         {/* Infinite ticker */}
         <div
-          className="w-full overflow-hidden mt-6 sm:mt-10 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] sm:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          className="w-full overflow-hidden mt-6 sm:mt-10"
           onTouchStart={() => { isPausedRef.current = true; }}
           onTouchEnd={() => { isPausedRef.current = false; }}
           onTouchCancel={() => { isPausedRef.current = false; }}
@@ -125,7 +125,7 @@ export function SocialProofSection() {
                   style={{ width: CARD_WIDTH }}
                 >
                   <div className="relative w-full overflow-hidden rounded-[24px] p-[3px] bg-border/50 transition-all duration-300 group-hover:bg-gradient-to-tr group-hover:from-primary group-hover:via-primary-glow group-hover:to-primary group-hover:shadow-[0_20px_50px_-24px_hsl(var(--primary)/0.8)]">
-                    <div className="relative overflow-hidden rounded-[21px] bg-background" style={{ aspectRatio: "9/16" }}>
+                    <div className="relative overflow-hidden rounded-[21px] bg-black" style={{ aspectRatio: "9/16" }}>
                       <video
                         src={story.video}
                         poster={story.poster}
@@ -134,8 +134,7 @@ export function SocialProofSection() {
                         preload="metadata"
                         className="h-full w-full object-cover"
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/75 via-transparent to-transparent" />
-                      <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-primary/30 bg-background/85 px-3 py-1 text-[10px] font-medium text-foreground/90 backdrop-blur-sm opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
+                      <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/25 bg-black/65 px-3 py-1 text-[10px] font-medium text-white backdrop-blur-sm opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
                         Ver story
                       </span>
                     </div>

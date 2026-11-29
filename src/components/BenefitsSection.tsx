@@ -31,7 +31,7 @@ export function BenefitsSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="beneficios" className="section-shell section-focus-a" ref={ref}>
+    <section id="beneficios" className="section-shell section-focus-b" ref={ref}>
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

@@ -10,7 +10,6 @@ import { SocialProofSection } from "@/components/SocialProofSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
 
 import { FAQSection } from "@/components/FAQSection";
-import { PricingSection } from "@/components/PricingSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -60,13 +59,13 @@ const Index = () => {
   return (
     <div className="min-h-[100dvh] bg-background">
       <Helmet>
-        <title>Sites Profissionais que Convertem | Páginas que Convertem</title>
+        <title>Luiz Oliveira | Analista Digital</title>
         <meta
           name="description"
           content="Sites profissionais sob medida para especialistas e empresas que valorizam credibilidade. Atendimento consultivo e entrega em 7 dias."
         />
         <link rel="canonical" href="/" />
-        <meta property="og:title" content="Sites Profissionais que Convertem" />
+        <meta property="og:title" content="Luiz Oliveira | Analista Digital" />
         <meta
           property="og:description"
           content="Apresentação digital estratégica para profissionais que tratam sua reputação com seriedade."
@@ -156,9 +155,6 @@ const Index = () => {
         </div>
         <div id="como-funciona">
           <HowItWorksSection />
-        </div>
-        <div id="planos">
-          <PricingSection />
         </div>
         <div id="perguntas">
           <FAQSection />
