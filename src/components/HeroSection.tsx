@@ -79,12 +79,10 @@ export function HeroSection() {
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
             <div className="text-center lg:text-left">
               {/* Headline */}
-              <h1 className="font-display text-[2.15rem] leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                Seu negócio precisa de um{" "}
-                <em className="italic">site{" "}</em>
+              <h1 className="text-[2.15rem] font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                Seu negócio precisa de um site{" "}
                 <span className="gradient-text">profissional?</span>
               </h1>
-
 
               {/* Hero Mockup Image - Mobile */}
               <motion.div
@@ -111,7 +109,7 @@ export function HeroSection() {
               </motion.div>
 
               <p className="mx-auto mt-4 max-w-xl text-sm font-medium leading-relaxed text-foreground/80 sm:text-lg lg:mx-0 lg:text-xl">
-                Seu site não precisa apenas apresentar sua empresa. Ele precisa ajudar o cliente a chegar até ela.
+                Atrair mais Clientes, e aumentar seu faturamento.
               </p>
 
               {/* CTA principal */}
