@@ -39,6 +39,10 @@ export function SocialProofSection() {
   const ref = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(ref, { once: true, margin: "-100px" });
+  // Load videos only when section approaches viewport
+  const shouldLoadVideos = useInView(ref, { once: true, margin: "400px" });
+  const isNearView = useInView(ref, { margin: "200px" });
+  const isNearViewRef = useRef(false);
 
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -51,20 +55,23 @@ export function SocialProofSection() {
   const setWidth = stories.length * (CARD_WIDTH + CARD_GAP);
 
   useEffect(() => {
+    isNearViewRef.current = isNearView;
+  }, [isNearView]);
+
+  useEffect(() => {
     const animate = (timestamp: number) => {
       const last = lastFrameTimeRef.current ?? timestamp;
-      const delta = (timestamp - last) / 1000;
+      const delta = Math.min((timestamp - last) / 1000, 0.1);
       lastFrameTimeRef.current = timestamp;
 
-      if (!isPausedRef.current) {
+      if (isNearViewRef.current && !isPausedRef.current) {
         offsetRef.current += AUTO_SCROLL_SPEED * delta;
         if (offsetRef.current >= setWidth) {
           offsetRef.current -= setWidth;
         }
-      }
-
-      if (trackRef.current) {
-        trackRef.current.style.transform = `translateX(-${offsetRef.current}px)`;
+        if (trackRef.current) {
+          trackRef.current.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`;
+        }
       }
 
       animationFrameRef.current = requestAnimationFrame(animate);
@@ -126,14 +133,16 @@ export function SocialProofSection() {
                 >
                   <div className="relative w-full overflow-hidden rounded-[24px] p-[3px] bg-border/50 transition-all duration-300 group-hover:bg-gradient-to-tr group-hover:from-primary group-hover:via-primary-glow group-hover:to-primary group-hover:shadow-[0_20px_50px_-24px_hsl(var(--primary)/0.8)]">
                     <div className="relative overflow-hidden rounded-[21px] bg-black" style={{ aspectRatio: "9/16" }}>
-                      <video
-                        src={story.video}
-                        poster={story.poster}
-                        muted
-                        playsInline
-                        preload="metadata"
-                        className="h-full w-full object-cover"
-                      />
+                      {shouldLoadVideos && (
+                        <video
+                          src={`${story.video}#t=0.1`}
+                          poster={story.poster}
+                          muted
+                          playsInline
+                          preload="metadata"
+                          className="h-full w-full object-cover"
+                        />
+                      )}
                       <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/25 bg-black/65 px-3 py-1 text-[10px] font-medium text-white backdrop-blur-sm opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
                         Ver story
                       </span>

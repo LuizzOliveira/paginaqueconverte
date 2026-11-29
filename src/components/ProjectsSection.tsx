@@ -9,10 +9,10 @@ import { getWhatsAppLink } from "@/components/QuoteModal";
 import barbaraPreview from "@/assets/preview-barbara-isayas.webp";
 import jacintaPreview from "@/assets/preview-jacinta-santana.webp";
 import ldaPreview from "@/assets/preview-lda-turismo.webp";
-import samantaPreview from "@/assets/preview-samanta.png";
-import lucianaPreview from "@/assets/preview-luciana.png";
-import cristalPreview from "@/assets/preview-cristal.png";
-import praxedesPreview from "@/assets/preview-praxedes.png";
+import samantaPreview from "@/assets/preview-samanta.jpg";
+import lucianaPreview from "@/assets/preview-luciana.jpg";
+import cristalPreview from "@/assets/preview-cristal.jpg";
+import praxedesPreview from "@/assets/preview-praxedes.jpg";
 
 const AUTO_SCROLL_SPEED = 60;
 const CARD_WIDTH = 360;
@@ -75,6 +75,8 @@ export function ProjectsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
 
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isNearView = useInView(ref, { margin: "200px" });
+  const isNearViewRef = useRef(false);
 
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
@@ -82,8 +84,26 @@ export function ProjectsSection() {
   const isPausedRef = useRef(false);
   const lastFrameTimeRef = useRef<number | null>(null);
   const animationFrameRef = useRef<number>(0);
+  const halfWidthRef = useRef(0);
 
   const loopedProjects = [...projects, ...projects];
+
+  useEffect(() => {
+    isNearViewRef.current = isNearView;
+  }, [isNearView]);
+
+  // Cache track width (avoid forcing layout every frame)
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const update = () => {
+      halfWidthRef.current = track.scrollWidth / 2;
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(track);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     if (previewUrl) {
@@ -99,11 +119,12 @@ export function ProjectsSection() {
   useEffect(() => {
     const animate = (timestamp: number) => {
       const last = lastFrameTimeRef.current ?? timestamp;
-      const delta = (timestamp - last) / 1000;
+      const delta = Math.min((timestamp - last) / 1000, 0.1);
       lastFrameTimeRef.current = timestamp;
 
-      if (!isPausedRef.current && trackRef.current) {
-        const halfWidth = trackRef.current.scrollWidth / 2;
+      // Only animate when visible (saves CPU/battery)
+      if (isNearViewRef.current && !isPausedRef.current && trackRef.current) {
+        const halfWidth = halfWidthRef.current;
         offsetRef.current += AUTO_SCROLL_SPEED * delta;
 
         if (halfWidth > 0 && offsetRef.current >= halfWidth) {
@@ -182,6 +203,10 @@ export function ProjectsSection() {
                         src={project.preview}
                         alt={`Preview do site ${project.title}`}
                         className="w-full block"
+                        loading="lazy"
+                        decoding="async"
+                        width={720}
+                        height={560}
                         draggable={false}
                       />
                     ) : (
