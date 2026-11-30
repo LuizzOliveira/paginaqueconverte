@@ -59,13 +59,13 @@ const Index = () => {
   return (
     <div className="min-h-[100dvh] bg-background">
       <Helmet>
-        <title>Luiz Oliveira | Analista Digital</title>
+        <title>Luiz Oliveira | Criação de Sites</title>
         <meta
           name="description"
           content="Sites profissionais sob medida para especialistas e empresas que valorizam credibilidade. Atendimento consultivo e entrega em 7 dias."
         />
         <link rel="canonical" href="/" />
-        <meta property="og:title" content="Luiz Oliveira | Analista Digital" />
+        <meta property="og:title" content="Luiz Oliveira | Criação de Sites" />
         <meta
           property="og:description"
           content="Apresentação digital estratégica para profissionais que tratam sua reputação com seriedade."

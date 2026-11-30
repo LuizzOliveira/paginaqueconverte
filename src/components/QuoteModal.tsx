@@ -6,8 +6,8 @@ export function getWhatsAppLink(service?: string, customMessage?: string) {
   }
   const selectedService = service?.trim();
   const message = selectedService
-    ? `Olá, gostaria de fazer um orçamento para o serviço: ${selectedService}`
-    : `Olá, gostaria de fazer um orçamento`;
+    ? `Olá, gostaria de fazer um orçamento para o serviço: ${selectedService}.`
+    : `Olá, gostaria de fazer um orçamento.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 

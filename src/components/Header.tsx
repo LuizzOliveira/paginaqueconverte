@@ -78,12 +78,12 @@ export function Header() {
           >
             <img
               src={logo}
-              alt="Luiz Oliveira | Analista Digital"
+              alt="Luiz Oliveira | Criação de Sites"
               className="h-7 w-auto sm:h-8 shrink-0 object-contain"
             />
             <span className="leading-tight">
               Luiz Oliveira <span className="text-muted-foreground/50 font-sans font-light">|</span>{" "}
-              <span className="gradient-text">Analista Digital</span>
+              <span className="gradient-text">Criação de Sites</span>
             </span>
           </a>
 
