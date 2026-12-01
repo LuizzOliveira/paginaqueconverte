@@ -80,6 +80,7 @@
   }
 
   html {
+    font-size: 90%;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -128,7 +129,7 @@
   }
 
   .section-eyebrow {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-primary;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-primary;
   }
 
   .section-title {

@@ -10,15 +10,15 @@ export function CTASection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const benefits = [
-    "Atendimento consultivo",
-    "Projeto sob medida",
-    "Hospedagem gratuita",
-    "Auxílio na escolha e compra do domínio",
-    "Configuração completa para colocar seu site no ar",
+    "Até 10x sem juros e sem entrada",
+    "Pagamento combinado, sem cartão de crédito",
+    "Zero mensalidade após o fim das parcelas",
+    "Hospedagem gratuita inclusa",
+    "Só há custo futuro se pedir alterações no site",
   ];
 
   return (
-    <section id="contato" className="section-shell section-focus-d" ref={ref}>
+    <section id="contato" className="section-shell section-focus-c" ref={ref}>
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -31,15 +31,15 @@ export function CTASection() {
           <div className="premium-card relative overflow-hidden rounded-2xl border-primary/15 p-5 text-left sm:text-center sm:p-12 lg:p-16">
             <div className="relative z-10">
               <span className="section-eyebrow mb-4 sm:mb-6">
-                Próximo passo
+                Condição facilitada
               </span>
               <h2 className="mx-auto mb-4 sm:mb-6 max-w-4xl text-2xl font-black leading-[1.12] tracking-tight sm:text-4xl lg:text-5xl">
-                Pronto para ter um site profissional{" "}
-                <span className="gradient-text">para sua empresa</span>?
+                Coloque seu site profissional no ar em até{" "}
+                <span className="gradient-text">10x sem juros e sem entrada</span>
               </h2>
 
               <p className="mx-auto mb-6 sm:mb-8 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-lg">
-                Apresente seu negócio com mais credibilidade e facilite o contato com seus clientes.
+                Pagamento combinado direto comigo, sem precisar de cartão de crédito. Após quitar as parcelas, seu site segue no ar sem mensalidade e sem custos adicionais.
               </p>
 
               <div className="mb-7 sm:mb-10 flex flex-col sm:flex-row sm:flex-wrap justify-start gap-x-8 gap-y-2.5 sm:justify-center">

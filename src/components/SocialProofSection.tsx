@@ -31,9 +31,9 @@ const stories: Story[] = [
   { name: "Cliente 7", role: "Depoimento em vídeo", video: video7 },
 ];
 
-const AUTO_SCROLL_SPEED = 52;
-const CARD_WIDTH = 180;
-const CARD_GAP = 20;
+const AUTO_SCROLL_SPEED = 47;
+const CARD_WIDTH = 162;
+const CARD_GAP = 18;
 
 export function SocialProofSection() {
   const ref = useRef<HTMLElement>(null);
@@ -83,7 +83,7 @@ export function SocialProofSection() {
 
   return (
     <>
-      <section id="depoimentos" className="section-shell section-focus-c" ref={ref}>
+      <section id="depoimentos" className="section-shell section-focus-b" ref={ref}>
         <div className="section-container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

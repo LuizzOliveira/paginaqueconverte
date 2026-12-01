@@ -4,32 +4,39 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
+    question: "Como funciona o pagamento em até 10x sem juros e sem entrada?",
+    answer:
+      "O pagamento é combinado diretamente comigo, sem precisar de cartão de crédito e sem cobrança de entrada. Alinhamos o projeto, colocamos seu site no ar e você paga em até 10 parcelas mensais sem juros.",
+  },
+  {
+    question: "O site tem mensalidade? Pago algo depois que acabam as parcelas?",
+    answer:
+      "Não tem mensalidade! A hospedagem é gratuita e, após o fim das parcelas, o seu site continua no ar sem nenhum custo adicional comigo. Só haverá cobrança futura caso você deseje solicitar alterações ou novas seções no site.",
+  },
+  {
     question: "Quanto custa um site profissional?",
-    answer: "Os projetos têm investimento a partir de R$ 600. O valor final varia conforme o escopo, a complexidade e o nível de personalização. Após uma conversa inicial para entender o seu cenário, você recebe uma proposta detalhada e transparente, sem qualquer compromisso de fechamento.",
+    answer:
+      "O valor varia conforme a estrutura ideal para o seu negócio. Após uma conversa rápida pelo WhatsApp para entender sua necessidade, envio uma proposta transparente já com a opção em até 10x sem juros e sem entrada.",
   },
   {
     question: "Quanto tempo leva para ficar pronto?",
-    answer: "O prazo padrão é de até 7 dias úteis após o alinhamento inicial. Projetos com escopo mais enxuto podem ser entregues em menos tempo, e projetos mais robustos seguem um cronograma próprio. Você acompanha cada etapa e aprova antes de qualquer publicação.",
+    answer:
+      "Seu site entra no ar em até 3 dias úteis após o alinhamento inicial. Você acompanha cada etapa e aprova tudo antes da publicação.",
   },
   {
-    question: "O site funciona no celular?",
-    answer: "Sim, 100% responsivo. O site é construído pensando primeiro na experiência mobile, já que a maior parte do tráfego — vindo de buscas, redes sociais ou indicação direta — acontece pelo celular.",
+    question: "E o domínio (www.suaempresa.com.br), como funciona?",
+    answer:
+      "A hospedagem é 100% gratuita. O registro do domínio próprio é adquirido diretamente no seu nome (taxa anual padrão do órgão de registro, em torno de R$ 40/ano), e eu faço toda a configuração completa para você sem custo extra.",
   },
   {
-    question: "O domínio e a hospedagem estão inclusos?",
-    answer: "A hospedagem é gratuita. A aquisição do domínio é feita separadamente pelo cliente, mas a configuração completa do domínio no site está inclusa no serviço.",
+    question: "O site funciona bem no celular e é otimizado para o Google?",
+    answer:
+      "Sim! Todos os sites são 100% responsivos (incluindo abertura rápida pelo navegador do Instagram) e entregues com estrutura técnica otimizada para buscas no Google.",
   },
   {
-    question: "Vocês fazem suporte e manutenção após a entrega?",
-    answer: "Sim. Você recebe suporte para ajustes pós-entrega e tem acesso direto a mim no WhatsApp para tirar dúvidas. Sem atendimento robotizado, sem fila de espera.",
-  },
-  {
-    question: "O site é otimizado para o Google?",
-    answer: "Sim. Todos os sites são entregues com estrutura técnica otimizada para buscas: títulos, descrições, hierarquia de conteúdo, velocidade de carregamento e responsividade mobile — fatores que o Google considera no ranqueamento.",
-  },
-  {
-    question: "Como funciona o pagamento?",
-    answer: "O pagamento é feito via PIX. Trabalho com 50% para iniciar o projeto e 50% na entrega. Tudo combinado de forma clara antes de começarmos.",
+    question: "Como funciona caso eu precise alterar algo no site depois?",
+    answer:
+      "Durante a entrega, todos os ajustes do escopo estão inclusos. Depois que o site já estiver entregue, ele segue no ar sem custo fixo; caso futuramente você queira mudar textos, fotos ou adicionar conteúdos, é só me chamar no WhatsApp que orçamos apenas a alteração pontual.",
   },
 ];
 
@@ -43,7 +50,7 @@ export function FAQSection() {
   };
 
   return (
-    <section id="faq" className="section-shell section-focus-b" ref={ref}>
+    <section id="faq" className="section-shell section-focus-e" ref={ref}>
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

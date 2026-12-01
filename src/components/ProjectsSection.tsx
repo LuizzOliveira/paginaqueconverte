@@ -14,9 +14,9 @@ import lucianaPreview from "@/assets/preview-luciana.jpg";
 import cristalPreview from "@/assets/preview-cristal.jpg";
 import praxedesPreview from "@/assets/preview-praxedes.jpg";
 
-const AUTO_SCROLL_SPEED = 60;
-const CARD_WIDTH = 360;
-const CARD_GAP = 28;
+const AUTO_SCROLL_SPEED = 54;
+const CARD_WIDTH = 324;
+const CARD_GAP = 25;
 
 const projects = [
   {
@@ -148,7 +148,7 @@ export function ProjectsSection() {
     <>
       <section
         id="projetos"
-        className="section-shell section-focus-a"
+        className="section-shell section-focus-d"
         ref={ref}
       >
         <div className="section-container relative">
@@ -187,7 +187,7 @@ export function ProjectsSection() {
             {loopedProjects.map((project, index) => (
               <div
                 key={index}
-                className="premium-card premium-card-hover group relative flex w-[285px] min-w-[285px] max-w-[285px] flex-col overflow-hidden rounded-2xl sm:w-[360px] sm:min-w-[360px] sm:max-w-[360px]"
+                className="premium-card premium-card-hover group relative flex w-[256px] min-w-[256px] max-w-[256px] flex-col overflow-hidden rounded-2xl sm:w-[324px] sm:min-w-[324px] sm:max-w-[324px]"
               >
                 <div className="relative mx-4 mt-4 sm:mx-5 sm:mt-5 rounded-2xl overflow-hidden border border-border/80 bg-background shadow-lg">
                   <div className="flex items-center gap-1.5 px-3 py-2 bg-muted/60 border-b border-border/60">
@@ -197,7 +197,7 @@ export function ProjectsSection() {
                     <div className="ml-2 flex-1 h-4 rounded-md bg-background/70 border border-border/40" />
                   </div>
 
-                  <div className="relative h-[185px] sm:h-[220px] overflow-hidden bg-background">
+                  <div className="relative h-[166px] sm:h-[198px] overflow-hidden bg-background">
                     {project.preview ? (
                       <img
                         src={project.preview}

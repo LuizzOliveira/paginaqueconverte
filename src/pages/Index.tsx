@@ -2,11 +2,13 @@ import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
+import { PaymentConditionsSection } from "@/components/PaymentConditionsSection";
 
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { TargetAudienceSection } from "@/components/TargetAudienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { SocialProofSection } from "@/components/SocialProofSection";
+import { InstagramTrustSection } from "@/components/InstagramTrustSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
 
 import { FAQSection } from "@/components/FAQSection";
@@ -59,16 +61,16 @@ const Index = () => {
   return (
     <div className="min-h-[100dvh] bg-background">
       <Helmet>
-        <title>Luiz Oliveira | Criação de Sites</title>
+        <title>Luiz Oliveira | Criação de Sites em até 10x Sem Juros e Sem Entrada</title>
         <meta
           name="description"
-          content="Sites profissionais sob medida para especialistas e empresas que valorizam credibilidade. Atendimento consultivo e entrega em 7 dias."
+          content="Seu site profissional em até 10x sem juros e sem entrada. Pagamento combinado sem cartão de crédito e sem mensalidade após quitar."
         />
         <link rel="canonical" href="/" />
-        <meta property="og:title" content="Luiz Oliveira | Criação de Sites" />
+        <meta property="og:title" content="Luiz Oliveira | Site em até 10x Sem Juros e Sem Entrada" />
         <meta
           property="og:description"
-          content="Apresentação digital estratégica para profissionais que tratam sua reputação com seriedade."
+          content="Pagamento combinado sem cartão de crédito e sem mensalidade. Após o fim das parcelas, seu site continua no ar sem custo adicional."
         />
         <meta property="og:url" content="/" />
         <script type="application/ld+json">
@@ -78,34 +80,10 @@ const Index = () => {
             mainEntity: [
               {
                 "@type": "Question",
-                name: "Qual é o investimento para um site profissional?",
+                name: "Como funciona o pagamento em até 10x sem juros e sem entrada?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "O investimento varia conforme o escopo, a complexidade e o nível de personalização do projeto. Após uma conversa inicial para entender o seu cenário, você recebe uma proposta detalhada e transparente, sem qualquer compromisso de fechamento.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Em quanto tempo o site fica pronto?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "O prazo padrão é de até 7 dias úteis após o alinhamento inicial. Projetos com escopo mais enxuto podem ser entregues em menos tempo, e projetos mais robustos seguem um cronograma próprio.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Um site profissional realmente faz diferença na contratação?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sim. Para um público que pesquisa antes de decidir, um site bem estruturado funciona como sua credencial digital: organiza formação, serviços e diferenciais de forma clara e sustenta a percepção do seu trabalho.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Como funciona o pagamento?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "O pagamento é feito via PIX, com 50% para iniciar o projeto e 50% na entrega.",
+                  text: "O pagamento é combinado diretamente comigo, sem precisar de cartão de crédito e sem cobrança de entrada. Você paga em até 10 parcelas mensais sem juros.",
                 },
               },
               {
@@ -113,7 +91,15 @@ const Index = () => {
                 name: "Existe mensalidade para manter a página no ar?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Sim. Após a entrega, é combinado um valor mensal para manter a página publicada, acompanhar o funcionamento, fazer pequenas alterações e cobrir correções técnicas.",
+                  text: "Não. O site não tem mensalidade e a hospedagem é gratuita. Após o fim das parcelas, o site continua funcionando sem custo adicional, tendo custo apenas caso o cliente deseje fazer alterações futuras no site.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Em quanto tempo o site fica pronto?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "O site entra no ar em até 3 dias úteis após o alinhamento inicial.",
                 },
               },
               {
@@ -121,15 +107,7 @@ const Index = () => {
                 name: "O site funciona bem no celular?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Sim, 100% responsivo. O site é construído pensando primeiro na experiência mobile.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "O suporte está incluso?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sim. Você recebe suporte para ajustes pós-entrega e tem acesso direto via WhatsApp.",
+                  text: "Sim, 100% responsivo e otimizado para celular e para o navegador do Instagram.",
                 },
               },
             ],
@@ -141,6 +119,7 @@ const Index = () => {
         <div id="inicio">
           <HeroSection />
         </div>
+        <PaymentConditionsSection />
         <div id="publico">
           <TargetAudienceSection />
         </div>
@@ -150,6 +129,7 @@ const Index = () => {
         <div id="prova-social">
           <SocialProofSection />
         </div>
+        <InstagramTrustSection />
         <div id="beneficios">
           <BenefitsSection />
         </div>

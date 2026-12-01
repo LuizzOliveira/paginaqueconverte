@@ -28,7 +28,7 @@ const steps = [
     title: "Seu site profissional entra no ar",
     description:
       "Seu site entra no ar e passa a sustentar sua presença digital de forma consistente, com suporte contínuo para ajustes e melhorias.",
-    detail: "Entrega padrão em até 7 dias úteis.",
+    detail: "No ar em até 3 dias úteis.",
   },
 ];
 
@@ -37,7 +37,7 @@ export function HowItWorksSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="como-funciona" className="section-shell section-focus-e" ref={ref}>
+    <section id="como-funciona" className="section-shell section-focus-d" ref={ref}>
       <div className="section-container">
         {/* Header */}
         <motion.div
