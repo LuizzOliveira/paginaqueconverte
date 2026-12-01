@@ -18,7 +18,7 @@ export function InstagramTrustSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="instagram" className="section-shell section-focus-c" ref={ref}>
+    <section id="instagram" className="section-shell section-focus-b" ref={ref}>
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 26 }}

@@ -2,7 +2,11 @@
   "rewrites": [
     {
       "source": "/links",
-      "destination": "/"
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacidade",
+      "destination": "/index.html"
     }
   ]
 }

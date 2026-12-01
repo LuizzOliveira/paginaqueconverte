@@ -7,6 +7,7 @@ import { PaymentConditionsSection } from "@/components/PaymentConditionsSection"
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { TargetAudienceSection } from "@/components/TargetAudienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { BioSiteSection } from "@/components/BioSiteSection";
 import { SocialProofSection } from "@/components/SocialProofSection";
 import { InstagramTrustSection } from "@/components/InstagramTrustSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
@@ -61,18 +62,18 @@ const Index = () => {
   return (
     <div className="min-h-[100dvh] bg-background">
       <Helmet>
-        <title>Luiz Oliveira | Criação de Sites em até 10x Sem Juros e Sem Entrada</title>
+        <title>Criação de Sites Profissionais em até 10x Sem Entrada | Luiz Oliveira</title>
         <meta
           name="description"
-          content="Seu site profissional em até 10x sem juros e sem entrada. Pagamento combinado sem cartão de crédito e sem mensalidade após quitar."
+          content="Criação de sites profissionais e landing pages para empresas. Site no ar em até 3 dias úteis, em até 10x sem juros, sem entrada, sem cartão e sem mensalidade."
         />
-        <link rel="canonical" href="/" />
-        <meta property="og:title" content="Luiz Oliveira | Site em até 10x Sem Juros e Sem Entrada" />
+        <link rel="canonical" href="https://paginaqueconverte.com/" />
+        <meta property="og:title" content="Criação de Sites Profissionais em até 10x Sem Entrada | Luiz Oliveira" />
         <meta
           property="og:description"
-          content="Pagamento combinado sem cartão de crédito e sem mensalidade. Após o fim das parcelas, seu site continua no ar sem custo adicional."
+          content="Seu site profissional no ar em até 3 dias úteis. Pagamento combinado em até 10x sem juros, sem entrada, sem cartão e sem mensalidade."
         />
-        <meta property="og:url" content="/" />
+        <meta property="og:url" content="https://paginaqueconverte.com/" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -126,6 +127,7 @@ const Index = () => {
         <div id="projetos">
           <ProjectsSection />
         </div>
+        <BioSiteSection />
         <div id="prova-social">
           <SocialProofSection />
         </div>

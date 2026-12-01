@@ -13,13 +13,13 @@ const PrivacyPolicy = () => {
           name="description"
           content="Como coletamos, usamos e protegemos suas informações pessoais conforme a LGPD."
         />
-        <link rel="canonical" href="/privacidade" />
-        <meta property="og:title" content="Política de Privacidade" />
+        <link rel="canonical" href="https://paginaqueconverte.com/privacidade" />
+        <meta property="og:title" content="Política de Privacidade | Luiz Oliveira | Criação de Sites" />
         <meta
           property="og:description"
           content="Política de privacidade e tratamento de dados em conformidade com a LGPD."
         />
-        <meta property="og:url" content="/privacidade" />
+        <meta property="og:url" content="https://paginaqueconverte.com/privacidade" />
         <meta name="robots" content="noindex, follow" />
       </Helmet>
       <Header />

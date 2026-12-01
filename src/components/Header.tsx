@@ -9,6 +9,7 @@ import logo from "@/assets/logo.png";
 const navLinks = [
   { to: "#condicoes", label: "Condições" },
   { to: "#projetos", label: "Projetos" },
+  { to: "#bio-site", label: "Bio Site" },
   { to: "#depoimentos", label: "Depoimentos" },
   { to: "#beneficios", label: "Benefícios" },
   { to: "#como-funciona", label: "Como Funciona" },

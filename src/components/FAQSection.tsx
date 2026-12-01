@@ -50,7 +50,7 @@ export function FAQSection() {
   };
 
   return (
-    <section id="faq" className="section-shell section-focus-e" ref={ref}>
+    <section id="faq" className="section-shell section-focus-c" ref={ref}>
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

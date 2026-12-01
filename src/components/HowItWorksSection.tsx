@@ -37,7 +37,7 @@ export function HowItWorksSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="como-funciona" className="section-shell section-focus-d" ref={ref}>
+    <section id="como-funciona" className="section-shell section-focus-e" ref={ref}>
       <div className="section-container">
         {/* Header */}
         <motion.div

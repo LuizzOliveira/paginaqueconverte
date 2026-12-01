@@ -83,7 +83,7 @@ export function SocialProofSection() {
 
   return (
     <>
-      <section id="depoimentos" className="section-shell section-focus-b" ref={ref}>
+      <section id="depoimentos" className="section-shell section-focus-c" ref={ref}>
         <div className="section-container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
