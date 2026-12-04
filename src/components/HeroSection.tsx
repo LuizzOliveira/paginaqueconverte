@@ -57,9 +57,9 @@ function StatsCountUp({ className = "mt-6 sm:mt-8" }: { className?: string }) {
 }
 
 const heroBenefits = [
-  "Até 10x sem juros e sem entrada",
-  "Pagamento combinado, sem cartão",
-  "Sem mensalidade após quitar",
+  "No ar em até 3 dias úteis",
+  "1º ano incluso na criação",
+  "Plano anual só a partir do 2º ano",
 ];
 
 export function HeroSection() {
@@ -86,15 +86,15 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="absolute inset-x-0 top-0 z-10 px-3.5 pt-[4.15rem] text-center"
+            className="absolute inset-x-0 top-0 z-10 px-4 pt-[4.4rem] text-center"
           >
-            <h1 className="mx-auto max-w-[21.5rem] sm:max-w-lg text-[1.35rem] sm:text-3xl font-extrabold leading-[1.12] tracking-tight text-foreground drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]">
-              Seu site profissional em até{" "}
-              <span className="gradient-text">10x sem juros e sem entrada</span>
+            <h1 className="mx-auto max-w-[20rem] sm:max-w-md text-[1.55rem] sm:text-3xl font-extrabold leading-[1.1] tracking-tight text-foreground drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]">
+              Seu negócio precisa de um site{" "}
+              <span className="gradient-text">profissional?</span>
             </h1>
 
-            <p className="mx-auto mt-1.5 max-w-[20.5rem] sm:max-w-md text-[12px] sm:text-sm font-semibold leading-snug text-foreground/90 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
-              Pagamento combinado e sem cartão de crédito. Sem mensalidade!
+            <p className="mx-auto mt-1.5 max-w-[19rem] sm:max-w-sm text-[13px] sm:text-base font-semibold leading-snug text-foreground/90 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
+              Atrair mais Clientes, e aumentar seu faturamento.
             </p>
           </motion.div>
 
@@ -108,7 +108,7 @@ export function HeroSection() {
             <Button variant="whatsapp" size="xl" className="button-shine w-full shadow-xl" asChild>
               <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon className="w-5 h-5" />
-                <span>Quero meu site sem entrada</span>
+                <span>Quero meu site profissional</span>
                 <ArrowRight className="w-5 h-5" />
               </a>
             </Button>
@@ -128,11 +128,11 @@ export function HeroSection() {
 
           <p className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[11px] font-medium text-foreground/75">
             <CheckCircle className="w-3 h-3 text-primary shrink-0" />
-            <span>Hospedagem gratuita</span>
+            <span>Atendimento direto</span>
             <span className="text-foreground/40">•</span>
-            <span>No ar em até 3 dias úteis</span>
+            <span>Ajudo com o domínio</span>
             <span className="text-foreground/40">•</span>
-            <span>Só paga alterações se pedir</span>
+            <span>Configuração completa</span>
           </p>
 
           <StatsCountUp className="mt-4" />
@@ -162,20 +162,20 @@ export function HeroSection() {
             transition={{ duration: 0.7 }}
             className="w-full max-w-[34rem] xl:max-w-[37rem] text-left"
           >
-            <h1 className="text-4xl xl:text-[3.2rem] font-extrabold leading-[1.08] tracking-tight text-foreground">
-              Seu site profissional em até{" "}
-              <span className="gradient-text">10x sem juros e sem entrada</span>
+            <h1 className="text-4xl xl:text-[3.3rem] font-extrabold leading-[1.08] tracking-tight text-foreground">
+              Seu negócio precisa de um site{" "}
+              <span className="gradient-text">profissional?</span>
             </h1>
 
             <p className="mt-4 max-w-lg text-base xl:text-lg font-medium leading-relaxed text-foreground/85">
-              Pagamento combinado direto comigo, sem precisar de cartão de crédito. O site não tem mensalidade: terminou as parcelas, continua no ar sem custo adicional.
+              Atrair mais Clientes, e aumentar seu faturamento. Estrutura sob medida para transmitir autoridade e gerar contatos direto no seu WhatsApp.
             </p>
 
             <div className="mt-6 flex justify-start">
               <Button variant="whatsapp" size="xl" className="shadow-lg" asChild>
                 <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="w-5 h-5" />
-                  <span>Quero meu site sem entrada</span>
+                  <span>Quero meu site profissional</span>
                   <ArrowRight className="w-5 h-5" />
                 </a>
               </Button>
@@ -192,11 +192,11 @@ export function HeroSection() {
 
             <p className="mt-2.5 flex flex-wrap items-center justify-start gap-x-1.5 gap-y-1 text-xs xl:text-sm font-medium text-foreground/75">
               <CheckCircle className="w-3.5 h-3.5 text-primary shrink-0" />
-              <span>Hospedagem gratuita</span>
+              <span>Atendimento direto, sem intermediários</span>
               <span className="text-foreground/40">•</span>
-              <span>No ar em até 3 dias úteis</span>
+              <span>Ajudo com o domínio</span>
               <span className="text-foreground/40">•</span>
-              <span>Só terá custo futuro se desejar alterações</span>
+              <span>Configuração completa</span>
             </p>
 
             <StatsCountUp className="mt-7 mx-0 max-w-lg" />

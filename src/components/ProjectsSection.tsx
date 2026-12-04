@@ -148,7 +148,7 @@ export function ProjectsSection() {
     <>
       <section
         id="projetos"
-        className="section-shell section-focus-d"
+        className="section-shell section-focus-a"
         ref={ref}
       >
         <div className="section-container relative">

@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
-import { PaymentConditionsSection } from "@/components/PaymentConditionsSection";
 
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { TargetAudienceSection } from "@/components/TargetAudienceSection";
@@ -62,16 +61,16 @@ const Index = () => {
   return (
     <div className="min-h-[100dvh] bg-background">
       <Helmet>
-        <title>Criação de Sites Profissionais em até 10x Sem Entrada | Luiz Oliveira</title>
+        <title>Criação de Sites Profissionais | Luiz Oliveira</title>
         <meta
           name="description"
-          content="Criação de sites profissionais e landing pages para empresas. Site no ar em até 3 dias úteis, em até 10x sem juros, sem entrada, sem cartão e sem mensalidade."
+          content="Criação de sites profissionais, landing pages e bio sites para empresas. Site no ar em até 3 dias úteis, com 1º ano incluso e plano anual a partir do 2º ano."
         />
         <link rel="canonical" href="https://paginaqueconverte.com/" />
-        <meta property="og:title" content="Criação de Sites Profissionais em até 10x Sem Entrada | Luiz Oliveira" />
+        <meta property="og:title" content="Criação de Sites Profissionais | Luiz Oliveira" />
         <meta
           property="og:description"
-          content="Seu site profissional no ar em até 3 dias úteis. Pagamento combinado em até 10x sem juros, sem entrada, sem cartão e sem mensalidade."
+          content="Seu site profissional no ar em até 3 dias úteis, focado em atrair clientes no WhatsApp, com 1º ano incluso e plano anual a partir do 2º ano."
         />
         <meta property="og:url" content="https://paginaqueconverte.com/" />
         <script type="application/ld+json">
@@ -81,18 +80,18 @@ const Index = () => {
             mainEntity: [
               {
                 "@type": "Question",
-                name: "Como funciona o pagamento em até 10x sem juros e sem entrada?",
+                name: "Quanto custa um site profissional?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "O pagamento é combinado diretamente comigo, sem precisar de cartão de crédito e sem cobrança de entrada. Você paga em até 10 parcelas mensais sem juros.",
+                  text: "O valor varia conforme a estrutura ideal para o seu negócio. Após uma conversa rápida pelo WhatsApp para entender sua necessidade, você recebe uma proposta detalhada e sem compromisso.",
                 },
               },
               {
                 "@type": "Question",
-                name: "Existe mensalidade para manter a página no ar?",
+                name: "Como funciona para manter o site no ar após o primeiro ano?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Não. O site não tem mensalidade e a hospedagem é gratuita. Após o fim das parcelas, o site continua funcionando sem custo adicional, tendo custo apenas caso o cliente deseje fazer alterações futuras no site.",
+                  text: "Trabalhamos com plano anual, com pagamento somente a partir do segundo ano. O primeiro ano já está incluso na criação do projeto.",
                 },
               },
               {
@@ -120,7 +119,6 @@ const Index = () => {
         <div id="inicio">
           <HeroSection />
         </div>
-        <PaymentConditionsSection />
         <div id="publico">
           <TargetAudienceSection />
         </div>

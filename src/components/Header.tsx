@@ -7,7 +7,6 @@ import { getWhatsAppLink } from "@/components/QuoteModal";
 import logo from "@/assets/logo.png";
 
 const navLinks = [
-  { to: "#condicoes", label: "Condições" },
   { to: "#projetos", label: "Projetos" },
   { to: "#bio-site", label: "Bio Site" },
   { to: "#depoimentos", label: "Depoimentos" },

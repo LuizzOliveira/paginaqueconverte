@@ -18,7 +18,7 @@ const bioSiteFeatures = [
   "Design exclusivo com as cores e a identidade da sua marca (sem cara de Linktree genérico)",
   "Carregamento ultrarrápido direto no navegador interno do Instagram",
   "Botões estratégicos: WhatsApp, agendamentos, endereços, produtos digitais e site",
-  "Sem mensalidade: você investe uma única vez e a página continua no ar sem custo fixo",
+  "Plano anual acessível, com pagamento somente a partir do segundo ano",
 ];
 
 const bioSiteProjects = [
@@ -63,7 +63,7 @@ export function BioSiteSection() {
   const currentProject = bioSiteProjects[currentIndex];
 
   return (
-    <section id="bio-site" className="section-shell section-focus-a" ref={ref}>
+    <section id="bio-site" className="section-shell section-focus-d" ref={ref}>
       <div className="section-container">
         <div className="mx-auto max-w-5xl">
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">

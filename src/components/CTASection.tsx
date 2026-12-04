@@ -10,15 +10,15 @@ export function CTASection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const benefits = [
-    "Até 10x sem juros e sem entrada",
-    "Pagamento combinado, sem cartão de crédito",
-    "Zero mensalidade após o fim das parcelas",
-    "Hospedagem gratuita inclusa",
-    "Só há custo futuro se pedir alterações no site",
+    "Atendimento consultivo e direto",
+    "Projeto sob medida para converter",
+    "Site no ar em até 3 dias úteis",
+    "1º ano incluso na criação do projeto",
+    "Plano anual com pagamento só a partir do 2º ano",
   ];
 
   return (
-    <section id="contato" className="section-shell section-focus-a" ref={ref}>
+    <section id="contato" className="section-shell section-focus-c" ref={ref}>
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -31,15 +31,15 @@ export function CTASection() {
           <div className="premium-card relative overflow-hidden rounded-2xl border-primary/15 p-5 text-left sm:text-center sm:p-12 lg:p-16">
             <div className="relative z-10">
               <span className="section-eyebrow mb-4 sm:mb-6">
-                Condição facilitada
+                Próximo passo
               </span>
               <h2 className="mx-auto mb-4 sm:mb-6 max-w-4xl text-2xl font-black leading-[1.12] tracking-tight sm:text-4xl lg:text-5xl">
-                Coloque seu site profissional no ar em até{" "}
-                <span className="gradient-text">10x sem juros e sem entrada</span>
+                Pronto para ter um site profissional{" "}
+                <span className="gradient-text">para sua empresa</span>?
               </h2>
 
               <p className="mx-auto mb-6 sm:mb-8 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-lg">
-                Pagamento combinado direto comigo, sem precisar de cartão de crédito. Após quitar as parcelas, seu site segue no ar sem mensalidade e sem custos adicionais.
+                Apresente seu negócio com mais credibilidade, facilite o contato com seus clientes e conte com o primeiro ano incluso e plano anual somente a partir do segundo ano.
               </p>
 
               <div className="mb-7 sm:mb-10 flex flex-col sm:flex-row sm:flex-wrap justify-start gap-x-8 gap-y-2.5 sm:justify-center">

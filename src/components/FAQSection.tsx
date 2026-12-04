@@ -4,19 +4,19 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    question: "Como funciona o pagamento em até 10x sem juros e sem entrada?",
-    answer:
-      "O pagamento é combinado diretamente comigo, sem precisar de cartão de crédito e sem cobrança de entrada. Alinhamos o projeto, colocamos seu site no ar e você paga em até 10 parcelas mensais sem juros.",
-  },
-  {
-    question: "O site tem mensalidade? Pago algo depois que acabam as parcelas?",
-    answer:
-      "Não tem mensalidade! A hospedagem é gratuita e, após o fim das parcelas, o seu site continua no ar sem nenhum custo adicional comigo. Só haverá cobrança futura caso você deseje solicitar alterações ou novas seções no site.",
-  },
-  {
     question: "Quanto custa um site profissional?",
     answer:
-      "O valor varia conforme a estrutura ideal para o seu negócio. Após uma conversa rápida pelo WhatsApp para entender sua necessidade, envio uma proposta transparente já com a opção em até 10x sem juros e sem entrada.",
+      "O valor varia conforme a estrutura ideal para o seu negócio. Após uma conversa rápida pelo WhatsApp para entender sua necessidade, envio uma proposta detalhada, transparente e sem compromisso.",
+  },
+  {
+    question: "Como funciona para manter o site no ar após o primeiro ano?",
+    answer:
+      "Trabalhamos com plano anual, com pagamento somente a partir do segundo ano. Durante todo o primeiro ano você investe apenas na criação do projeto, já com os 12 primeiros meses no ar inclusos.",
+  },
+  {
+    question: "Como funciona o pagamento?",
+    answer:
+      "O pagamento é feito via PIX, com 50% para iniciar o projeto e 50% na entrega após a sua aprovação. Tudo combinado de forma simples e clara antes de começarmos.",
   },
   {
     question: "Quanto tempo leva para ficar pronto?",
@@ -26,7 +26,7 @@ const faqs = [
   {
     question: "E o domínio (www.suaempresa.com.br), como funciona?",
     answer:
-      "A hospedagem é 100% gratuita. O registro do domínio próprio é adquirido diretamente no seu nome (taxa anual padrão do órgão de registro, em torno de R$ 40/ano), e eu faço toda a configuração completa para você sem custo extra.",
+      "O registro do domínio próprio é adquirido diretamente no seu nome (taxa anual padrão do órgão de registro, em torno de R$ 40/ano), e eu faço toda a configuração completa para colocar seu site no ar sem custo extra.",
   },
   {
     question: "O site funciona bem no celular e é otimizado para o Google?",
@@ -36,7 +36,7 @@ const faqs = [
   {
     question: "Como funciona caso eu precise alterar algo no site depois?",
     answer:
-      "Durante a entrega, todos os ajustes do escopo estão inclusos. Depois que o site já estiver entregue, ele segue no ar sem custo fixo; caso futuramente você queira mudar textos, fotos ou adicionar conteúdos, é só me chamar no WhatsApp que orçamos apenas a alteração pontual.",
+      "Durante a entrega, todos os ajustes do escopo estão inclusos. Após a publicação, caso futuramente você queira mudar textos, fotos ou adicionar novas seções no site, é só me chamar no WhatsApp que orçamos a alteração pontual.",
   },
 ];
 
@@ -50,7 +50,7 @@ export function FAQSection() {
   };
 
   return (
-    <section id="faq" className="section-shell section-focus-c" ref={ref}>
+    <section id="faq" className="section-shell section-focus-e" ref={ref}>
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

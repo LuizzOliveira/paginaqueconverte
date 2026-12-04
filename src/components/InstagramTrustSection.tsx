@@ -18,7 +18,7 @@ export function InstagramTrustSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="instagram" className="section-shell section-focus-b" ref={ref}>
+    <section id="instagram" className="section-focus-c section-shell" ref={ref}>
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 26 }}
@@ -108,7 +108,7 @@ export function InstagramTrustSection() {
                 </h2>
 
                 <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted-foreground">
-                  Como ofereço pagamento combinado em até <strong>10x sem entrada e sem cartão</strong>, a confiança mútua é a base de tudo. Você pode conferir meu perfil oficial no Instagram para ver entregas recentes, bastidores e clientes reais antes de me chamar.
+                  Transparência e confiança são a base de qualquer bom projeto. Você pode conferir meu perfil oficial no Instagram para ver entregas recentes, bastidores e clientes reais atendidos antes de me chamar.
                 </p>
 
                 <ul className="mt-4 space-y-2">
