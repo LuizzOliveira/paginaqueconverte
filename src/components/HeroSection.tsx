@@ -58,8 +58,8 @@ function StatsCountUp({ className = "mt-6 sm:mt-8" }: { className?: string }) {
 
 const heroBenefits = [
   "No ar em até 3 dias úteis",
-  "1º ano incluso na criação",
-  "Plano anual só a partir do 2º ano",
+  "Design exclusivo sob medida",
+  "Atendimento direto, sem intermediários",
 ];
 
 export function HeroSection() {
@@ -77,9 +77,8 @@ export function HeroSection() {
             className="pointer-events-none select-none w-full h-auto block object-cover object-top"
           />
 
-          {/* Gradientes suaves no topo (leitura do título) e na base (transição da mesa para os cards) */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[38%] bg-gradient-to-b from-background/90 via-background/55 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-[#e8ddf8] via-[#e8ddf8]/75 to-transparent" />
+          {/* Transição discreta apenas na borda inferior da mesa */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#e8ddf8] to-transparent" />
 
           {/* Textos no espaço livre superior (acima da tela do notebook) */}
           <motion.div
@@ -149,11 +148,6 @@ export function HeroSection() {
           decoding="async"
           className="pointer-events-none select-none absolute inset-0 h-full w-full object-cover object-right"
         />
-
-        {/* Gradientes sutis para leitura impecável na esquerda e transição suave no topo/base */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 via-45% to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background/80 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background/70 to-transparent" />
 
         <div className="section-container relative z-10 flex min-h-[620px] xl:min-h-[680px] items-center pb-16 pt-28">
           <motion.div

@@ -18,7 +18,7 @@ const bioSiteFeatures = [
   "Design exclusivo com as cores e a identidade da sua marca (sem cara de Linktree genérico)",
   "Carregamento ultrarrápido direto no navegador interno do Instagram",
   "Botões estratégicos: WhatsApp, agendamentos, endereços, produtos digitais e site",
-  "Plano anual acessível, com pagamento somente a partir do segundo ano",
+  "Estrutura personalizada com foco em transformar visitas do perfil em contatos no WhatsApp",
 ];
 
 const bioSiteProjects = [

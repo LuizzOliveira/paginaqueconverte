@@ -13,8 +13,8 @@ export function CTASection() {
     "Atendimento consultivo e direto",
     "Projeto sob medida para converter",
     "Site no ar em até 3 dias úteis",
-    "1º ano incluso na criação do projeto",
-    "Plano anual com pagamento só a partir do 2º ano",
+    "Design exclusivo e responsivo",
+    "Configuração completa do domínio ao WhatsApp",
   ];
 
   return (
@@ -39,7 +39,7 @@ export function CTASection() {
               </h2>
 
               <p className="mx-auto mb-6 sm:mb-8 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-lg">
-                Apresente seu negócio com mais credibilidade, facilite o contato com seus clientes e conte com o primeiro ano incluso e plano anual somente a partir do segundo ano.
+                Apresente seu negócio com mais credibilidade, facilite o contato com seus clientes e tenha um site pronto para gerar resultados.
               </p>
 
               <div className="mb-7 sm:mb-10 flex flex-col sm:flex-row sm:flex-wrap justify-start gap-x-8 gap-y-2.5 sm:justify-center">

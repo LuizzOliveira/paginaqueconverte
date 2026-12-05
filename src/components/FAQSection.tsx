@@ -9,11 +9,6 @@ const faqs = [
       "O valor varia conforme a estrutura ideal para o seu negócio. Após uma conversa rápida pelo WhatsApp para entender sua necessidade, envio uma proposta detalhada, transparente e sem compromisso.",
   },
   {
-    question: "Como funciona para manter o site no ar após o primeiro ano?",
-    answer:
-      "Trabalhamos com plano anual, com pagamento somente a partir do segundo ano. Durante todo o primeiro ano você investe apenas na criação do projeto, já com os 12 primeiros meses no ar inclusos.",
-  },
-  {
     question: "Como funciona o pagamento?",
     answer:
       "O pagamento é feito via PIX, com 50% para iniciar o projeto e 50% na entrega após a sua aprovação. Tudo combinado de forma simples e clara antes de começarmos.",
