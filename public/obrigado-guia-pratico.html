@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, follow">
+  <title>Guia Prático de 30 Dias | Compra confirmada</title>
+  <meta name="description" content="Baixe seu Guia Prático de 30 Dias e comece hoje mesmo.">
+  <meta property="og:title" content="Seu próximo passo começa agora.">
+  <meta property="og:description" content="Baixe seu Guia Prático de 30 Dias e comece hoje mesmo.">
+  <meta property="og:image" content="https://paginaqueconverte.com/android-chrome-512x512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep: #2A0A4A;
+      --purple: #5B2A86;
+      --orange: #FF6B00;
+      --white: #FFFFFF;
+      --soft: #F5F3FA;
+      --ink: #1C102C;
+      --muted: #5E5870;
+      --line: #DED8EA;
+      --green: #27875A;
+      --whatsapp: #1F9D55;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--soft);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+    p { margin: 0; }
+    .wrap { width: min(760px, calc(100% - 32px)); margin: 0 auto; }
+
+    .confirmation {
+      background: var(--deep);
+      color: var(--white);
+      text-align: center;
+      padding: 44px 0 36px;
+    }
+    .confirm-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--green);
+      font-family: "Manrope", sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      box-shadow: 0 12px 32px rgba(0,0,0,.22);
+    }
+    .confirmation h1 { font-size: clamp(36px, 8vw, 54px); }
+    .confirmation p { margin: 12px auto 0; max-width: 560px; color: #EDE7F7; font-size: 18px; }
+
+    .download-area { background: var(--deep); padding: 0 0 42px; }
+    .download-card {
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      text-align: center;
+    }
+    .download-button,
+    .upsell-button,
+    .instagram-button,
+    .whatsapp-button {
+      display: flex;
+      width: 100%;
+      min-height: 64px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      text-align: center;
+    }
+    .download-button {
+      background: var(--orange);
+      color: var(--white);
+      font-size: 19px;
+      box-shadow: 0 14px 34px rgba(255,107,0,.32);
+    }
+    .download-button:hover { background: #E85F00; }
+    .download-button:focus-visible,
+    .upsell-button:focus-visible,
+    .instagram-button:focus-visible,
+    .whatsapp-button:focus-visible {
+      outline: 3px solid #FFC49B;
+      outline-offset: 3px;
+    }
+    .download-note { margin-top: 12px; color: #EDE7F7; font-size: 13px; }
+
+    section { padding: 42px 0; }
+    section h2 { font-size: clamp(28px, 7vw, 38px); }
+
+    .victory { background: var(--soft); }
+    .victory-subtitle { margin-top: 10px; color: var(--muted); }
+    .steps { display: grid; gap: 12px; margin-top: 24px; }
+    .step-card {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      padding: 16px;
+    }
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+    }
+    .step-card p { padding-top: 7px; font-weight: 700; }
+    .instagram-button {
+      min-height: 56px;
+      margin-top: 14px;
+      background: var(--purple);
+      color: var(--white);
+    }
+
+    .upsell-area { background: var(--soft); padding-top: 0; }
+    .upsell {
+      border: 1px solid rgba(255,107,0,.24);
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--deep), #45205F);
+      color: var(--white);
+      padding: 22px;
+      box-shadow: 0 16px 38px rgba(42,10,74,.16);
+    }
+    .upsell h2 { font-size: 26px; }
+    .upsell p { margin-top: 12px; color: #EEE8F7; }
+    .upsell-button {
+      min-height: 56px;
+      margin-top: 18px;
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .access { background: var(--white); }
+    .access-alert {
+      margin-top: 18px;
+      border-left: 5px solid var(--orange);
+      border-radius: 0 12px 12px 0;
+      background: var(--soft);
+      padding: 16px 18px;
+      font-weight: 800;
+      color: var(--deep);
+    }
+    .access-steps { display: grid; gap: 10px; margin-top: 20px; }
+    .access-step {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .access-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--purple);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .email-help { background: var(--soft); }
+    .email-help-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      padding: 22px;
+    }
+    .email-help-card p { margin-top: 10px; color: var(--muted); }
+    .whatsapp-button {
+      min-height: 56px;
+      margin-top: 18px;
+      background: var(--whatsapp);
+      color: var(--white);
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 50;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-size: 24px;
+      box-shadow: 0 10px 28px rgba(31,157,85,.38);
+    }
+
+    .floating-whatsapp:focus-visible {
+      outline: 3px solid #FFC49B;
+      outline-offset: 3px;
+    }
+
+    .conditions {
+      margin-top: 14px;
+      color: #D8D1E4;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    footer {
+      background: var(--deep);
+      color: #DDD4EC;
+      text-align: center;
+      padding: 26px 16px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      body { font-size: 16px; }
+      .confirmation { padding-top: 34px; }
+      .confirm-icon { width: 68px; height: 68px; font-size: 38px; }
+      .confirmation p { font-size: 16px; }
+      .download-card { padding: 14px; }
+      .download-button { min-height: 68px; font-size: 17px; }
+      section { padding: 36px 0; }
+      .upsell { padding: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="confirmation">
+    <div class="wrap">
+      <div class="confirm-icon" aria-hidden="true">✓</div>
+      <h1>Seu próximo passo começa agora.</h1>
+      <p>Sua compra foi confirmada. Você já pode baixar e começar hoje mesmo.</p>
+    </div>
+  </header>
+
+  <div class="download-area">
+    <div class="download-card">
+      <a class="download-button" href="https://members.kiwify.com/50b1070b-8e40-4da9-90c7-8d9fef55a43d/0926ecd5-858e-4e5e-9a16-f81b2ba1b2dc/d1ae3909-b9b3-4463-9528-3ff4c5e029d5?club=0b4c475d-b879-470e-adb1-118bbba8c053" target="_blank" rel="noopener noreferrer" data-track="download_guia_kiwify">
+        BAIXAR MEU GUIA AGORA
+      </a>
+      <p class="download-note">Se o e-mail ainda não chegou, você já pode começar por aqui.</p>
+    </div>
+  </div>
+
+  <main>
+    <section class="victory">
+      <div class="wrap">
+        <h2>Sua primeira vitória em 15 minutos:</h2>
+        <p class="victory-subtitle">Não deixe para depois. Quem aplica no dia da compra tem 3x mais chance de terminar os 30 dias.</p>
+
+        <div class="steps">
+          <article class="step-card">
+            <div class="step-number">1</div>
+            <p>Abra o guia no Capítulo 1 e faça a autoavaliação de 2 minutos</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">2</div>
+            <p>Reescreva sua bio usando a fórmula da página 4</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">3</div>
+            <p>Tire um print da sua bio nova e me marca no Instagram</p>
+          </article>
+        </div>
+
+        <a class="instagram-button" href="https://www.instagram.com/luizoliveira_sites/" target="_blank" rel="noopener noreferrer" data-track="seguir_instagram_pos_compra">
+          Me seguir no Instagram para acompanhar sua evolução
+        </a>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4 - ESTADO A: TENHO VAGAS -->
+    <section class="upsell-area">
+      <div class="wrap">
+        <h2 style="margin-bottom:16px; color:var(--deep);">🎁 Parabéns, você foi selecionada(o) e ganhou uma análise gratuita com o Luiz</h2>
+        <div class="upsell">
+          <p>Você ganhou uma análise gratuita do seu posicionamento na internet comigo.<br><br>Eu vou olhar:<br>✓ Seu perfil no Google — para ver se clientes que procuram pelo Google estão te encontrando<br>✓ Seu Instagram — bio, destaques e o link da bio<br>✓ Seus últimos posts — e o que ajustar primeiro para gerar confiança<br><br>No final, você recebe orientações claras sobre o que melhorar primeiro. Se quiser continuar comigo, podemos conversar sobre os próximos passos para organizar seu perfil no Google, site profissional, site de links ou Google Ads — sem obrigação de contratar nada.</p>
+          <a class="upsell-button" href="https://wa.me/5567999344020?text=Ol%C3%A1%2C%20Luiz!%20Comprei%20o%20Guia%20Pr%C3%A1tico%20de%2030%20Dias%20e%20quero%20solicitar%20minha%20an%C3%A1lise%20gratuita%20do%20posicionamento%20na%20internet." target="_blank" rel="noopener noreferrer" data-track="bonus_analise_gratuita_whatsapp">
+            QUERO MINHA ANÁLISE GRATUITA →
+          </a>
+          <p class="conditions">Você foi selecionada pois nesse momento estou com vagas para fazer a analise, as vagas são limitadas e logo acabam, clique no botão e faça seu agendamento.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="access">
+      <div class="wrap">
+        <h2>Guarde seu acesso para entrar depois</h2>
+        <p style="margin-top:10px; color:var(--muted)">Você já baixou acima, mas seu acesso fica salvo também no seu e-mail. O remetente é Kiwify. Se quiser entrar depois direto pela área de membros, é só procurar por "Kiwify" na busca do seu e-mail.</p>
+
+        <div class="access-alert">90% das vezes ele está em Promoções ou Spam. Procura por "Kiwify" na busca do seu e-mail.</div>
+
+        <div class="access-steps">
+          <div class="access-step">
+            <div class="access-icon" aria-hidden="true">📥</div>
+            <p>Seu acesso também foi enviado para seu e-mail</p>
+          </div>
+          <div class="access-step">
+            <div class="access-icon" aria-hidden="true">⚠️</div>
+            <p>Se não achar, verifique Spam / Promoções</p>
+          </div>
+          <div class="access-step">
+            <div class="access-icon" aria-hidden="true">🔗</div>
+            <p>É o mesmo acesso do botão acima, não precisa baixar 2 vezes</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="email-help">
+      <div class="wrap">
+        <div class="email-help-card">
+          <h2>O e-mail não chegou?</h2>
+          <p>Sem problemas. Fala comigo no WhatsApp que eu te ajudo a liberar seu acesso rapidinho.</p>
+          <a class="whatsapp-button" href="https://wa.me/5567999344020?text=Ol%C3%A1%2C%20Luiz!%20Comprei%20o%20guia%20de%20Instagram%20e%20n%C3%A3o%20recebi%20o%20acesso.%20Meu%20e-mail%20da%20compra%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer" data-track="suporte_acesso_whatsapp">
+            Falar com o Luiz no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Guia Prático de 30 Dias. Todos os direitos reservados. Feito com carinho para você crescer no digital com estratégia e propósito.
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/5567999344020" target="_blank" rel="noopener noreferrer" aria-label="Falar com o Luiz no WhatsApp" data-track="whatsapp_flutuante_obrigado">💬</a>
+</body>
+</html>

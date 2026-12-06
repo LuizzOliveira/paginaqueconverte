@@ -97,7 +97,7 @@ export default function Instagram30Dias() {
                 data-track="instagram30_hero_comprar"
                 className="mt-7 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl bg-[#e8590c] px-6 py-4 text-base font-bold text-white shadow-[0_8px_24px_rgba(232,89,12,.28)] transition hover:-translate-y-0.5 hover:bg-[#cf4e08] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#ffb98a] sm:w-auto"
               >
-                Quero o guia por R$ 37 <ArrowRight className="h-5 w-5" />
+                Quero o guia <ArrowRight className="h-5 w-5" />
               </a>
 
               <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#ddd3f5]">
@@ -198,7 +198,11 @@ export default function Instagram30Dias() {
           <p className="mx-auto mt-4 max-w-xl text-[1.05rem] leading-relaxed text-[#5a5272]">Receba o guia por e-mail após a confirmação e aplique o primeiro passo ainda hoje.</p>
 
           <div className="mx-auto mt-8 max-w-md rounded-[20px] border-2 border-[#5b1fd1] bg-[#f1ecfb] p-6 shadow-[0_24px_60px_-30px_rgba(91,31,209,.45)] sm:p-8">
-            <div className="text-6xl font-extrabold leading-none text-[#5b1fd1]">R$ 37</div>
+            <p className="text-sm font-semibold text-[#5a5272]">
+              De <span className="line-through decoration-2">R$ 97</span>
+            </p>
+            <div className="mt-1 text-[15px] font-bold text-[#5a5272]">por</div>
+            <div className="mt-1 text-6xl font-extrabold leading-none text-[#5b1fd1]">R$ 37</div>
             <p className="mt-3 text-sm text-[#5a5272]">Pagamento único, sem mensalidade</p>
             <ul className="mt-6 space-y-3 text-left text-[15px]">
               {["Guia em PDF com 14 páginas", "Acesso imediato após confirmação", "Pix, cartão ou boleto", "7 dias de garantia"].map((item) => (
@@ -260,7 +264,7 @@ export default function Instagram30Dias() {
           <h2 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Seu perfil pode trabalhar por você</h2>
           <p className="mx-auto mt-4 max-w-xl text-[#ddd3f5]">Organize a vitrine, publique com intenção e convide sem pressão.</p>
           <a href={checkoutLink} target="_blank" rel="noopener noreferrer" data-track="instagram30_final_comprar" className="mx-auto mt-7 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl bg-[#e8590c] px-6 py-4 text-base font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#cf4e08] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#ffb98a] sm:w-auto">
-            Quero o guia por R$ 37 <CircleDollarSign className="h-5 w-5" />
+            Quero o guia <CircleDollarSign className="h-5 w-5" />
           </a>
         </div>
       </section>
@@ -273,7 +277,7 @@ export default function Instagram30Dias() {
       {showStickyPurchase && (
         <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#1e0a4a]/95 px-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md sm:hidden">
         <a href={checkoutLink} target="_blank" rel="noopener noreferrer" data-track="instagram30_sticky_comprar" className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#e8590c] px-5 text-base font-bold text-white">
-          Quero o guia por R$ 37 <ArrowRight className="h-5 w-5" />
+          Quero o guia <ArrowRight className="h-5 w-5" />
         </a>
         </div>
       )}

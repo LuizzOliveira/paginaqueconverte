@@ -7,8 +7,8 @@ import Index from "./pages/Index";
 
 // Rotas secundárias carregadas sob demanda (reduz o JS inicial)
 const Links = lazy(() => import("./pages/Links"));
-const Instagram30Dias = lazy(() => import("./pages/Instagram30Dias"));
-const ObrigadoInstagram = lazy(() => import("./pages/ObrigadoInstagram"));
+const Instagram30Dias = lazy(() => import("./pages/Instagram30DiasRedirect"));
+const ObrigadoInstagram = lazy(() => import("./pages/ObrigadoInstagramRedirect"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 

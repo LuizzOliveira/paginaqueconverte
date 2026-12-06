@@ -10,11 +10,11 @@
     },
     {
       "source": "/instagram-30-dias",
-      "destination": "/index.html"
+      "destination": "/guia-pratico-30-dias.html"
     },
     {
       "source": "/obrigado",
-      "destination": "/index.html"
+      "destination": "/obrigado-guia-pratico.html"
     }
   ]
 }
