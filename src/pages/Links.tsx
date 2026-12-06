@@ -13,18 +13,19 @@ const links = [
     track: "instagram_30_dias",
   },
   {
-    label: "Solicitar Analise do meu Posicionamento",
-    description: "Analise sem compromisso",
-    href: getWhatsAppLink(undefined, "Olá, Luiz! Gostaria de solicitar uma análise sem compromisso. Pode me explicar como funciona?"),
+    label: "Solicitar Orçamento Site",
+    description: "Orçamento sem compromisso",
+    href: getWhatsAppLink(undefined, "Olá, Luiz! Gostaria de solicitar um orçamento para criação de um site profissional. Pode me explicar como funciona?"),
     icon: WhatsAppIcon,
     className: "bg-white/80 text-foreground backdrop-blur-md",
     track: "whatsapp_solicitar_analise",
   },
   {
-    label: "Solicitar Orçamento",
-    href: getWhatsAppLink(undefined, "Olá, Luiz! Gostaria de solicitar um orçamento para fortalecer meu posicionamento na internet. Pode me explicar como funciona?"),
+    label: "Solicitar análise",
+    href: "https://wa.me/5567999344020?text=Ol%C3%A1%2C%20Luiz!%20Gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20sem%20compromisso.%20Pode%20me%20explicar%20como%20funciona%3F",
     icon: WhatsAppIcon,
     className: "bg-white/80 text-foreground backdrop-blur-md",
+    track: "whatsapp_solicitar_orcamento_site",
   },
   {
     label: "Site",
@@ -65,7 +66,7 @@ export default function Links() {
       </Helmet>
 
       <section className="relative w-full max-w-md text-center">
-        <div className="mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-3xl border border-primary/15 bg-white p-4 shadow-[var(--shadow-card)]">
+        <div className="mx-auto mb-5 flex h-24 w-24 items-center justify-center">
           <img
             src={logo}
             alt="Logo Luiz Oliveira - Posicionamento na Internet"
