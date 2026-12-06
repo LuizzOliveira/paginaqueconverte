@@ -7,6 +7,14 @@
     {
       "source": "/privacidade",
       "destination": "/index.html"
+    },
+    {
+      "source": "/instagram-30-dias",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/obrigado",
+      "destination": "/index.html"
     }
   ]
 }
