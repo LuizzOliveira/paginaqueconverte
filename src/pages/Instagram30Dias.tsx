@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import {
   ArrowRight,
@@ -47,6 +48,15 @@ const faqs = [
 export default function Instagram30Dias() {
   const whatsappLink = "https://wa.me/5567999344020?text=Ol%C3%A1%2C%20Luiz!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20guia%20de%20Instagram.";
   const checkoutLink = "https://pay.kiwify.com.br/aqrexlN";
+  const [showStickyPurchase, setShowStickyPurchase] = useState(() => Boolean(window.localStorage.getItem("cookieConsent")));
+
+  useEffect(() => {
+    const syncStickyPurchase = () => {
+      setShowStickyPurchase(Boolean(window.localStorage.getItem("cookieConsent")));
+    };
+    window.addEventListener("cookieConsentChange", syncStickyPurchase);
+    return () => window.removeEventListener("cookieConsentChange", syncStickyPurchase);
+  }, []);
 
   return (
     <main className="min-h-dvh overflow-x-hidden bg-[#fbfaff] text-[#1b1530] pb-20 sm:pb-0">
@@ -58,10 +68,10 @@ export default function Instagram30Dias() {
         <meta property="og:image" content="https://paginaqueconverte.com/android-chrome-512x512.png" />
       </Helmet>
 
-      <header className="relative isolate overflow-hidden bg-[#1e0a4a] px-5 py-7 text-white sm:px-8 lg:px-12">
+      <header className="relative isolate overflow-hidden bg-[#1e0a4a] px-5 py-6 text-white sm:px-8 sm:py-7 lg:px-12">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_20%,rgba(155,61,247,.28),transparent_30%),radial-gradient(circle_at_12%_90%,rgba(91,31,209,.32),transparent_28%)]" />
         <div className="mx-auto max-w-6xl">
-          <div className="mb-10 flex items-center gap-3">
+          <div className="mb-6 flex items-center gap-3 sm:mb-10">
             <img src={logo} alt="Logo Luiz Oliveira" className="h-11 w-11 rounded-xl bg-white p-1.5 object-contain" />
             <span className="max-w-[220px] text-sm font-semibold leading-tight text-[#ddd3f5] sm:max-w-none">
               Luiz Oliveira • Posicionamento na Internet
@@ -73,10 +83,10 @@ export default function Instagram30Dias() {
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-[#eee8ff]">
                 <CalendarDays className="h-4 w-4" /> Plano prático de 30 dias
               </span>
-              <h1 className="mt-5 max-w-2xl text-[2.55rem] font-extrabold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 max-w-2xl text-[2.15rem] font-extrabold leading-[1.02] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-6xl">
                 Faça seu Instagram gerar confiança e agendamentos
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#ddd3f5] sm:text-xl">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#ddd3f5] sm:mt-5 sm:text-xl">
                 Um guia prático para psicólogos, nutricionistas, esteticistas e outros profissionais atraírem seguidores qualificados e levarem pessoas à conversa.
               </p>
 
@@ -97,7 +107,7 @@ export default function Instagram30Dias() {
               </ul>
             </div>
 
-            <div className="mx-auto w-full max-w-[330px] -rotate-[2deg] rounded-[24px] border-l-[9px] border-[#e8590c] bg-[#2b0c6e] p-6 shadow-[0_28px_70px_rgba(0,0,0,.38)] sm:p-8" aria-label="Capa do guia Instagram que gera confiança e agendamentos">
+            <div className="mx-auto hidden w-full max-w-[330px] -rotate-[2deg] rounded-[24px] border-l-[9px] border-[#e8590c] bg-[#2b0c6e] p-6 shadow-[0_28px_70px_rgba(0,0,0,.38)] sm:block sm:p-8" aria-label="Capa do guia Instagram que gera confiança e agendamentos">
               <img src={logo} alt="" className="h-12 w-12 rounded-xl bg-white p-2 object-contain" />
               <p className="mt-16 text-[11px] font-bold uppercase text-[#ffb98a]">Plano de 30 dias</p>
               <h2 className="mt-2 text-[1.75rem] font-extrabold leading-[1.05] text-white sm:text-[2rem]">Instagram que gera confiança e agendamentos</h2>
@@ -260,11 +270,13 @@ export default function Instagram30Dias() {
         <p className="mt-3">© 2026 Luiz Oliveira • Posicionamento na Internet</p>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#1e0a4a]/95 px-3 py-2.5 backdrop-blur-md sm:hidden">
+      {showStickyPurchase && (
+        <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#1e0a4a]/95 px-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md sm:hidden">
         <a href={checkoutLink} target="_blank" rel="noopener noreferrer" data-track="instagram30_sticky_comprar" className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#e8590c] px-5 text-base font-bold text-white">
           Quero o guia por R$ 37 <ArrowRight className="h-5 w-5" />
         </a>
-      </div>
+        </div>
+      )}
     </main>
   );
 }

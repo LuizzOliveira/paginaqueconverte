@@ -13,6 +13,7 @@ export function CookieConsentBanner() {
 
   const handleConsent = (value: "accepted" | "rejected") => {
     window.localStorage.setItem(COOKIE_CONSENT_KEY, value);
+    window.dispatchEvent(new Event("cookieConsentChange"));
     setVisible(false);
   };
 
