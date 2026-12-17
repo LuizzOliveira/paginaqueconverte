@@ -6,7 +6,7 @@ import logo from "@/assets/logo.png";
 
 const links = [
   {
-    label: "e-Book Instagram 30 Dias",
+    label: "Guia Instagram 30 Dias",
     href: "/instagram-30-dias",
     icon: ShoppingBag,
     className: "bg-white/80 text-foreground backdrop-blur-md",
