@@ -13,19 +13,19 @@ const links = [
     track: "whatsapp_solicitar_video",
   },
   {
-    label: "Guia Instagram 30 Dias",
-    href: "/instagram-30-dias",
-    icon: ShoppingBag,
-    className: "bg-white/80 text-foreground backdrop-blur-md",
-    track: "instagram_30_dias",
-  },
-  {
     label: "Landing Page",
     description: "Orçamento sem compromisso",
     href: getWhatsAppLink(undefined, "Olá, Luiz! Gostaria de solicitar um orçamento para criação de uma Landing Page profissional. Pode me explicar como funciona?"),
     icon: WhatsAppIcon,
     className: "bg-white/80 text-foreground backdrop-blur-md",
     track: "whatsapp_solicitar_analise",
+  },
+  {
+    label: "Guia Instagram 30 Dias",
+    href: "/instagram-30-dias",
+    icon: ShoppingBag,
+    className: "bg-white/80 text-foreground backdrop-blur-md",
+    track: "instagram_30_dias",
   },
   {
     label: "Solicitar análise",
@@ -69,13 +69,12 @@ export default function Links() {
           />
         </div>
 
-        <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-primary">
-          Luiz Oliveira | Posicionamento na Internet
-        </p>
-        <h1 className="mx-auto max-w-[360px] text-[18px] font-extrabold leading-[1.15] tracking-tight text-foreground sm:text-[22px]">
-          Presença profissional na internet para{" "}
-          <span className="gradient-text">atrair clientes e gerar vendas.</span>
+        <h1 className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
+          Luiz Oliveira
         </h1>
+        <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-muted-foreground sm:text-sm">
+          Estratégias digitais integradas para transformar visitas em contatos no seu WhatsApp.
+        </p>
         <div aria-hidden="true" className="mx-auto mt-3 h-1 w-14 rounded-full bg-primary" />
 
         <nav aria-label="Links principais" className="mt-5 flex flex-col gap-2.5">
@@ -106,10 +105,6 @@ export default function Links() {
             </a>
           ))}
         </nav>
-
-        <p className="mx-auto mt-6 max-w-sm text-xs leading-relaxed text-muted-foreground sm:text-sm">
-          Estratégias digitais integradas para transformar visitas em contatos no seu WhatsApp.
-        </p>
       </section>
 
       <footer className="mt-auto w-full max-w-md pb-4 pt-6 text-center text-xs text-muted-foreground">
