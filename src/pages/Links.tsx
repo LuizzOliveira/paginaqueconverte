@@ -1,10 +1,17 @@
 import { Helmet } from "react-helmet-async";
-import { ChevronRight, Globe2, LayoutGrid, MapPin, ShoppingBag, Star } from "lucide-react";
+import { ChevronRight, LayoutGrid, ShoppingBag, Star, Video } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { getWhatsAppLink } from "@/components/QuoteModal";
 import logo from "@/assets/logo.png";
 
 const links = [
+  {
+    label: "Solicitar Vídeo",
+    href: getWhatsAppLink(undefined, "Olá, quais os valores dos vídeos com IA?"),
+    icon: Video,
+    className: "bg-white/80 text-foreground backdrop-blur-md",
+    track: "whatsapp_solicitar_video",
+  },
   {
     label: "Guia Instagram 30 Dias",
     href: "/instagram-30-dias",
@@ -13,9 +20,9 @@ const links = [
     track: "instagram_30_dias",
   },
   {
-    label: "Solicitar Orçamento Site",
+    label: "Landing Page",
     description: "Orçamento sem compromisso",
-    href: getWhatsAppLink(undefined, "Olá, Luiz! Gostaria de solicitar um orçamento para criação de um site profissional. Pode me explicar como funciona?"),
+    href: getWhatsAppLink(undefined, "Olá, Luiz! Gostaria de solicitar um orçamento para criação de uma Landing Page profissional. Pode me explicar como funciona?"),
     icon: WhatsAppIcon,
     className: "bg-white/80 text-foreground backdrop-blur-md",
     track: "whatsapp_solicitar_analise",
@@ -28,21 +35,9 @@ const links = [
     track: "whatsapp_solicitar_orcamento_site",
   },
   {
-    label: "Site",
-    href: "https://paginaqueconverte.com",
-    icon: Globe2,
-    className: "bg-white/80 text-foreground backdrop-blur-md",
-  },
-  {
     label: "Projetos e portfólio",
     href: "https://paginaqueconverte.com/#projetos",
     icon: LayoutGrid,
-    className: "bg-white/80 text-foreground backdrop-blur-md",
-  },
-  {
-    label: "Perfil no Google",
-    href: "https://share.google/K7VCioAoXGuE5NE7O",
-    icon: MapPin,
     className: "bg-white/80 text-foreground backdrop-blur-md",
   },
   {
