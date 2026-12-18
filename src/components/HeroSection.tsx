@@ -1,11 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useCountUp } from "@/hooks/useCountUp";
-import heroBgMobile from "@/assets/hero-bg-mobile.jpg";
-import heroBgDesktop from "@/assets/hero-bg-desktop.jpg";
 import { getWhatsAppLink } from "@/components/QuoteModal";
 
 function StatsCountUp({ className = "mt-6 sm:mt-8" }: { className?: string }) {
@@ -56,146 +54,103 @@ function StatsCountUp({ className = "mt-6 sm:mt-8" }: { className?: string }) {
   );
 }
 
-const heroBenefits = [
-  "No ar em até 3 dias úteis",
-  "Design exclusivo sob medida",
-  "Atendimento direto, sem intermediários",
-];
-
 export function HeroSection() {
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmed = message.trim();
+    if (!trimmed) {
+      setError("Escreva seu nome e o que você precisa para enviar no WhatsApp.");
+      textareaRef.current?.focus();
+      return;
+    }
+
+    setError("");
+    window.open(getWhatsAppLink(undefined, trimmed), "_blank", "noopener,noreferrer");
+  };
+
   return (
     <section className="relative overflow-hidden hero-gradient">
-      {/* ==================== LAYOUT MOBILE (com imagem de background ajustada) ==================== */}
-      <div className="relative lg:hidden">
-        {/* Background Image posicionada proporcionalmente ao topo para encaixar textos acima e botões abaixo do notebook */}
-        <div className="relative w-full bg-[#e8ddf8]">
-          <img
-            src={heroBgMobile}
-            alt="Notebook e smartphone exibindo site profissional"
-            fetchPriority="high"
-            decoding="async"
-            className="pointer-events-none select-none w-full h-auto block object-cover object-top"
-          />
+      <div className="section-container relative z-10 pb-12 pt-24 sm:pb-16 sm:pt-28 lg:pb-20 lg:pt-32">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-3xl text-center"
+        >
+          <h1 className="text-[1.75rem] sm:text-4xl lg:text-[2.85rem] font-extrabold leading-[1.15] tracking-tight text-foreground">
+            Me conta o que você precisa.{" "}
+            <span className="gradient-text">Talvez eu possa te ajudar!</span>
+          </h1>
 
-          {/* Transição discreta apenas na borda inferior da mesa */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#e8ddf8] to-transparent" />
-
-          {/* Textos no espaço livre superior (acima da tela do notebook) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="absolute inset-x-0 top-0 z-10 px-4 pt-[4.4rem] text-center"
-          >
-            <h1 className="mx-auto max-w-[20rem] sm:max-w-md text-[1.55rem] sm:text-3xl font-extrabold leading-[1.1] tracking-tight text-foreground drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]">
-              Seu negócio precisa de um site{" "}
-              <span className="gradient-text">profissional?</span>
-            </h1>
-
-            <p className="mx-auto mt-1.5 max-w-[19rem] sm:max-w-sm text-[13px] sm:text-base font-semibold leading-snug text-foreground/90 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
-              Atrair mais Clientes, e aumentar seu faturamento.
-            </p>
-          </motion.div>
-
-          {/* CTA posicionado na superfície da mesa (abaixo do teclado do notebook) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="absolute inset-x-0 bottom-3 z-10 px-4"
-          >
-            <Button variant="whatsapp" size="xl" className="button-shine w-full shadow-xl" asChild>
-              <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon className="w-5 h-5" />
-                <span>Quero meu site profissional</span>
-                <ArrowRight className="w-5 h-5" />
-              </a>
-            </Button>
-          </motion.div>
-        </div>
-
-        {/* Complemento inferior na continuação da superfície da mesa */}
-        <div className="bg-gradient-to-b from-[#e8ddf8] to-background px-4 pb-8 pt-2 text-center">
-          <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5">
-            {heroBenefits.map((benefit) => (
-              <div key={benefit} className="flex items-center gap-1.5 text-xs font-semibold text-foreground/85">
-                <CheckCircle className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span>{benefit}</span>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[11px] font-medium text-foreground/75">
-            <CheckCircle className="w-3 h-3 text-primary shrink-0" />
-            <span>Atendimento direto</span>
-            <span className="text-foreground/40">•</span>
-            <span>Ajudo com o domínio</span>
-            <span className="text-foreground/40">•</span>
-            <span>Configuração completa</span>
+          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base lg:text-lg font-medium leading-relaxed text-foreground/80">
+            Você não precisa saber exatamente qual solução procurar. Conte um pouco sobre o seu negócio e o que gostaria de melhorar. Vou entender sua necessidade e te orientar, sem compromisso.
           </p>
 
-          <StatsCountUp className="mt-4" />
-        </div>
-      </div>
-
-      {/* ==================== LAYOUT DESKTOP (com imagem horizontal de background) ==================== */}
-      <div className="hidden lg:block relative min-h-[620px] xl:min-h-[680px]">
-        {/* Imagem de background ocupando toda a Hero no desktop, ancorada à direita para preservar notebook e celular */}
-        <img
-          src={heroBgDesktop}
-          alt="Notebook e smartphone exibindo site profissional"
-          fetchPriority="high"
-          decoding="async"
-          className="pointer-events-none select-none absolute inset-0 h-full w-full object-cover object-right"
-        />
-
-        <div className="section-container relative z-10 flex min-h-[620px] xl:min-h-[680px] items-center pb-16 pt-28">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="w-full max-w-[34rem] xl:max-w-[37rem] text-left"
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="mx-auto mt-7 max-w-xl rounded-2xl border border-primary/15 bg-white/85 p-3.5 sm:p-5 shadow-[0_20px_50px_-20px_hsl(var(--primary)/0.28)] backdrop-blur-md text-left"
           >
-            <h1 className="text-4xl xl:text-[3.3rem] font-extrabold leading-[1.08] tracking-tight text-foreground">
-              Seu negócio precisa de um site{" "}
-              <span className="gradient-text">profissional?</span>
-            </h1>
+            <label htmlFor="hero-message" className="sr-only">
+              Seu nome e o que você precisa
+            </label>
+            <textarea
+              ref={textareaRef}
+              id="hero-message"
+              rows={3}
+              value={message}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (error) setError("");
+              }}
+              placeholder="Ex: Olá, me chamo João e preciso de um site para minha empresa..."
+              className="w-full resize-none rounded-xl border border-primary/20 bg-white px-3.5 py-3 text-sm sm:text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
+            />
 
-            <p className="mt-4 max-w-lg text-base xl:text-lg font-medium leading-relaxed text-foreground/85">
-              Atrair mais Clientes, e aumentar seu faturamento. Estrutura sob medida para transmitir autoridade e gerar contatos direto no seu WhatsApp.
+            {error && (
+              <p className="mt-2 text-xs sm:text-sm font-medium text-destructive">
+                {error}
+              </p>
+            )}
+
+            <Button
+              type="submit"
+              variant="whatsapp"
+              size="xl"
+              className="button-shine mt-3 w-full shadow-lg"
+            >
+              <WhatsAppIcon className="w-5 h-5" />
+              <span>Enviar mensagem no WhatsApp</span>
+              <ArrowRight className="w-5 h-5" />
+            </Button>
+
+            <p className="mt-2.5 text-center text-[11px] text-muted-foreground">
+              Ao enviar, você concorda com nossa{" "}
+              <a
+                href="/privacidade"
+                className="font-medium text-primary underline hover:text-primary/80"
+              >
+                Política de Privacidade
+              </a>{" "}
+              (LGPD). Seus dados são usados apenas para atendimento.
             </p>
+          </form>
 
-            <div className="mt-6 flex justify-start">
-              <Button variant="whatsapp" size="xl" className="shadow-lg" asChild>
-                <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon className="w-5 h-5" />
-                  <span>Quero meu site profissional</span>
-                  <ArrowRight className="w-5 h-5" />
-                </a>
-              </Button>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center justify-start gap-x-4 gap-y-2">
-              {heroBenefits.map((benefit) => (
-                <div key={benefit} className="flex items-center gap-1.5 text-sm font-semibold text-foreground/85">
-                  <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                  <span>{benefit}</span>
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-2.5 flex flex-wrap items-center justify-start gap-x-1.5 gap-y-1 text-xs xl:text-sm font-medium text-foreground/75">
-              <CheckCircle className="w-3.5 h-3.5 text-primary shrink-0" />
-              <span>Atendimento direto, sem intermediários</span>
-              <span className="text-foreground/40">•</span>
-              <span>Ajudo com o domínio</span>
-              <span className="text-foreground/40">•</span>
-              <span>Configuração completa</span>
+          <div className="mt-6 space-y-1 text-center">
+            <p className="text-xs sm:text-sm font-semibold text-foreground/85">
+              🕵🏻‍♂️ Analista de Posicionamento
             </p>
+            <p className="text-[11px] sm:text-xs font-medium text-foreground/75">
+              Google Ads • Sites • Instagram
+            </p>
+          </div>
 
-            <StatsCountUp className="mt-7 mx-0 max-w-lg" />
-          </motion.div>
-        </div>
+          <StatsCountUp className="mt-6 sm:mt-8" />
+        </motion.div>
       </div>
     </section>
   );

@@ -15,6 +15,7 @@ import { FAQSection } from "@/components/FAQSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { ExitIntentModal } from "@/components/ExitIntentModal";
 
 type IndexProps = {
   section?: string;
@@ -137,6 +138,7 @@ const Index = () => {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <ExitIntentModal />
     </div>
   );
 };

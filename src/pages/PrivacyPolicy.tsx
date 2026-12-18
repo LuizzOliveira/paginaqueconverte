@@ -42,25 +42,36 @@ const PrivacyPolicy = () => {
               Esta Política de Privacidade descreve como suas informações pessoais são coletadas, usadas e compartilhadas quando você visita nosso site.
             </p>
 
-            <h2 className="text-xl font-semibold text-foreground mt-8">1. Informações que coletamos</h2>
+            <h2 className="text-xl font-semibold text-foreground mt-8">1. Controlador e Informações que coletamos</h2>
             <p>
-              Quando você visita o site, coletamos automaticamente certas informações sobre o seu dispositivo, incluindo informações sobre seu navegador, endereço IP, fuso horário e alguns dos cookies instalados no seu dispositivo. Além disso, conforme você navega pelo site, coletamos informações sobre as páginas ou produtos individuais que você visualiza, quais sites ou termos de pesquisa encaminharam você ao site e informações sobre como você interage com o site.
-            </p>
-
-            <h2 className="text-xl font-semibold text-foreground mt-8">2. Como usamos suas informações</h2>
-            <p>
-              Usamos as informações coletadas para:
+              O controlador dos dados tratados neste site é <strong>Luiz Oliveira</strong> (contato:{" "}
+              <a href="mailto:lhso1991@gmail.com" className="text-primary hover:underline">
+                lhso1991@gmail.com
+              </a>
+              ). Coletamos:
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Comunicar com você sobre nossos serviços</li>
-              <li>Melhorar e otimizar nosso site</li>
-              <li>Avaliar o sucesso de nossas campanhas de marketing e publicidade</li>
-              <li>Responder às suas solicitações de contato via WhatsApp ou e-mail</li>
+              <li>
+                <strong>Dados fornecidos voluntariamente:</strong> nome, telefone/WhatsApp e a mensagem ou dúvida que você digita no formulário inicial ou no modal de atendimento/feedback.
+              </li>
+              <li>
+                <strong>Dados técnicos de navegação:</strong> informações sobre dispositivo, navegador, páginas visitadas, eventos de conversão (Google Ads) e registro temporário em sessão (<code>sessionStorage</code>) apenas para evitar a exibição repetida de janelas informativas.
+              </li>
             </ul>
 
-            <h2 className="text-xl font-semibold text-foreground mt-8">3. Compartilhamento de informações</h2>
+            <h2 className="text-xl font-semibold text-foreground mt-8">2. Finalidade e Base Legal (LGPD)</h2>
             <p>
-              Não vendemos, trocamos ou transferimos suas informações pessoais para terceiros. Isso não inclui terceiros confiáveis que nos auxiliam na operação do site, desde que essas partes concordem em manter essas informações confidenciais.
+              Tratamos seus dados pessoais com base no seu consentimento e na execução de procedimentos preliminares relacionados ao atendimento solicitado (Art. 7º, incisos I e V da Lei nº 13.709/2018), para:
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>Responder às suas solicitações de contato, orientação ou orçamento via WhatsApp ou telefone</li>
+              <li>Registrar e analisar sugestões ou dúvidas enviadas caso não tenha encontrado o que procurava</li>
+              <li>Melhorar o conteúdo, a experiência de navegação e a efetividade de nossas campanhas</li>
+            </ul>
+
+            <h2 className="text-xl font-semibold text-foreground mt-8">3. Armazenamento e Compartilhamento</h2>
+            <p>
+              Não vendemos, alugamos ou transferimos seus dados pessoais a terceiros para fins comerciais. As mensagens enviadas pelo formulário de feedback são armazenadas de forma restrita em planilha de controle de atendimento (Google Sheets) e mantidas apenas pelo tempo necessário para cumprir as finalidades descritas ou obrigações legais.
             </p>
 
             <h2 className="text-xl font-semibold text-foreground mt-8">4. Cookies</h2>
