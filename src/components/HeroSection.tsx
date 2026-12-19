@@ -82,13 +82,9 @@ export function HeroSection() {
           className="mx-auto max-w-3xl text-center"
         >
           <h1 className="text-[1.75rem] sm:text-4xl lg:text-[2.85rem] font-extrabold leading-[1.15] tracking-tight text-foreground">
-            Me conta o que você precisa.{" "}
-            <span className="gradient-text">Talvez eu possa te ajudar!</span>
+            Olá,{" "}
+            <span className="gradient-text">Como Eu Posso Te ajudar?</span>
           </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base lg:text-lg font-medium leading-relaxed text-foreground/80">
-            Você não precisa saber exatamente qual solução procurar. Conte um pouco sobre o seu negócio e o que gostaria de melhorar. Vou entender sua necessidade e te orientar, sem compromisso.
-          </p>
 
           <form
             onSubmit={handleSubmit}
