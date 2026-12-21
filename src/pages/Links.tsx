@@ -1,16 +1,16 @@
 import { Helmet } from "react-helmet-async";
-import { ChevronRight, LayoutGrid, ShoppingBag, Star, Video } from "lucide-react";
+import { ChevronRight, LayoutGrid, ShoppingBag } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { getWhatsAppLink } from "@/components/QuoteModal";
 import logo from "@/assets/logo.png";
 
 const links = [
   {
-    label: "Solicitar Vídeo",
-    href: getWhatsAppLink(undefined, "Olá, quais os valores dos vídeos com IA?"),
-    icon: Video,
+    label: "Solicitar análise",
+    href: "https://wa.me/5567999344020?text=Ol%C3%A1%2C%20Luiz!%20Gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20sem%20compromisso.%20Pode%20me%20explicar%20como%20funciona%3F",
+    icon: WhatsAppIcon,
     className: "bg-white/80 text-foreground backdrop-blur-md",
-    track: "whatsapp_solicitar_video",
+    track: "whatsapp_solicitar_orcamento_site",
   },
   {
     label: "Landing Page",
@@ -21,30 +21,17 @@ const links = [
     track: "whatsapp_solicitar_analise",
   },
   {
-    label: "Guia Instagram 30 Dias",
-    href: "/instagram-30-dias",
-    icon: ShoppingBag,
-    className: "bg-white/80 text-foreground backdrop-blur-md",
-    track: "instagram_30_dias",
-  },
-  {
-    label: "Solicitar análise",
-    href: "https://wa.me/5567999344020?text=Ol%C3%A1%2C%20Luiz!%20Gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20sem%20compromisso.%20Pode%20me%20explicar%20como%20funciona%3F",
-    icon: WhatsAppIcon,
-    className: "bg-white/80 text-foreground backdrop-blur-md",
-    track: "whatsapp_solicitar_orcamento_site",
-  },
-  {
     label: "Projetos e portfólio",
     href: "https://paginaqueconverte.com/#projetos",
     icon: LayoutGrid,
     className: "bg-white/80 text-foreground backdrop-blur-md",
   },
   {
-    label: "Deixe sua avaliação",
-    href: "https://g.page/r/CWFAL1_2byBOEBM/review",
-    icon: Star,
+    label: "Guia Instagram 30 Dias",
+    href: "/instagram-30-dias",
+    icon: ShoppingBag,
     className: "bg-white/80 text-foreground backdrop-blur-md",
+    track: "instagram_30_dias",
   },
 ];
 
@@ -108,7 +95,7 @@ export default function Links() {
       </section>
 
       <footer className="mt-auto w-full max-w-[420px] pt-4 text-center text-[11px] text-muted-foreground sm:pt-6 sm:text-xs">
-        © {new Date().getFullYear()} Luiz Oliveira | Posicionamento na Internet
+        © {new Date().getFullYear()} Luiz Oliveira | Estrategista Digital
       </footer>
     </main>
   );
