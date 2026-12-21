@@ -69,6 +69,8 @@ export function HeroSection() {
     }
 
     setError("");
+    const w = window as Window & { dataLayer?: Record<string, unknown>[] };
+    w.dataLayer?.push({ event: "whatsapp_form_submit" });
     window.open(getWhatsAppLink(undefined, trimmed), "_blank", "noopener,noreferrer");
   };
 
@@ -82,14 +84,23 @@ export function HeroSection() {
           className="mx-auto max-w-3xl text-center"
         >
           <h1 className="text-[1.75rem] sm:text-4xl lg:text-[2.85rem] font-extrabold leading-[1.15] tracking-tight text-foreground">
-            Olá,{" "}
-            <span className="gradient-text">Como Eu Posso Te ajudar?</span>
+            Site profissional para sua empresa{" "}
+            <span className="gradient-text">no ar em até 3 dias úteis</span>
           </h1>
+
+          <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm sm:text-base font-medium text-foreground/80">
+            <li>✓ Sem mensalidade</li>
+            <li>✓ Hospedagem gratuita</li>
+            <li>✓ WhatsApp integrado</li>
+          </ul>
+          <p className="mt-3 text-base sm:text-lg text-foreground">
+            Sites a partir de <strong className="font-extrabold text-primary">R$ 600</strong>
+          </p>
 
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="mx-auto mt-7 max-w-xl rounded-2xl border border-primary/15 bg-white/85 p-3.5 sm:p-5 shadow-[0_20px_50px_-20px_hsl(var(--primary)/0.28)] backdrop-blur-md text-left"
+            className="mx-auto mt-5 max-w-xl rounded-2xl border border-primary/15 bg-white/85 p-3.5 sm:p-5 shadow-[0_20px_50px_-20px_hsl(var(--primary)/0.28)] backdrop-blur-md text-left"
           >
             <label htmlFor="hero-message" className="sr-only">
               Seu nome e o que você precisa
