@@ -202,7 +202,7 @@ export default function Instagram30Dias() {
               De <span className="line-through decoration-2">R$ 97</span>
             </p>
             <div className="mt-1 text-[15px] font-bold text-[#5a5272]">por</div>
-            <div className="mt-1 text-6xl font-extrabold leading-none text-[#5b1fd1]">R$ 37</div>
+            <div className="mt-1 text-6xl font-extrabold leading-none text-[#5b1fd1]">R$ 9,90</div>
             <p className="mt-3 text-sm text-[#5a5272]">Pagamento único, sem mensalidade</p>
             <ul className="mt-6 space-y-3 text-left text-[15px]">
               {["Guia em PDF com 14 páginas", "Acesso imediato após confirmação", "Pix, cartão ou boleto", "7 dias de garantia"].map((item) => (
