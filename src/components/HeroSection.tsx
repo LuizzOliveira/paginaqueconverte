@@ -84,8 +84,8 @@ export function HeroSection() {
           className="mx-auto max-w-3xl text-center"
         >
           <h1 className="text-[1.75rem] sm:text-4xl lg:text-[2.85rem] font-extrabold leading-[1.15] tracking-tight text-foreground">
-            Site profissional para sua empresa{" "}
-            <span className="gradient-text">no ar em até 3 dias úteis</span>
+            Site profissional{" "}
+            <span className="gradient-text">no ar em até 2 dias</span>
           </h1>
 
           <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm sm:text-base font-medium text-foreground/80">
