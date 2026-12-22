@@ -65,13 +65,13 @@ const Index = () => {
         <title>Criação de Sites Profissionais | Luiz Oliveira</title>
         <meta
           name="description"
-          content="Criação de sites profissionais, landing pages e bio sites para empresas. Site no ar em até 3 dias úteis, focado em autoridade e conversão no WhatsApp."
+          content="Criação de sites profissionais, landing pages e bio sites para empresas. Site no ar em até 2 dias, focado em autoridade e conversão no WhatsApp."
         />
         <link rel="canonical" href="https://paginaqueconverte.com/" />
         <meta property="og:title" content="Criação de Sites Profissionais | Luiz Oliveira" />
         <meta
           property="og:description"
-          content="Seu site profissional no ar em até 3 dias úteis, focado em atrair clientes e gerar contatos direto no WhatsApp."
+          content="Seu site profissional no ar em até 2 dias, focado em atrair clientes e gerar contatos direto no WhatsApp."
         />
         <meta property="og:url" content="https://paginaqueconverte.com/" />
         <script type="application/ld+json">
@@ -92,7 +92,7 @@ const Index = () => {
                 name: "Em quanto tempo o site fica pronto?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "O site entra no ar em até 3 dias úteis após o alinhamento inicial.",
+                  text: "O site entra no ar em até 2 dias após o alinhamento inicial.",
                 },
               },
               {

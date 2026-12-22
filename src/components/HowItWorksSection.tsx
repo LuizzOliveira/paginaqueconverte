@@ -28,7 +28,7 @@ const steps = [
     title: "Seu site profissional entra no ar",
     description:
       "Seu site entra no ar e passa a sustentar sua presença digital de forma consistente, com suporte contínuo para ajustes e melhorias.",
-    detail: "No ar em até 3 dias úteis.",
+    detail: "No ar em até 2 dias.",
   },
 ];
 

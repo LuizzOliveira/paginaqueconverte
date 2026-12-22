@@ -16,7 +16,7 @@ const faqs = [
   {
     question: "Quanto tempo leva para ficar pronto?",
     answer:
-      "Seu site entra no ar em até 3 dias úteis após o alinhamento inicial. Você acompanha cada etapa e aprova tudo antes da publicação.",
+      "Seu site entra no ar em até 2 dias após o alinhamento inicial. Você acompanha cada etapa e aprova tudo antes da publicação.",
   },
   {
     question: "E o domínio (www.suaempresa.com.br), como funciona?",

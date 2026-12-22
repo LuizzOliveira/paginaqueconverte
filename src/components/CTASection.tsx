@@ -12,7 +12,7 @@ export function CTASection() {
   const benefits = [
     "Atendimento consultivo e direto",
     "Projeto sob medida para converter",
-    "Site no ar em até 3 dias úteis",
+    "Site no ar em até 2 dias",
     "Design exclusivo e responsivo",
     "Configuração completa do domínio ao WhatsApp",
   ];

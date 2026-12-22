@@ -11,7 +11,7 @@ function StatsCountUp({ className = "mt-6 sm:mt-8" }: { className?: string }) {
   const isInView = useInView(statsRef, { once: true, margin: "-50px" });
 
   const profissionais = useCountUp({ end: 20, duration: 2000, enabled: isInView, prefix: "+" });
-  const dias = useCountUp({ end: 3, duration: 1500, enabled: isInView });
+  const dias = useCountUp({ end: 2, duration: 1500, enabled: isInView });
   const satisfacao = useCountUp({ end: 100, duration: 2500, enabled: isInView });
 
   return (
