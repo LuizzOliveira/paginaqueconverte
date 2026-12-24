@@ -21,12 +21,12 @@ const links = [
     track: "whatsapp_solicitar_analise",
   },
   {
-    label: "Atendimento 24hs",
+    label: "Recepção digital",
     description: "Sistema de Agendamento",
     href: "https://minharecepcao.tech/",
     icon: Headset,
     className: "bg-white/80 text-foreground backdrop-blur-md",
-    track: "atendimento_24hs",
+    track: "recepcao_digital",
   },
   {
     label: "Projetos e portfólio",
