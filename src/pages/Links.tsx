@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { ChevronRight, Headset, LayoutGrid, ShoppingBag } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { getWhatsAppLink } from "@/components/QuoteModal";
-import logo from "@/assets/logo.png";
+import profileLogo from "@/assets/perfil-links.png";
 
 const links = [
   {
@@ -22,6 +22,7 @@ const links = [
   },
   {
     label: "Atendimento 24hs",
+    description: "Sistema de Agendamento",
     href: "https://minharecepcao.tech/",
     icon: Headset,
     className: "bg-white/80 text-foreground backdrop-blur-md",
@@ -55,10 +56,10 @@ export default function Links() {
       </Helmet>
 
       <section className="relative w-full max-w-[420px] text-center">
-        <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center sm:mb-4 sm:h-20 sm:w-20">
+        <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center sm:mb-4 sm:h-24 sm:w-24">
           <img
-            src={logo}
-            alt="Logo Luiz Oliveira - Posicionamento na Internet"
+            src={profileLogo}
+            alt="Luiz Oliveira - Estrategista Digital"
             className="h-full w-full object-contain"
           />
         </div>
