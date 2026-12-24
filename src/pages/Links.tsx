@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { ChevronRight, LayoutGrid, ShoppingBag } from "lucide-react";
+import { ChevronRight, Headset, LayoutGrid, ShoppingBag } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { getWhatsAppLink } from "@/components/QuoteModal";
 import logo from "@/assets/logo.png";
@@ -19,6 +19,13 @@ const links = [
     icon: WhatsAppIcon,
     className: "bg-white/80 text-foreground backdrop-blur-md",
     track: "whatsapp_solicitar_analise",
+  },
+  {
+    label: "Atendimento 24hs",
+    href: "https://minharecepcao.tech/",
+    icon: Headset,
+    className: "bg-white/80 text-foreground backdrop-blur-md",
+    track: "atendimento_24hs",
   },
   {
     label: "Projetos e portfólio",
